@@ -1,7 +1,9 @@
-# Ignore ".../test-result/" at any folder depth
-**/test-result/
+cl-*.md
 
 **/tmp_*
+
+# Ignore ".../test-result/" at any folder depth
+**/test-result/
 
 # ---
 # MATLAB specific ignores

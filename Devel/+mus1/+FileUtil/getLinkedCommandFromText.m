@@ -73,7 +73,7 @@ for line_number = 1 : numel(lines)
 
   if data_count > max_links
     id = errorID + "TooManyLinks";
-    msg = bevutil1.CodeUtil.i18n("There are too many links in the specified text.");
+    msg = mus1.CodeUtil.i18n("There are too many links in the specified text.");
 
     throw(MException(id, msg))
 

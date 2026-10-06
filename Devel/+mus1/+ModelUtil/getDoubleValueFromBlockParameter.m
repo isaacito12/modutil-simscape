@@ -11,9 +11,10 @@ function DoubleVal = getDoubleValueFromBlockParameter(FullpathToBlock, Parameter
 
 % Notes on implementation
 %
-% Unlike getSimscapeValueFromBlockParameter, this function cannot use
-% the "value@param_name" format to get an evaluated value because the "value@"
-% prefix text only works with masked block parameters.
+% This function cannot use the "value@param_name" format to get an evaluated value
+% because the "value@" prefix text only works with masked block parameters.
+% Also (and more importantly), calling the "value@param_name" causes the model update,
+% which can be slow.
 %
 % !todo:
 % In R2025a or newer, a potential improvement is to use

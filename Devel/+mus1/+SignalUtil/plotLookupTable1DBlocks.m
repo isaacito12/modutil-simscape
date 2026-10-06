@@ -29,8 +29,16 @@ arguments (Input)
   NameValuePair.ParentPanel (1,:) matlab.ui.container.Panel
   NameValuePair.ParentAxes (1,:) matlab.graphics.axis.Axes
 
-  NameValuePair.TitleText (1,1) string = ""
+  % ---------------------------------------------------------------------------
+  % All plots use these options.
 
+  NameValuePair.XLabel (1,1) string = ""
+  NameValuePair.YLabel (1,1) string = ""
+  NameValuePair.Interpreter (1,1) string {mustBeMember(NameValuePair.Interpreter, ["latex", "tex", "none"])} = "tex"
+
+  % X and Y unit texts are used in xlabel and ylabel, respectively.
+  NameValuePair.XUnitText (1,1) string = ""
+  NameValuePair.YUnitText (1,1) string = ""
 end  % arguments
 
 arguments (Output)
@@ -107,24 +115,17 @@ end  % if
 vertical_tile = tiledlayout(parent, "vertical");
 vertical_tile.TileSpacing = "tight";
 
-if NameValuePair.TitleText == ""
-  vertical_tile.Title.String = replace(SubsystemPath, "/", " / ");
-else
-  vertical_tile.Title.String = NameValuePair.TitleText;
-end  % if
-% Prevent _ from being interpreted as tex command.
-vertical_tile.Title.Interpreter = "none";
-
 % First pass - find the maximum X value.
 xmaxvalues = nan(num_blocks, 1);
 for idx = 1 : num_blocks
   block_path = specified_blocks(idx);
 
   if mus1.ModelUtil.isSimulink1DLookupTableBlock(block_path)
-    xdata = get_param(block_path, "value@BreakpointsForDimension1");
+    xdata = eval(get_param(block_path, "BreakpointsForDimension1"));
     xmaxvalues(idx) = xdata(end);
   elseif mus1.ModelUtil.isSimscapePSLookupTable1DBlock(block_path)
-    xdata = get_param(block_path, "value@x");
+    x_text = get_param(block_path, "x");
+    xdata = evalin("base", x_text);
     xmaxvalues(idx) = xdata(end);
   end  % if
 end  % for
@@ -171,7 +172,12 @@ for idx = 1 : num_blocks
       DivisionType = NameValuePair.DivisionType, ...
       Divisions = NameValuePair.Divisions, ....
       InterpolationInterval = NameValuePair.InterpolationInterval, ...
-      Title = title_text )
+      Title = title_text, ...
+      XLabel = NameValuePair.XLabel, ...
+      YLabel = NameValuePair.YLabel, ...
+      Interpreter = NameValuePair.Interpreter, ...
+      XUnitText = NameValuePair.XUnitText, ...
+      YUnitText = NameValuePair.YUnitText );
 
   end  % if
 end  % for

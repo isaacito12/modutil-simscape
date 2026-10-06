@@ -1,0 +1,79 @@
+component GradeAndSpeedProfiles
+  % Grade and Speed Profiles
+
+  % Copyright 2026 The MathWorks, Inc.
+
+  % Horizontal speed Vh at x is obtained from Vc via Vh = Vc*cos(theta) where
+  % theta is the road incline angle at x and is computed from road grade gamma by
+  % theta = atan(gamma).
+  %
+  % Elevation z at x is computed from Vc by z = Vc*sin(theta).
+
+  annotations
+    Icon = "GradeAndSpeedProfiles_icon.svg"
+  end  % annotations
+
+  parameters
+    x_vector     = {[0 50 100 200 300 400 500 600 700 750 800] "m" }  % Horizontal distance for vertical profile
+    grade_vector =  [0 0  0   5   0   0   0   -2  0   0   0  ]  % Road grade profile (percent)
+    speed_vector = {[0 10 10  10  30  30  30  30  20  10  0  ], "km/hr" }  % Vehicle speed reference profile
+    profile_interp_method = simscape.enum.interpolation.smooth  % Profile interpolation method
+    left_elevation = { 0 "m" }  % Elevation at left most position
+    initial_position = { 0 "m" }  % Initial horizontal position
+  end  % parameters
+  equations
+    assert(length(x_vector) >= 3)
+    assert(all(grade_vector > -100))
+    assert(all(grade_vector < 100))
+    assert(length(grade_vector) == length(x_vector))
+  end  % equations
+
+  inputs
+    % Curvilinear speed at horizontal position x
+    Vc = { 0 "m/s" }  % Spd
+  end
+  outputs
+    % Road grade (percent) at horizontal position x
+    grade_pct_x  % PG
+
+    % Vehicle speed reference
+    speed_ref  % SpdRef
+  end
+
+  variables (Access=private, ExternalAccess=observe)
+
+    x = { value=initial_position, priority=priority.high }  % Horizontal position
+
+    z = { value = { ...
+            mus1.sim.ElevationProfile.rawfindInitialElevation( ...
+              value(x_vector, "m"), ...
+              grade_vector, ...
+              profile_interp_method, ...
+              value(left_elevation, "m"), ...
+              value(initial_position, "m") ), "m" }, ...
+            priority = priority.high }  % Elevation
+
+  end  % variables
+
+  intermediates (ExternalAccess=observe)
+
+    incline_angle_x = atan(grade_pct_x/100)
+
+  end  % intermediates
+  annotations
+    incline_angle_x : LoggingUnit = "deg"
+  end  % annotations
+
+  equations
+    der(x) == Vc*cos(incline_angle_x)
+    der(z) == Vc*sin(incline_angle_x)
+
+    grade_pct_x == tablelookup(x_vector, grade_vector, x, ...
+      interpolation = (if profile_interp_method==simscape.enum.interpolation.smooth, smooth else linear end), ...
+      extrapolation = nearest)
+
+    speed_ref == tablelookup(x_vector, speed_vector, x, ...
+      interpolation = (if profile_interp_method==simscape.enum.interpolation.smooth, smooth else linear end), ...
+      extrapolation = nearest)
+  end  % equations
+end  % component

@@ -16,6 +16,13 @@ function SscVal = getSimscapeValueFromBlockParameter(FullpathToBlock, ParameterN
 
 % Copyright 2023-2026 The MathWorks, Inc.
 
+% Notes on implementation
+%
+% Avoid using the "value@param_name" format with get_param to get the evaluated value
+% because it causes the model update, which can be slow.
+%   FYI, see the example: "Get Evaluated Value of Masked Parameter"
+%   https://www.mathworks.com/help/simulink/slref/get_param.html
+
 arguments (Input)
   FullpathToBlock {mustBeText} = ""
   ParameterName {mustBeText} = ""
@@ -47,10 +54,7 @@ model_name = extractBefore(FullpathToBlock, "/");
 
 load_system(model_name)
 
-% Use the "value@param_name" format to get the evaluated value.
-%   See the example: "Get Evaluated Value of Masked Parameter"
-%   https://www.mathworks.com/help/simulink/slref/get_param.html
-v = get_param(FullpathToBlock, "value@" + ParameterName);
+v = mus1.ModelUtil.getDoubleValueFromBlockParameter(FullpathToBlock, ParameterName);
 
 %{
 param = get_param(FullpathToBlock, ParameterName);

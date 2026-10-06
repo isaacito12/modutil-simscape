@@ -1,15 +1,7 @@
-function setup_paths(keyword)
+function setup_paths
 % Set up MATLAB path for developing Modeling Utility for Simscape.
-%
-% Usage:
-%   setup_paths           % loads mus1 (default)
-%   setup_paths("mus2")   % loads mus2
 
 % Copyright 2025-2026 The MathWorks, Inc.
-
-arguments
-  keyword (1,1) string = "mus1"
-end
 
 % This folder must be added so that the namespace folder continues to be accessible
 % even when the working folder is not this folder.
@@ -19,7 +11,9 @@ addpath(".")
 addpath(genpath("AppsForModeling"))
 addpath(genpath("AppsForPhysicalSystems"))
 addpath(genpath("BasicApps"))
+addpath(genpath("Blocks"))
 addpath("mus-icons")
 addpath(genpath("Test"))
+addpath(genpath("TestBlocks"))
 
 end  % function

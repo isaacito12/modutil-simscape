@@ -102,10 +102,10 @@ classdef unittest_getLinkedCommandFromPlainTextLiveScript < matlab.unittest.Test
         ])
       verifyEqual(testcase, result.Command, [
         "BEVProjectNavigationApp"
-        "bevutil1.ProjectUtil.openInProject('BEV_system_model')"
-        "bevutil1.ProjectUtil.openInProject('HarnessModel_Vehicle1D')"
-        "bevutil1.ProjectUtil.openInProject('HarnessModel_MotorDriveUnit')"
-        "bevutil1.ProjectUtil.openInProject('HarnessModel_BatteryHV')"
+        "mus1.ProjectUtil.openInProject('BEV_system_model')"
+        "mus1.ProjectUtil.openInProject('HarnessModel_Vehicle1D')"
+        "mus1.ProjectUtil.openInProject('HarnessModel_MotorDriveUnit')"
+        "mus1.ProjectUtil.openInProject('HarnessModel_BatteryHV')"
         ])
     end  % function
 

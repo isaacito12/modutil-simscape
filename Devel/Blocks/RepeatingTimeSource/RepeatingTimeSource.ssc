@@ -1,0 +1,27 @@
+component RepeatingTimeSource
+  % Repeating Time Source
+  % This block outputs time bounded between 0 and the specified cycle duration.
+  % The output time resets to 0 once it reaches the cycle duration.
+
+  % Copyright 2026 The MathWorks, Inc.
+
+  annotations
+    Icon = "RepeatingTimeSource_icon.svg"
+  end  % annotations
+
+  parameters
+    T_cycle = { 10 "s" }  % Cycle duration
+  end  % parameters
+
+  outputs
+    t = { 0 "s" }
+  end  % outputs
+
+  intermediates
+    cycle_count = floor(time / T_cycle)
+  end  % intermediates
+
+  equations
+    t == time - cycle_count*T_cycle
+  end  % equations
+end  % component
