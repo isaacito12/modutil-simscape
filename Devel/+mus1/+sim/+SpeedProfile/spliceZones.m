@@ -18,17 +18,17 @@ end  % arguments
 
 % !todo: validate input arguments
 
+% The zone tables have absolute times (see the ZoneTiming option of buildZoneData),
+% so only the position x is shifted here.
+
 z_table = ZoneTable;
 
 num_zones = numel(ZoneTable);
 
-prev_t_end = ZoneTable{1}.TDerived(end);
 prev_x_end = ZoneTable{1}.XRefined(end);
 
 if num_zones > 1
   for zone_k = 2 : num_zones
-
-    z_table{zone_k}.TDerived = z_table{zone_k}.TDerived + prev_t_end;
 
     z_table{zone_k}.XRefined = z_table{zone_k}.XRefined - z_table{zone_k}.XRefined(1) + prev_x_end;
 
@@ -39,7 +39,6 @@ if num_zones > 1
       z_table{zone_k} = z_table{zone_k}(2:end, :);
     end  % if
 
-    prev_t_end = z_table{zone_k}.TDerived(end);
     prev_x_end = z_table{zone_k}.XRefined(end);
   end  % for
 end  % if

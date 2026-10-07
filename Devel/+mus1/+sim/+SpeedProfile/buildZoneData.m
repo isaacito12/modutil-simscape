@@ -15,7 +15,20 @@ arguments (Input)
   NameValuePair.ZeroSpeedThreshold (1,1) double {mustBePositive} = 1e-6
 
   NameValuePair.NumInterpPoints (1,:) double {mustBePositive, mustBeInteger} = 100
-  NameValuePair.InitialTime (1,:) double {mustBeNonnegative} = 0
+
+  % ZoneTiming selects how the zones are placed in time.
+  % "StopDuration": zone 1 starts at t = 0, and each later zone starts StopDuration after the previous zone ends.
+  % "ZoneStartTime": each zone starts at ZoneStartTime.
+  NameValuePair.ZoneTiming (1,1) string {mustBeMember(NameValuePair.ZoneTiming, ["StopDuration" "ZoneStartTime"])} = "StopDuration"
+
+  % Time at rest between the end of a zone and the start of the next zone; a scalar applies to every gap.
+  % Used only if ZoneTiming is "StopDuration". If not specified, it is 0.
+  % No default value, so that it can be detected whether it is specified.
+  NameValuePair.StopDuration (1,:) double {mustBeNonnegative}
+
+  % Time at which each zone starts. Must not be earlier than the end of the previous zone.
+  % Required if ZoneTiming is "ZoneStartTime", and not allowed otherwise.
+  NameValuePair.ZoneStartTime (1,:) double {mustBeNonnegative}
 
   NameValuePair.InitialMoveDuration (1,:) double {mustBeNonnegative} = 0
 end  % arguments
@@ -86,13 +99,55 @@ else
   end  % if
 end  % if
 
-if isscalar(NameValuePair.InitialTime)
-  t_start = NameValuePair.InitialTime * ones(1, num_zones);
+zone_timing = NameValuePair.ZoneTiming;
+
+if zone_timing == "StopDuration"
+  if isfield(NameValuePair, "ZoneStartTime")
+    id = errorID + "MismatchedTimingOption";
+    msg = mus1.CodeUtil.i18n("ZoneStartTime can be specified only if ZoneTiming is ""ZoneStartTime"".");
+
+    throw(MException(id, msg))
+
+  end  % if
+
+  if not(isfield(NameValuePair, "StopDuration"))
+    stop_duration = zeros(1, num_zones - 1);
+  elseif isscalar(NameValuePair.StopDuration)
+    stop_duration = NameValuePair.StopDuration * ones(1, num_zones - 1);
+  else
+    stop_duration = NameValuePair.StopDuration;
+    if length(stop_duration) ~= num_zones - 1
+      id = errorID + "InvalidStopDuration";
+      msg = mus1.CodeUtil.i18n("StopDuration must be either a scalar or a vector whose length is the number of zones minus one.");
+
+      throw(MException(id, msg))
+
+    end  % if
+  end  % if
+
 else
-  t_start = NameValuePair.InitialTime;
-  if length(t_start) ~= num_zones
-    id = errorID + "InvalidInitialTime";
-    msg = mus1.CodeUtil.i18n("InitialTime must be either a scalar or a vector whose length is the same as HorizontalPosition.");
+  % zone_timing == "ZoneStartTime"
+
+  if isfield(NameValuePair, "StopDuration")
+    id = errorID + "MismatchedTimingOption";
+    msg = mus1.CodeUtil.i18n("StopDuration can be specified only if ZoneTiming is ""StopDuration"".");
+
+    throw(MException(id, msg))
+
+  end  % if
+
+  if not(isfield(NameValuePair, "ZoneStartTime"))
+    id = errorID + "MissingZoneStartTime";
+    msg = mus1.CodeUtil.i18n("ZoneStartTime must be specified if ZoneTiming is ""ZoneStartTime"".");
+
+    throw(MException(id, msg))
+
+  end  % if
+
+  zone_start_time = NameValuePair.ZoneStartTime;
+  if length(zone_start_time) ~= num_zones
+    id = errorID + "InvalidZoneStartTime";
+    msg = mus1.CodeUtil.i18n("ZoneStartTime must be a vector whose length is the number of zones.");
 
     throw(MException(id, msg))
 
@@ -120,13 +175,33 @@ for zone_k = 1 : num_zones
   x_specified_vec = zoned_data.ZonedX{zone_k};
   vx_specified_vec = zoned_data.ZonedV{zone_k};
 
+  % The start time of zone k depends on the end time of zone k-1.
+  if zone_timing == "StopDuration"
+    if zone_k == 1
+      t_start = 0;
+    else
+      t_start = t_end_prev + stop_duration(zone_k - 1);
+    end  % if
+  else
+    t_start = zone_start_time(zone_k);
+    if (zone_k > 1) && (t_start < t_end_prev)
+      id = errorID + "OverlappingZones";
+      msg = mus1.CodeUtil.i18n("ZoneStartTime must not be earlier than the end time of the previous zone. Zone:") + " " + zone_k;
+
+      throw(MException(id, msg))
+
+    end  % if
+  end  % if
+
   data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
     HorizontalPosition = x_specified_vec, ...
     SpeedProfile = vx_specified_vec, ...
     SpeedThreshold = speed_threshold, ...
-    InitialTime = t_start(zone_k), ...
+    InitialTime = t_start, ...
     InitialMoveDuration = initial_move_duration(zone_k), ...
     NumInterp = num_xpoints(zone_k) );
+
+  t_end_prev = data.Table1.TDerived(end);
 
   Result(zone_k).Table1 = data.Table1;
   Result(zone_k).Table2 = data.Table2;

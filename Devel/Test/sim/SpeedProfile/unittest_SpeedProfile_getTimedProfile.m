@@ -49,17 +49,11 @@ classdef unittest_SpeedProfile_getTimedProfile < matlab.unittest.TestCase
 
     function char_twoZones_zone2StartTime(testcase)
       %%
-      % Characterization test: pins the current behavior (cl-1-analysis.md, finding 1).
-      % InitialTime(1) is absolute, but InitialTime(2) is added to the end time of zone 1
-      % in spliceZones. Zone 1 ends at t = 3.8195, so zone 2 starts at 3.8195 + 5 = 8.8195.
-      % Step 2 will intentionally change this expected value.
+      % Regression test for cl-1-analysis.md, finding 1. Before Step 2, InitialTime = [0 5] added
+      % 5 to the end time of zone 1. StopDuration = 5 now states this explicitly.
+      % Zone 1 ends at t = 3.8195, so zone 2 starts at 3.8195 + 5 = 8.8195.
 
-      timed_profile = mus1.sim.SpeedProfile.getTimedProfile( ...
-        HorizontalPosition = 0:8, ...
-        SpeedProfile = [0 2 2 2 0 3 4 3 0], ...
-        InitialTime = [0 5], ...
-        InitialMoveDuration = 1, ...
-        NumInterpPoints = 25 );
+      timed_profile = getTwoZoneProfile(StopDuration = 5);
 
       t_at_junction = timed_profile.TDerived(abs(timed_profile.XRefined - 4) < 1e-12);
 
@@ -67,20 +61,174 @@ classdef unittest_SpeedProfile_getTimedProfile < matlab.unittest.TestCase
 
     end  % function
 
-    function errorcase_negativeInitialTime(testcase)
+    function test_zone1StartsAtZero(testcase)
       %%
-      % A negative InitialTime is rejected by the arguments block of the public API,
+      % With the default ZoneTiming = "StopDuration", zone 1 starts at t = 0.
+
+      timed_profile = getTwoZoneProfile();
+
+      verifyEqual(testcase, timed_profile.TDerived(1), 0, AbsTol=1e-12)
+
+    end  % function
+
+    function test_zone1StartsAtZoneStartTime(testcase)
+      %%
+      % ZoneStartTime(1) sets the start time of zone 1.
+
+      timed_profile = getTwoZoneProfile(ZoneTiming = "ZoneStartTime", ZoneStartTime = [3 20]);
+
+      verifyEqual(testcase, timed_profile.TDerived(1), 3, AbsTol=1e-12)
+
+    end  % function
+
+    function test_backToBackZones_noGap(testcase)
+      %%
+      % With the defaults (StopDuration = 0), zone 2 starts when zone 1 ends. Its first row
+      % duplicates the last row of zone 1, so it is removed: 25 + 25 - 1 = 49 rows.
+
+      timed_profile = getTwoZoneProfile();
+      zone_1 = getZone1Profile();
+
+      is_junction = abs(timed_profile.XRefined - 4) < 1e-12;
+
+      verifyEqual(testcase, height(timed_profile), 49)
+      verifyEqual(testcase, nnz(is_junction), 1)
+      verifyEqual(testcase, timed_profile.TDerived(is_junction), zone_1.TDerived(end), AbsTol=1e-12)
+
+    end  % function
+
+    function test_stopBetweenZones(testcase)
+      %%
+      % StopDuration = 5: the vehicle rests at x = 4 for 5 s. Both rows at x = 4 are kept,
+      % both have v = 0, and their times differ by exactly 5.
+
+      timed_profile = getTwoZoneProfile(StopDuration = 5);
+
+      is_junction = abs(timed_profile.XRefined - 4) < 1e-12;
+
+      verifyEqual(testcase, height(timed_profile), 50)
+      verifyEqual(testcase, timed_profile.VRefined(is_junction), [0; 0])
+      verifyEqual(testcase, diff(timed_profile.TDerived(is_junction)), 5, AbsTol=1e-12)
+
+    end  % function
+
+    function test_stopDuration_scalarAppliesToEveryGap(testcase)
+      %%
+      % Three zones: a scalar StopDuration gives the same result as one value per gap.
+      x  = 0:12;
+      vx = [0 2 2 2 0 3 4 3 0 1 1 1 0];
+
+      timed_scalar = mus1.sim.SpeedProfile.getTimedProfile( ...
+        HorizontalPosition = x, SpeedProfile = vx, InitialMoveDuration = 1, ...
+        NumInterpPoints = 25, StopDuration = 2 );
+      timed_vector = mus1.sim.SpeedProfile.getTimedProfile( ...
+        HorizontalPosition = x, SpeedProfile = vx, InitialMoveDuration = 1, ...
+        NumInterpPoints = 25, StopDuration = [2 2] );
+
+      verifyEqual(testcase, timed_scalar, timed_vector)
+      verifyEqual(testcase, height(timed_scalar), 75)
+
+    end  % function
+
+    function test_absoluteZoneStart(testcase)
+      %%
+      % ZoneStartTime = [0 20]: zone 2 starts exactly at t = 20, and the vehicle rests at x = 4
+      % from the end of zone 1 until then.
+
+      timed_profile = getTwoZoneProfile(ZoneTiming = "ZoneStartTime", ZoneStartTime = [0 20]);
+      zone_1 = getZone1Profile();
+
+      is_junction = abs(timed_profile.XRefined - 4) < 1e-12;
+
+      verifyEqual(testcase, timed_profile.VRefined(is_junction), [0; 0])
+      verifyEqual(testcase, timed_profile.TDerived(is_junction), [zone_1.TDerived(end); 20], AbsTol=1e-12)
+
+    end  % function
+
+    function test_splittingInvariance(testcase)
+      %%
+      % Key test for the confusing plot (cl-1-analysis.md, finding 1): the zone-2 rows of the
+      % two-zone result equal the standalone run of zone 2, shifted by the zone-2 start time.
+      % Only the rows after the junction (x > 4) are compared, because the junction row of zone 2
+      % is removed when the zones are back to back.
+      zone_1 = getZone1Profile();
+      zone_2 = mus1.sim.SpeedProfile.getTimedProfile( ...
+        HorizontalPosition = 4:8, SpeedProfile = [0 3 4 3 0], ...
+        InitialMoveDuration = 1, NumInterpPoints = 25 );
+
+      t_end_1 = zone_1.TDerived(end);
+      cases = { ...
+        {},                                                     t_end_1; ...
+        {"StopDuration", 5},                                    t_end_1 + 5; ...
+        {"ZoneTiming", "ZoneStartTime", "ZoneStartTime", [0 20]}, 20 };
+
+      for case_k = 1 : height(cases)
+        timed_profile = getTwoZoneProfile(cases{case_k, 1}{:});
+        t_start_2 = cases{case_k, 2};
+
+        actual   = timed_profile(timed_profile.XRefined > 4 + 1e-12, :);
+        expected = zone_2(zone_2.XRefined > 4 + 1e-12, :);
+
+        verifyEqual(testcase, actual.XRefined, expected.XRefined, AbsTol=1e-12)
+        verifyEqual(testcase, actual.VRefined, expected.VRefined, AbsTol=1e-12)
+        verifyEqual(testcase, actual.TDerived - t_start_2, expected.TDerived, AbsTol=1e-12)
+      end  % for
+
+    end  % function
+
+    function test_timeMonotonic(testcase)
+      %%
+      % Time never decreases, in either mode.
+
+      verifyTrue(testcase, all(diff(getTwoZoneProfile().TDerived) >= 0))
+      verifyTrue(testcase, all(diff(getTwoZoneProfile(StopDuration = 5).TDerived) >= 0))
+      verifyTrue(testcase, all(diff(getTwoZoneProfile( ...
+        ZoneTiming = "ZoneStartTime", ZoneStartTime = [0 20]).TDerived) >= 0))
+
+    end  % function
+
+    function errorcase_negativeStopDuration(testcase)
+      %%
+      % A negative StopDuration is rejected by the arguments block of the public API,
       % not deep inside the call chain.
 
       verifyError(testcase, @test_target, "MATLAB:validators:mustBeNonnegative")
       function test_target()
-        mus1.sim.SpeedProfile.getTimedProfile( ...
-          HorizontalPosition = {[0 1 2]}, ...
-          SpeedProfile       = {[0 1 0]}, ...
-          InitialTime        = -1 );
+        getTwoZoneProfile(StopDuration = -1);
+      end  % nested function
+
+    end  % function
+
+    function errorcase_invalidZoneTiming(testcase)
+      %%
+      % ZoneTiming accepts only "StopDuration" and "ZoneStartTime".
+
+      verifyError(testcase, @test_target, "MATLAB:validators:mustBeMember")
+      function test_target()
+        getTwoZoneProfile(ZoneTiming = "InitialTime");
       end  % nested function
 
     end  % function
 
   end  % methods
 end  % classdef
+
+function timed_profile = getTwoZoneProfile(varargin)
+% Two zones: x = 0..4 and x = 4..8, joined at x = 4 where v = 0. N = 25 per zone.
+% The name=value syntax cannot be used before varargin{:}.
+timed_profile = mus1.sim.SpeedProfile.getTimedProfile( ...
+  "HorizontalPosition", 0:8, ...
+  "SpeedProfile", [0 2 2 2 0 3 4 3 0], ...
+  "InitialMoveDuration", 1, ...
+  "NumInterpPoints", 25, ...
+  varargin{:} );
+end  % function
+
+function timed_profile = getZone1Profile()
+% Standalone run of zone 1 of getTwoZoneProfile.
+timed_profile = mus1.sim.SpeedProfile.getTimedProfile( ...
+  HorizontalPosition = 0:4, ...
+  SpeedProfile = [0 2 2 2 0], ...
+  InitialMoveDuration = 1, ...
+  NumInterpPoints = 25 );
+end  % function

@@ -58,8 +58,7 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
           HorizontalPosition = [0 50 60 70 150 200 250 300 400 500 550 600 700 750 770 800], ...
           SpeedProfile       = [0 10 10 10 30  30  30  30  30  30  20  20  20  20  5  0  ], ...
           ZeroSpeedThreshold = 1e-6, ...
-          NumInterpPoints = 400, ...
-          InitialTime = 0 );
+          NumInterpPoints = 400 );
       end  % nested function
 
     end  % function
@@ -74,7 +73,6 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
         SpeedProfile       = [0 10 10 10 30  30  30  30  30  30  20  20  20  20  10  0  ], ...
         ZeroSpeedThreshold = 1e-6, ...
         NumInterpPoints = 400, ...
-        InitialTime = 0, ...
         InitialMoveDuration = 1 );
 
       verifyNumElements(testcase, zoned_data, 1)
@@ -115,7 +113,6 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
 
       zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
         HorizontalPosition=x, SpeedProfile=vx, NumInterpPoints=numel(x), ...
-        InitialTime = 0, ...
         InitialMoveDuration = 2 );
 
       verifyNumElements(testcase, zoned_data, 1)
@@ -135,13 +132,14 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
 
     function test_1zone_3(testcase)
       %%
-      % Same as test_1zone_2, but InitialTime = 3 shifts all times by 3.
+      % Same as test_1zone_2, but ZoneStartTime = 3 shifts all times by 3.
       x  = [1 2 3 4 5];
       vx = [0 1 1 1 0];
 
       zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
         HorizontalPosition=x, SpeedProfile=vx, NumInterpPoints=numel(x), ...
-        InitialTime = 3, ...
+        ZoneTiming = "ZoneStartTime", ...
+        ZoneStartTime = 3, ...
         InitialMoveDuration = 2 );
 
       verifyEqual(testcase, zoned_data.Table1.TDerived, [0 2 3 4 5]' + 3, AbsTol=1e-12)
@@ -211,29 +209,106 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
 
     end  % function
 
-    function errorcase_InvalidInitialTime(testcase)
+    function errorcase_InvalidZoneStartTime(testcase)
       %%
+      % ZoneStartTime needs one value per zone.
 
-      verifyError(testcase, @test_target, "buildZoneData:InvalidInitialTime")
+      verifyError(testcase, @test_target, "buildZoneData:InvalidZoneStartTime")
       function test_target()
         mus1.sim.SpeedProfile.buildZoneData( ...
           HorizontalPosition = {[0 1 2], [2 3 4]}, ...
           SpeedProfile       = {[0 1 0], [0 1 0]}, ...
-          InitialTime        = [0 1 2] );
+          ZoneTiming         = "ZoneStartTime", ...
+          ZoneStartTime      = [0 5 9] );
       end  % nested function
 
     end  % function
 
-    function errorcase_negativeInitialTime(testcase)
+    function errorcase_negativeZoneStartTime(testcase)
       %%
-      % Negative InitialTime in any zone is rejected by the arguments block.
+      % Negative ZoneStartTime in any zone is rejected by the arguments block.
 
       verifyError(testcase, @test_target, "MATLAB:validators:mustBeNonnegative")
       function test_target()
         mus1.sim.SpeedProfile.buildZoneData( ...
           HorizontalPosition = {[0 1 2], [2 3 4]}, ...
           SpeedProfile       = {[0 1 0], [0 1 0]}, ...
-          InitialTime        = [0 -1] );
+          ZoneTiming         = "ZoneStartTime", ...
+          ZoneStartTime      = [0 -1] );
+      end  % nested function
+
+    end  % function
+
+    function errorcase_InvalidStopDuration(testcase)
+      %%
+      % StopDuration needs a scalar or one value per gap. Two zones have one gap.
+
+      verifyError(testcase, @test_target, "buildZoneData:InvalidStopDuration")
+      function test_target()
+        mus1.sim.SpeedProfile.buildZoneData( ...
+          HorizontalPosition = {[0 1 2], [2 3 4]}, ...
+          SpeedProfile       = {[0 1 0], [0 1 0]}, ...
+          StopDuration       = [1 2] );
+      end  % nested function
+
+    end  % function
+
+    function errorcase_overlappingZones(testcase)
+      %%
+      % Zone 1 ends after t = 0, so zone 2 cannot start at t = 0.
+
+      verifyError(testcase, @test_target, "buildZoneData:OverlappingZones")
+      function test_target()
+        mus1.sim.SpeedProfile.buildZoneData( ...
+          HorizontalPosition = {[0 1 2], [2 3 4]}, ...
+          SpeedProfile       = {[0 1 0], [0 1 0]}, ...
+          ZoneTiming         = "ZoneStartTime", ...
+          ZoneStartTime      = [0 0] );
+      end  % nested function
+
+    end  % function
+
+    function errorcase_mismatchedTimingOption_ZoneStartTime(testcase)
+      %%
+      % ZoneStartTime is not used in "StopDuration" mode, so passing it is an error.
+
+      verifyError(testcase, @test_target, "buildZoneData:MismatchedTimingOption")
+      function test_target()
+        mus1.sim.SpeedProfile.buildZoneData( ...
+          HorizontalPosition = {[0 1 2], [2 3 4]}, ...
+          SpeedProfile       = {[0 1 0], [0 1 0]}, ...
+          ZoneTiming         = "StopDuration", ...
+          ZoneStartTime      = [0 5] );
+      end  % nested function
+
+    end  % function
+
+    function errorcase_mismatchedTimingOption_StopDuration(testcase)
+      %%
+      % StopDuration is not used in "ZoneStartTime" mode, so passing it is an error.
+
+      verifyError(testcase, @test_target, "buildZoneData:MismatchedTimingOption")
+      function test_target()
+        mus1.sim.SpeedProfile.buildZoneData( ...
+          HorizontalPosition = {[0 1 2], [2 3 4]}, ...
+          SpeedProfile       = {[0 1 0], [0 1 0]}, ...
+          ZoneTiming         = "ZoneStartTime", ...
+          ZoneStartTime      = [0 5], ...
+          StopDuration       = 1 );
+      end  % nested function
+
+    end  % function
+
+    function errorcase_missingZoneStartTime(testcase)
+      %%
+      % "ZoneStartTime" mode needs ZoneStartTime.
+
+      verifyError(testcase, @test_target, "buildZoneData:MissingZoneStartTime")
+      function test_target()
+        mus1.sim.SpeedProfile.buildZoneData( ...
+          HorizontalPosition = {[0 1 2], [2 3 4]}, ...
+          SpeedProfile       = {[0 1 0], [0 1 0]}, ...
+          ZoneTiming         = "ZoneStartTime" );
       end  % nested function
 
     end  % function
