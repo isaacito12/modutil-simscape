@@ -224,6 +224,20 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
 
     end  % function
 
+    function errorcase_negativeInitialTime(testcase)
+      %%
+      % Negative InitialTime in any zone is rejected by the arguments block.
+
+      verifyError(testcase, @test_target, "MATLAB:validators:mustBeNonnegative")
+      function test_target()
+        mus1.sim.SpeedProfile.buildZoneData( ...
+          HorizontalPosition = {[0 1 2], [2 3 4]}, ...
+          SpeedProfile       = {[0 1 0], [0 1 0]}, ...
+          InitialTime        = [0 -1] );
+      end  % nested function
+
+    end  % function
+
     function errorcase_InvalidInitialMoveDuration(testcase)
       %%
 

@@ -7,10 +7,10 @@ arguments (Input)
   NameValuePair.SpeedProfile (1,:) double {mustBeNonnegative} = [1 5 2 3 0]
   NameValuePair.SpeedThreshold (1,1) double {mustBeNonnegative} = 1e-6
 
-  NameValuePair.InitialTime (1,1) double {mustBeNonnegative} = 2
+  NameValuePair.InitialTime (1,1) double {mustBeNonnegative} = 0
 
   % The time to move from x(1)==x_refined(1) to x_refined(2).
-  % This is used only if vx(0)<=speed_threshold, i.e., ignored if vx(1)>speed_threshold.
+  % This is used only if vx(1)<=speed_threshold, i.e., ignored if vx(1)>speed_threshold.
   NameValuePair.InitialMoveDuration (1,1) double {mustBeNonnegative} = 1
 
   % Number of interpolation points
@@ -94,7 +94,7 @@ VRefined = vx_refined';
 dt_refined = dx_refined ./ vx_refined(1:end-1);
 if vx(1) <= speed_threshold
   dt_refined(1) = dt_ini;
-end  % if#
+end  % if
 DTRefined = dt_refined';
 
 t_derived = [t_ini, cumsum(dt_refined)+t_ini];
@@ -102,7 +102,7 @@ TDerived = t_derived';
 
 % Validation: back-calculate horizontal position from derived speed and time.
 dx_derived = vx_refined(1:end-1) .* dt_refined;
-if vx(1) < speed_threshold
+if vx(1) <= speed_threshold
   x_derived = [cumsum(dx_derived)+x(1), x(end)];
 else
   x_derived = [x(1), cumsum(dx_derived)+x(1)];

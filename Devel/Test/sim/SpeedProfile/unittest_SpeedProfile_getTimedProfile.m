@@ -67,5 +67,20 @@ classdef unittest_SpeedProfile_getTimedProfile < matlab.unittest.TestCase
 
     end  % function
 
+    function errorcase_negativeInitialTime(testcase)
+      %%
+      % A negative InitialTime is rejected by the arguments block of the public API,
+      % not deep inside the call chain.
+
+      verifyError(testcase, @test_target, "MATLAB:validators:mustBeNonnegative")
+      function test_target()
+        mus1.sim.SpeedProfile.getTimedProfile( ...
+          HorizontalPosition = {[0 1 2]}, ...
+          SpeedProfile       = {[0 1 0]}, ...
+          InitialTime        = -1 );
+      end  % nested function
+
+    end  % function
+
   end  % methods
 end  % classdef

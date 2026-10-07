@@ -15,7 +15,7 @@ arguments (Input)
   NameValuePair.ZeroSpeedThreshold (1,1) double {mustBePositive} = 1e-6
 
   NameValuePair.NumInterpPoints (1,:) double {mustBePositive, mustBeInteger} = 100
-  NameValuePair.InitialTime (1,:) double = 0
+  NameValuePair.InitialTime (1,:) double {mustBeNonnegative} = 0
 
   NameValuePair.InitialMoveDuration (1,:) double {mustBeNonnegative} = 0
 end  % arguments

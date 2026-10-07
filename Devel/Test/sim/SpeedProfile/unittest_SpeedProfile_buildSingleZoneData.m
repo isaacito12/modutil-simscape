@@ -132,5 +132,23 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
 
     end  % function
 
+    function test_firstSpeedEqualToThreshold_treatedAsZero(testcase)
+      %%
+      % A first speed equal to SpeedThreshold is treated as zero, i.e., the zone starts from rest.
+      % The first segment takes InitialMoveDuration = 1. The others take dx/v = 1/2 = 0.5.
+
+      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        HorizontalPosition = [0 1 2], ...
+        SpeedProfile = [1e-6 2 2], ...
+        SpeedThreshold = 1e-6, ...
+        InitialTime = 0, ...
+        InitialMoveDuration = 1, ...
+        NumInterp = 3 );
+
+      verifyEqual(testcase, data.Table1.VRefined, [0 2 2]', AbsTol=1e-12)
+      verifyEqual(testcase, data.Table1.TDerived, [0 1 1.5]', AbsTol=1e-12)
+
+    end  % function
+
   end  % methods
 end  % classdef
