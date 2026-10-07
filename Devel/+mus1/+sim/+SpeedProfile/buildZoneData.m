@@ -14,7 +14,10 @@ arguments (Input)
   % ZeroSpeedThreshold is ignored if HorizontalPosition has only one zone.
   NameValuePair.ZeroSpeedThreshold (1,1) double {mustBePositive} = 1e-6
 
-  NameValuePair.NumInterpPoints (1,:) double {mustBePositive, mustBeInteger} = 100
+  % Maximum distance between two refined points, in the unit of HorizontalPosition.
+  % Each zone of length L gets ceil(L/MaxStep) + 1 equally spaced points, so the resolution
+  % is the same in every zone and does not depend on how the profile is split into zones.
+  NameValuePair.MaxStep (1,1) double {mustBePositive} = 0.1
 
   % ZoneTiming selects how the zones are placed in time.
   % "StopDuration": zone 1 starts at t = 0, and each later zone starts StopDuration after the previous zone ends.
@@ -86,18 +89,9 @@ for zone_k = 1 : num_zones
 
 end  % for
 
-if isscalar(NameValuePair.NumInterpPoints)
-  num_xpoints = NameValuePair.NumInterpPoints * ones(1, num_zones);
-else
-  num_xpoints = NameValuePair.NumInterpPoints;
-  if length(num_xpoints) ~= num_zones
-    id = errorID + "InvalidNumInterpPoints";
-    msg = mus1.CodeUtil.i18n("NumInterpPoints must be either a scalar or a vector whose length is the same as HorizontalPosition.");
-
-    throw(MException(id, msg))
-
-  end  % if
-end  % if
+% Number of refined points in each zone.
+% The small tolerance keeps round-off from adding a point, e.g. 4/(1/6) = 24.000000000000004.
+num_xpoints = cellfun(@(x) ceil((x(end) - x(1)) / NameValuePair.MaxStep - 1e-9) + 1, zoned_data.ZonedX);
 
 zone_timing = NameValuePair.ZoneTiming;
 

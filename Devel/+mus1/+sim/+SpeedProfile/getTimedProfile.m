@@ -12,7 +12,10 @@ arguments (Input)
 
   NameValuePair.InitialMoveDuration (1,:) double {mustBeNonnegative} = 0
 
-  NameValuePair.NumInterpPoints (1,:) double {mustBePositive, mustBeInteger} = 100
+  % Maximum distance between two refined points, in the unit of HorizontalPosition.
+  % Each zone of length L gets ceil(L/MaxStep) + 1 equally spaced points, so the resolution
+  % is the same in every zone and does not depend on how the profile is split into zones.
+  NameValuePair.MaxStep (1,1) double {mustBePositive} = 0.1
 
   % ZoneTiming selects how the zones are placed in time.
   % "StopDuration": zone 1 starts at t = 0, and each later zone starts StopDuration after the previous zone ends.

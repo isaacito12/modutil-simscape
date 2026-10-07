@@ -58,7 +58,7 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
           HorizontalPosition = [0 50 60 70 150 200 250 300 400 500 550 600 700 750 770 800], ...
           SpeedProfile       = [0 10 10 10 30  30  30  30  30  30  20  20  20  20  5  0  ], ...
           ZeroSpeedThreshold = 1e-6, ...
-          NumInterpPoints = 400 );
+          MaxStep = 2 );
       end  % nested function
 
     end  % function
@@ -72,7 +72,7 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
         HorizontalPosition = [0 50 60 70 150 200 250 300 400 500 550 600 700 750 770 800], ...
         SpeedProfile       = [0 10 10 10 30  30  30  30  30  30  20  20  20  20  10  0  ], ...
         ZeroSpeedThreshold = 1e-6, ...
-        NumInterpPoints = 400, ...
+        MaxStep = 2, ...
         InitialMoveDuration = 1 );
 
       verifyNumElements(testcase, zoned_data, 1)
@@ -87,7 +87,7 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
       vx = [1 1 1];
 
       zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
-        HorizontalPosition=x, SpeedProfile=vx, NumInterpPoints=numel(x));
+        HorizontalPosition=x, SpeedProfile=vx, MaxStep=1);
 
       verifyNumElements(testcase, zoned_data, 1)
 
@@ -112,7 +112,7 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
       vx = [0 1 1 1 0];
 
       zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
-        HorizontalPosition=x, SpeedProfile=vx, NumInterpPoints=numel(x), ...
+        HorizontalPosition=x, SpeedProfile=vx, MaxStep=1, ...
         InitialMoveDuration = 2 );
 
       verifyNumElements(testcase, zoned_data, 1)
@@ -137,7 +137,7 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
       vx = [0 1 1 1 0];
 
       zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
-        HorizontalPosition=x, SpeedProfile=vx, NumInterpPoints=numel(x), ...
+        HorizontalPosition=x, SpeedProfile=vx, MaxStep=1, ...
         ZoneTiming = "ZoneStartTime", ...
         ZoneStartTime = 3, ...
         InitialMoveDuration = 2 );
@@ -196,15 +196,56 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
 
     end  % function
 
-    function errorcase_InvalidNumInterpPoints(testcase)
+    function test_refinedGridSpacing(testcase)
+      %%
+      % L = 10, MaxStep = 3: ceil(10/3) + 1 = 5 points, dx = 10/4 = 2.5 (<= 3).
+      % The grid includes both end points.
+
+      zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
+        HorizontalPosition = [0 5 10], SpeedProfile = [1 1 1], MaxStep = 3 );
+
+      verifyEqual(testcase, zoned_data.Table1.XRefined, (0 : 2.5 : 10)', AbsTol=1e-12)
+
+    end  % function
+
+    function test_refinedGridSpacing_exactMultiple(testcase)
+      %%
+      % L = 4, MaxStep = 1/6: L/MaxStep is 24 up to round-off, so 25 points (not 26).
+
+      zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
+        HorizontalPosition = 0:4, SpeedProfile = [1 1 1 1 1], MaxStep = 1/6 );
+
+      verifyEqual(testcase, zoned_data.Table1.XRefined, (0:24)' / 6, AbsTol=1e-12)
+
+    end  % function
+
+    function test_unevenZones_sameSpacing(testcase)
+      %%
+      % Zones of length 1 and 100 with MaxStep = 0.5 get 3 and 201 points, both with dx = 0.5.
+
+      zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
+        HorizontalPosition = [0 0.5 1 26 51 76 101], ...
+        SpeedProfile       = [0 1   0 10 15 10 0  ], ...
+        InitialMoveDuration = 0.1, ...
+        MaxStep = 0.5 );
+
+      verifyNumElements(testcase, zoned_data, 2)
+      verifyEqual(testcase, height(zoned_data(1).Table1), 3)
+      verifyEqual(testcase, height(zoned_data(2).Table1), 201)
+      verifyEqual(testcase, diff(zoned_data(1).Table1.XRefined), 0.5 * ones(2, 1), AbsTol=1e-12)
+      verifyEqual(testcase, diff(zoned_data(2).Table1.XRefined), 0.5 * ones(200, 1), AbsTol=1e-12)
+
+    end  % function
+
+    function errorcase_nonpositiveMaxStep(testcase)
       %%
 
-      verifyError(testcase, @test_target, "buildZoneData:InvalidNumInterpPoints")
+      verifyError(testcase, @test_target, "MATLAB:validators:mustBePositive")
       function test_target()
         mus1.sim.SpeedProfile.buildZoneData( ...
           HorizontalPosition = {[0 1 2], [2 3 4]}, ...
           SpeedProfile       = {[0 1 0], [0 1 0]}, ...
-          NumInterpPoints    = [100 200 300] );
+          MaxStep            = 0 );
       end  % nested function
 
     end  % function
