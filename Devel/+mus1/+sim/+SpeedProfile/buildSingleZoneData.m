@@ -78,7 +78,7 @@ DXRefined = dx_refined';
 vx_refined = interp1(x, vx, x_refined, "makima");
 % vx_refined can contain negative elements, but they must be rejected.
 if any(vx_refined < 0)
-  id = errorID + "";
+  id = errorID + "NegativeSpeedNotAllowed";
   msg = mus1.CodeUtil.i18n("Refinement of speed profile yielded negative speed, which not allowed.");
 
   throw(MException(id, msg))

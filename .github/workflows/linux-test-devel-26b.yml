@@ -11,11 +11,11 @@
 
 # Copyright 2025-2026 The MathWorks, Inc.
 
-name: R2026a in Linux for Release-folder workflow
+name: R2026b in Linux for Devel-folder workflow
 
 on:
   push:
-    branches: [ R2024b, R2024b-devel ]
+    branches: [ R2026b, R2026b-devel ]
     # The following files in the pushed change should not trigger this workflow.
     paths-ignore:
       - 'docs/**'
@@ -26,7 +26,7 @@ on:
       - '**.xml'
 
   pull_request:
-    branches: [ R2024b, R2024b-devel ]
+    branches: [ R2026b, R2026b-devel ]
     # The following files in the pushed change should not trigger this workflow.
     paths-ignore:
       - 'docs/**'
@@ -41,7 +41,7 @@ on:
 
 jobs:
 
-  TestJob:
+  test-job:
 
     runs-on: ubuntu-latest
 
@@ -52,12 +52,12 @@ jobs:
     strategy:
       matrix:
         config:
-          - name: R2026a
+          - name: R2026b
             # The first use of a figure in a uifigure can result in the ID "MATLAB:graphics:HardwareUnavailable" warning, i.e.,
             # "Graphics acceleration hardware is unavailable."
-            cmd: "cd Release-mus1; buildtool -verbosity Verbose Test"
+            cmd: "cd Devel; setup_paths; buildtool -verbosity Verbose Test"
 
-    name: Test job for Release-folder in MATLAB ${{ matrix.config.name }} on Linux
+    name: Test job for Devel-folder in MATLAB ${{ matrix.config.name }} on Linux
 
     permissions:
       # Required for saving files within a workflow.
@@ -89,9 +89,26 @@ jobs:
           Xvfb :99 &
           echo "DISPLAY=:99" >> $GITHUB_ENV
 
-      - name: Run tests in MATLAB
+      - name: Run tests in MATLAB ${{ matrix.config.name }}
         uses: matlab-actions/run-command@v3
         with:
           # Commands below run within MATLAB.
           # The initial working folder is the top folder of the repo.
           command: ${{ matrix.config.cmd }}
+
+      - name: Upload SARIF file
+        uses: github/codeql-action/upload-sarif@v4
+        # Run this step regardless of the previous step's success/failure state.
+        if: always()
+        with:
+          sarif_file: Devel/test-result/code-issues.sarif
+          category: matlab-analysis
+
+      - name: Upload test result PDF
+        uses: actions/upload-artifact@v7
+        # Run this step regardless of the previous step's success/failure state.
+        if: always()
+        with:
+          name: Test Result PDF
+          path: Devel/test-result/test-result.pdf
+          archive: false

@@ -14,7 +14,7 @@ name: Create GitHub Release
 
 env:
   ArchiveBaseName: "modutil-simscape"
-  MatlabRelease: "R2024b"
+  MatlabRelease: "R2026b"
 
 on:
   push:

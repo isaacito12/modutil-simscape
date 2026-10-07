@@ -49,24 +49,25 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
 
     function errorcase_1(testcase)
       %%
+      % The makima refinement of this profile undershoots below zero between x = 770 and 800.
+      % The negative speed is detected in buildSingleZoneData, so the error ID comes from there.
 
-      verifyError(testcase, @test_target, "buildZoneData:NegativeSpeedNotAllowed")
+      verifyError(testcase, @test_target, "buildSingleZoneData:NegativeSpeedNotAllowed")
       function test_target()
         mus1.sim.SpeedProfile.buildZoneData( ...
           HorizontalPosition = [0 50 60 70 150 200 250 300 400 500 550 600 700 750 770 800], ...
           SpeedProfile       = [0 10 10 10 30  30  30  30  30  30  20  20  20  20  5  0  ], ...
           ZeroSpeedThreshold = 1e-6, ...
           NumInterpPoints = 400, ...
-          InitialTime = 0, ...
-          InitialStopDuration = 0, ...
-          FinalStopDuration = 0, ...
-          StopDurationThreshold = 1e-6 );
+          InitialTime = 0 );
       end  % nested function
 
     end  % function
 
     function test_strictascend_1(testcase)
       %%
+      % InitialMoveDuration must be positive here. With 0, the first two refined points have the
+      % same time because the profile starts from rest.
 
       zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
         HorizontalPosition = [0 50 60 70 150 200 250 300 400 500 550 600 700 750 770 800], ...
@@ -74,142 +75,78 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
         ZeroSpeedThreshold = 1e-6, ...
         NumInterpPoints = 400, ...
         InitialTime = 0, ...
-        InitialStopDuration = 0, ...
-        FinalStopDuration = 0, ...
-        StopDurationThreshold = 1e-6 );
+        InitialMoveDuration = 1 );
 
-      verifyTrue(testcase, issorted(zoned_data.RefinedSpeedProfile.t, "strictascend"))
+      verifyNumElements(testcase, zoned_data, 1)
+      verifyTrue(testcase, issorted(zoned_data.Table1.TDerived, "strictascend"))
 
     end  % function
 
     function test_1zone_1(testcase)
       %%
+      % Constant speed 1 without rest: each unit segment takes dx/v = 1/1 = 1.
       x  = [0 1 2];
       vx = [1 1 1];
 
       zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
         HorizontalPosition=x, SpeedProfile=vx, NumInterpPoints=numel(x));
 
-      verifyEqual(testcase, zoned_data.x_specified, x)
-      verifyEqual(testcase, zoned_data.vx_specified, vx)
-      verifyEqual(testcase, zoned_data.t_identified,  [0 1 2])
-      verifyEqual(testcase, zoned_data.xt_identified, [0 1 2])
-      verifyEqual(testcase, zoned_data.vt_identified, [1 1 1])
+      verifyNumElements(testcase, zoned_data, 1)
 
-      verifyEqual(testcase, zoned_data.PositionInTime.t, [0 1 2]')
-      verifyEqual(testcase, zoned_data.PositionInTime.x, [0 1 2]')
+      verifyEqual(testcase, zoned_data.Table1.XRefined, [0 1 2]', AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table1.VRefined, [1 1 1]', AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table1.TDerived, [0 1 2]', AbsTol=1e-12)
 
-      verifyEqual(testcase, zoned_data.RefinedSpeedProfile.x, [0 1 2]')
-      verifyEqual(testcase, zoned_data.RefinedSpeedProfile.v, [1 1 1]')
-      verifyEqual(testcase, zoned_data.RefinedSpeedProfile.t, [0 1 2]')
+      verifyEqual(testcase, zoned_data.Table2.DXRefined, [1 1]', AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table2.DTRefined, [1 1]', AbsTol=1e-12)
+
+      verifyEqual(testcase, zoned_data.Table3.X, x')
+      verifyEqual(testcase, zoned_data.Table3.V, vx')
+      verifyEqual(testcase, zoned_data.Table3.TIdentified, [0 1 2]', AbsTol=1e-12)
 
     end  % function
 
     function test_1zone_2(testcase)
       %%
+      % Start and stop at rest. The first segment takes InitialMoveDuration = 2.
+      % The other segments use the left-point rule dx/v = 1/1 = 1, so t = [0 2 3 4 5].
       x  = [1 2 3 4 5];
       vx = [0 1 1 1 0];
 
       zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
         HorizontalPosition=x, SpeedProfile=vx, NumInterpPoints=numel(x), ...
         InitialTime = 0, ...
-        InitialStopDuration = 0, ...
-        FinalStopDuration = 0 );
+        InitialMoveDuration = 2 );
 
-      verifyEqual(testcase, zoned_data.x_specified, x)
-      verifyEqual(testcase, zoned_data.vx_specified, vx)
+      verifyNumElements(testcase, zoned_data, 1)
 
-      verifyEqual(testcase, zoned_data.t_identified,  [0   2 3 4   6])
-      verifyEqual(testcase, zoned_data.xt_identified, [1   2 3 4   5])
-      verifyEqual(testcase, zoned_data.vt_identified, [0.5 1 1 0.5 0])
+      verifyEqual(testcase, zoned_data.Table1.XRefined, [1 2 3 4 5]', AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table1.VRefined, [0 1 1 1 0]', AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table1.TDerived, [0 2 3 4 5]', AbsTol=1e-12)
 
-      verifyEqual(testcase, zoned_data.PositionInTime.t, [0 2 3 4 6]')
-      verifyEqual(testcase, zoned_data.PositionInTime.x, [1 2 3 4 5]')
+      verifyEqual(testcase, zoned_data.Table2.DXRefined, [1 1 1 1]', AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table2.DTRefined, [2 1 1 1]', AbsTol=1e-12)
 
-      verifyEqual(testcase, zoned_data.RefinedSpeedProfile.x, [1   2 3 4   5]')
-      verifyEqual(testcase, zoned_data.RefinedSpeedProfile.v, [0.5 1 1 0.5 0]')
-      verifyEqual(testcase, zoned_data.RefinedSpeedProfile.t, [0   2 3 4   6]')
+      verifyEqual(testcase, zoned_data.Table3.X, x')
+      verifyEqual(testcase, zoned_data.Table3.V, vx')
+      verifyEqual(testcase, zoned_data.Table3.TIdentified, [0 2 3 4 5]', AbsTol=1e-12)
 
     end  % function
 
     function test_1zone_3(testcase)
       %%
+      % Same as test_1zone_2, but InitialTime = 3 shifts all times by 3.
       x  = [1 2 3 4 5];
       vx = [0 1 1 1 0];
 
       zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
         HorizontalPosition=x, SpeedProfile=vx, NumInterpPoints=numel(x), ...
         InitialTime = 3, ...
-        InitialStopDuration = 2, ...
-        FinalStopDuration = 1 );
+        InitialMoveDuration = 2 );
 
-      verifyEqual(testcase, zoned_data.x_specified, x)
-      verifyEqual(testcase, zoned_data.vx_specified, vx)
-
-      verifyEqual(testcase, zoned_data.t_identified,  [0   2 3 4   6] + 3 + 2)
-      verifyEqual(testcase, zoned_data.xt_identified, [1   2 3 4   5])
-      verifyEqual(testcase, zoned_data.vt_identified, [0.5 1 1 0.5 0])
-
-      verifyEqual(testcase, zoned_data.PositionInTime.t, [3 4 5 7 8 9 11 11.5 12]')
-      verifyEqual(testcase, zoned_data.PositionInTime.x, [1 1 1 2 3 4 5  5    5 ]')
-
-      verifyEqual(testcase, zoned_data.RefinedSpeedProfile.x, [1 1 1   2 3 4   5  5    5]')
-      verifyEqual(testcase, zoned_data.RefinedSpeedProfile.v, [0 0 0.5 1 1 0.5 0  0    0]')
-      verifyEqual(testcase, zoned_data.RefinedSpeedProfile.t, [3 4 5   7 8 9   11 11.5 12]')
-
-    end  % function
-
-    function test_1zone_4(testcase)
-      %%
-      x  = [1 2 3 4 5];
-      vx = [0 1 1 1 0];
-
-      zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
-        HorizontalPosition=x, SpeedProfile=vx, NumInterpPoints=numel(x), ...
-        InitialTime = 3, ...
-        InitialStopDuration = 2, ...
-        FinalStopDuration = 0 );
-
-      verifyEqual(testcase, zoned_data.x_specified, x)
-      verifyEqual(testcase, zoned_data.vx_specified, vx)
-
-      verifyEqual(testcase, zoned_data.t_identified,  [0   2 3 4   6] + 3 + 2)
-      verifyEqual(testcase, zoned_data.xt_identified, [1   2 3 4   5])
-      verifyEqual(testcase, zoned_data.vt_identified, [0.5 1 1 0.5 0])
-
-      verifyEqual(testcase, zoned_data.PositionInTime.t, [3 4 5 7 8 9 11]')
-      verifyEqual(testcase, zoned_data.PositionInTime.x, [1 1 1 2 3 4 5 ]')
-
-      verifyEqual(testcase, zoned_data.RefinedSpeedProfile.x, [1 1 1   2 3 4   5 ]')
-      verifyEqual(testcase, zoned_data.RefinedSpeedProfile.v, [0 0 0.5 1 1 0.5 0 ]')
-      verifyEqual(testcase, zoned_data.RefinedSpeedProfile.t, [3 4 5   7 8 9   11]')
-
-    end  % function
-
-    function test_1zone_5(testcase)
-      %%
-      x  = [1 2 3 4 5];
-      vx = [0 1 1 1 0];
-
-      zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
-        HorizontalPosition=x, SpeedProfile=vx, NumInterpPoints=numel(x), ...
-        InitialTime = 3, ...
-        InitialStopDuration = 0, ...
-        FinalStopDuration = 1 );
-
-      verifyEqual(testcase, zoned_data.x_specified, x)
-      verifyEqual(testcase, zoned_data.vx_specified, vx)
-
-      verifyEqual(testcase, zoned_data.t_identified,  [0   2 3 4   6] + 3)
-      verifyEqual(testcase, zoned_data.xt_identified, [1   2 3 4   5])
-      verifyEqual(testcase, zoned_data.vt_identified, [0.5 1 1 0.5 0])
-
-      verifyEqual(testcase, zoned_data.PositionInTime.t, [3 5 6 7 9 9.5 10]')
-      verifyEqual(testcase, zoned_data.PositionInTime.x, [1 2 3 4 5 5   5 ]')
-
-      verifyEqual(testcase, zoned_data.RefinedSpeedProfile.x, [1   2 3 4   5  5   5 ]')
-      verifyEqual(testcase, zoned_data.RefinedSpeedProfile.v, [0.5 1 1 0.5 0  0   0 ]')
-      verifyEqual(testcase, zoned_data.RefinedSpeedProfile.t, [3   5 6 7   9  9.5 10]')
+      verifyEqual(testcase, zoned_data.Table1.TDerived, [0 2 3 4 5]' + 3, AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table2.DTRefined, [2 1 1 1]', AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table3.TIdentified, [0 2 3 4 5]' + 3, AbsTol=1e-12)
 
     end  % function
 
@@ -287,28 +224,15 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
 
     end  % function
 
-    function errorcase_InvalidInitialStopDuration(testcase)
+    function errorcase_InvalidInitialMoveDuration(testcase)
       %%
 
-      verifyError(testcase, @test_target, "buildZoneData:InvalidInitialStopDuration")
+      verifyError(testcase, @test_target, "buildZoneData:InvalidInitialMoveDuration")
       function test_target()
         mus1.sim.SpeedProfile.buildZoneData( ...
           HorizontalPosition  = {[0 1 2], [2 3 4]}, ...
           SpeedProfile        = {[0 1 0], [0 1 0]}, ...
-          InitialStopDuration = [0 1 2] );
-      end  % nested function
-
-    end  % function
-
-    function errorcase_InvalidFinalStopDuration(testcase)
-      %%
-
-      verifyError(testcase, @test_target, "buildZoneData:InvalidFinalStopDuration")
-      function test_target()
-        mus1.sim.SpeedProfile.buildZoneData( ...
-          HorizontalPosition = {[0 1 2], [2 3 4]}, ...
-          SpeedProfile       = {[0 1 0], [0 1 0]}, ...
-          FinalStopDuration  = [0 1 2] );
+          InitialMoveDuration = [0 1 2] );
       end  % nested function
 
     end  % function

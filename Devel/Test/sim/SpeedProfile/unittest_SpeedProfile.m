@@ -47,73 +47,24 @@ classdef unittest_SpeedProfile < matlab.unittest.TestCase
 
   methods (Test)
 
-    function PassingTest_1_1(testcase)
+    function PassingTest_2_1_1(testcase)
       verifyWarningFree(testcase, @test_target)
       function test_target
-        evalin("base", "ValidateSpeedProfile_1_buildZoneData_1zone_1_live")
+        evalin("base", "Validation_SpeedProfile_2_buildZoneData_1_1_live")
       end  % nested function
     end  % function
 
-    function PassingTest_1_2(testcase)
+    function PassingTest_2_2_1(testcase)
       verifyWarningFree(testcase, @test_target)
       function test_target
-        evalin("base", "ValidateSpeedProfile_1_buildZoneData_1zone_2_live")
+        evalin("base", "Validation_SpeedProfile_2_buildZoneData_2_1_live")
       end  % nested function
     end  % function
 
-    function PassingTest_1_3(testcase)
+    function PassingTest_3_1_1(testcase)
       verifyWarningFree(testcase, @test_target)
       function test_target
-        evalin("base", "ValidateSpeedProfile_1_buildZoneData_1zone_3_live")
-      end  % nested function
-    end  % function
-
-    function PassingTest_1_4(testcase)
-      verifyWarningFree(testcase, @test_target)
-      function test_target
-        evalin("base", "ValidateSpeedProfile_1_buildZoneData_1zone_4_live")
-      end  % nested function
-    end  % function
-
-    function PassingTest_1_5(testcase)
-      verifyWarningFree(testcase, @test_target)
-      function test_target
-        evalin("base", "ValidateSpeedProfile_1_buildZoneData_1zone_5_live")
-      end  % nested function
-    end  % function
-
-    function PassingTest_1_11(testcase)
-      verifyWarningFree(testcase, @test_target)
-      function test_target
-        evalin("base", "ValidateSpeedProfile_1_buildZoneData_1zone_11_live")
-      end  % nested function
-    end  % function
-
-    function PassingTest_1_12(testcase)
-      verifyWarningFree(testcase, @test_target)
-      function test_target
-        evalin("base", "ValidateSpeedProfile_1_buildZoneData_1zone_12_live")
-      end  % nested function
-    end  % function
-
-    function PassingTest_1_13(testcase)
-      verifyWarningFree(testcase, @test_target)
-      function test_target
-        evalin("base", "ValidateSpeedProfile_1_buildZoneData_1zone_13_live")
-      end  % nested function
-    end  % function
-
-    function PassingTest_2_1(testcase)
-      verifyWarningFree(testcase, @test_target)
-      function test_target
-        evalin("base", "ValidateSpeedProfile_1_buildZoneData_2zones_1_live")
-      end  % nested function
-    end  % function
-
-    function PassingTest_2_2(testcase)
-      verifyWarningFree(testcase, @test_target)
-      function test_target
-        evalin("base", "ValidateSpeedProfile_1_buildZoneData_2zones_2_live")
+        evalin("base", "Validation_SpeedProfile_3_getTimedProfile_1_1_live")
       end  % nested function
     end  % function
 
