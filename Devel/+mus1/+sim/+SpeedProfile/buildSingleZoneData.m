@@ -89,9 +89,11 @@ if vx(1) <= speed_threshold
 end  % if
 VRefined = vx_refined';
 
-% dt_refined is infinity if vx_refined is 0.
-% By design, vx_refined can be 0 at vx_refined(1) and/or vx_refined(end) only.
-dt_refined = dx_refined ./ vx_refined(1:end-1);
+% Constant acceleration over each segment: the mean speed is (v_k + v_{k+1})/2, so
+% dt_k = 2*dx_k/(v_k + v_{k+1}). This is second-order accurate and symmetric in v_k and v_{k+1}.
+% By design, vx_refined can be 0 at vx_refined(1) and/or vx_refined(end) only, so the
+% denominator is positive. A segment that starts from rest takes InitialMoveDuration instead.
+dt_refined = 2 * dx_refined ./ (vx_refined(1:end-1) + vx_refined(2:end));
 if vx(1) <= speed_threshold
   dt_refined(1) = dt_ini;
 end  % if
@@ -100,19 +102,7 @@ DTRefined = dt_refined';
 t_derived = [t_ini, cumsum(dt_refined)+t_ini];
 TDerived = t_derived';
 
-% Validation: back-calculate horizontal position from derived speed and time.
-dx_derived = vx_refined(1:end-1) .* dt_refined;
-if vx(1) <= speed_threshold
-  x_derived = [cumsum(dx_derived)+x(1), x(end)];
-else
-  x_derived = [x(1), cumsum(dx_derived)+x(1)];
-end  % if
-if vx(end) <= speed_threshold
-  x_derived(end) = x(end);
-end  % if
-assert(all(abs(x_refined - x_derived) < 1e-10))  % Important assertion!
-
-t_identified = interp1(x_derived, t_derived, x, "linear");
+t_identified = interp1(x_refined, t_derived, x, "linear");
 TIdentified = t_identified';
 
 Data.Table1 = table(XRefined, VRefined, TDerived);

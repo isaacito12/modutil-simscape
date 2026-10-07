@@ -51,13 +51,14 @@ classdef unittest_SpeedProfile_getTimedProfile < matlab.unittest.TestCase
       %%
       % Regression test for cl-1-analysis.md, finding 1. Before Step 2, InitialTime = [0 5] added
       % 5 to the end time of zone 1. StopDuration = 5 now states this explicitly.
-      % Zone 1 ends at t = 3.8195, so zone 2 starts at 3.8195 + 5 = 8.8195.
+      % Zone 1 ends at t = 4.1128, so zone 2 starts at 4.1128 + 5 = 9.1128.
+      % Updated in Step 4a (rule T). Before, with rule L: 3.8195 and 8.8195.
 
       timed_profile = getTwoZoneProfile(StopDuration = 5);
 
       t_at_junction = timed_profile.TDerived(abs(timed_profile.XRefined - 4) < 1e-12);
 
-      verifyEqual(testcase, t_at_junction, [3.819475345; 8.819475345], RelTol=1e-4)
+      verifyEqual(testcase, t_at_junction, [4.112816161; 9.112816161], RelTol=1e-4)
 
     end  % function
 

@@ -107,7 +107,9 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
     function test_1zone_2(testcase)
       %%
       % Start and stop at rest. The first segment takes InitialMoveDuration = 2.
-      % The other segments use the left-point rule dx/v = 1/1 = 1, so t = [0 2 3 4 5].
+      % The other segments use dt = 2*dx/(v_k + v_{k+1}): 2/2 = 1 at constant speed, and
+      % 2/(1 + 0) = 2 for the last one, which brakes to rest at constant deceleration.
+      % So t = [0 2 3 4 6].
       x  = [1 2 3 4 5];
       vx = [0 1 1 1 0];
 
@@ -119,14 +121,14 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
 
       verifyEqual(testcase, zoned_data.Table1.XRefined, [1 2 3 4 5]', AbsTol=1e-12)
       verifyEqual(testcase, zoned_data.Table1.VRefined, [0 1 1 1 0]', AbsTol=1e-12)
-      verifyEqual(testcase, zoned_data.Table1.TDerived, [0 2 3 4 5]', AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table1.TDerived, [0 2 3 4 6]', AbsTol=1e-12)
 
       verifyEqual(testcase, zoned_data.Table2.DXRefined, [1 1 1 1]', AbsTol=1e-12)
-      verifyEqual(testcase, zoned_data.Table2.DTRefined, [2 1 1 1]', AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table2.DTRefined, [2 1 1 2]', AbsTol=1e-12)
 
       verifyEqual(testcase, zoned_data.Table3.X, x')
       verifyEqual(testcase, zoned_data.Table3.V, vx')
-      verifyEqual(testcase, zoned_data.Table3.TIdentified, [0 2 3 4 5]', AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table3.TIdentified, [0 2 3 4 6]', AbsTol=1e-12)
 
     end  % function
 
@@ -142,9 +144,9 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
         ZoneStartTime = 3, ...
         InitialMoveDuration = 2 );
 
-      verifyEqual(testcase, zoned_data.Table1.TDerived, [0 2 3 4 5]' + 3, AbsTol=1e-12)
-      verifyEqual(testcase, zoned_data.Table2.DTRefined, [2 1 1 1]', AbsTol=1e-12)
-      verifyEqual(testcase, zoned_data.Table3.TIdentified, [0 2 3 4 5]' + 3, AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table1.TDerived, [0 2 3 4 6]' + 3, AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table2.DTRefined, [2 1 1 2]', AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table3.TIdentified, [0 2 3 4 6]' + 3, AbsTol=1e-12)
 
     end  % function
 
