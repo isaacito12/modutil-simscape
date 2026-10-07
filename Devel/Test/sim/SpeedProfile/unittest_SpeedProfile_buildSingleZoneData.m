@@ -89,5 +89,48 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       end  % nested function
     end  % function
 
+    function char_singleZone_endTime(testcase)
+      %%
+      % Characterization test: pins the current behavior (cl-1-analysis.md, findings 2 and 3).
+      % This is the single-zone reference for zone 2 of char_twoZones_zone2StartTime
+      % in unittest_SpeedProfile_getTimedProfile, but with N = 13 instead of 25 points.
+      % Steps 3 and 4 will intentionally change this expected value.
+
+      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        HorizontalPosition = [4 5 6 7 8], ...
+        SpeedProfile = [0 3 4 3 0], ...
+        InitialTime = 5, ...
+        InitialMoveDuration = 1, ...
+        NumInterp = 13 );
+
+      verifyEqual(testcase, data.Table1.TDerived(end), 7.514620509, RelTol=1e-4)
+
+    end  % function
+
+    function char_resolutionDependence(testcase)
+      %%
+      % Characterization test: pins the current behavior (cl-1-analysis.md, finding 3).
+      % With makima on v, v is proportional to (x - x0) near a rest point, so the integral
+      % of dx/v diverges logarithmically. The zone duration therefore keeps growing with N
+      % instead of converging. Step 4b will intentionally replace this test.
+
+      num_interp = [5 13 41 401];
+      expected_duration = [0.9166666667 1.514620509 2.169454855 3.424397520];
+
+      duration = zeros(size(num_interp));
+      for k = 1 : numel(num_interp)
+        data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+          HorizontalPosition = [4 5 6 7 8], ...
+          SpeedProfile = [0 3 4 3 0], ...
+          InitialTime = 0, ...
+          InitialMoveDuration = 0, ...
+          NumInterp = num_interp(k) );
+        duration(k) = data.Table1.TDerived(end);
+      end  % for
+
+      verifyEqual(testcase, duration, expected_duration, RelTol=1e-4)
+
+    end  % function
+
   end  % methods
 end  % classdef
