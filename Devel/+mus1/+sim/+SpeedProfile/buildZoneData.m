@@ -1,10 +1,23 @@
 function Result = buildZoneData(NameValuePair)
-
-% The speed v(x) is the makima interpolation of the specified points (see buildSingleZoneData),
-% so it passes through every specified point and v(t) is smooth. On the first and the last
-% segments, v(t) is a cubic in time instead, which joins makima smoothly, starts or stops in
-% finite time, and is continuous in the end speeds (no jump at the zero speed threshold). The
-% time follows from the specified points, independently of MaxStep.
+% buildZoneData  Time-based speed profile of each zone.
+%
+%   Result = mus1.sim.SpeedProfile.buildZoneData(HorizontalPosition=x, SpeedProfile=v)
+%   splits the profile into zones and returns a struct array with one element per zone.
+%   Table1 has the refined position XRefined, the speed VRefined, and the time TDerived.
+%   Table2 has the differences DXRefined and DTRefined. Table3 has the specified points and
+%   their times TIdentified. The times are absolute, so spliceZones only joins the tables.
+%
+%   The options ZoneTiming, StopDuration, ZoneStartTime, and MaxStep, and how the speed and
+%   the time are computed, are described in mus1.sim.SpeedProfile.getTimedProfile.
+%
+%   In short: v(x) is the makima interpolation of the specified points (see
+%   buildSingleZoneData), so it passes through every specified point and v(t) is smooth. On
+%   the first and the last segments, v(t) is a cubic in time instead, which joins makima
+%   smoothly, starts or stops in finite time, and is continuous in the end speeds (no jump at
+%   the zero speed threshold). The time follows from the specified points, independently of
+%   MaxStep.
+%
+%   See also mus1.sim.SpeedProfile.getTimedProfile, mus1.sim.SpeedProfile.spliceZones
 
 % Copyright 2026 The MathWorks, Inc.
 

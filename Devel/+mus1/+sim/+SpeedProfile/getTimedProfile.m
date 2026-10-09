@@ -1,4 +1,44 @@
 function Result = getTimedProfile(NameValuePair)
+% getTimedProfile  Speed profile over position, converted to a profile over time.
+%
+%   Result = mus1.sim.SpeedProfile.getTimedProfile(HorizontalPosition=x, SpeedProfile=v)
+%   returns a table with the refined position XRefined, the speed VRefined, and the time
+%   TDerived at which the position is reached. The time follows from dt = dx/v.
+%
+%   Zones
+%     A zone is a part of the profile that starts and ends at rest or at the ends of the
+%     profile. If HorizontalPosition and SpeedProfile are vectors, they are split into zones
+%     where the speed is at or below ZeroSpeedThreshold. If they are cell arrays, each cell is
+%     one zone. Inside a zone, the speed must be positive. The zones are computed separately
+%     (see buildZoneData) and joined in one table.
+%
+%   Placing the zones in time (ZoneTiming)
+%     "StopDuration" (default): zone 1 starts at t = 0, and each later zone starts
+%       StopDuration after the previous zone ends. StopDuration is the time at rest between the
+%       end of a zone and the start of the next zone; a scalar applies to every gap. If it is
+%       not specified, the zones are back to back.
+%     "ZoneStartTime": ZoneStartTime is the time at which each zone starts. It must not be
+%       earlier than the end of the previous zone.
+%     Specifying the option of the other mode is an error. A stop appears as two rows at the
+%     same position, both with v = 0. For back-to-back zones, the duplicate row is removed.
+%
+%   Resolution (MaxStep)
+%     The refined points of each zone are equally spaced, at most MaxStep apart. MaxStep only
+%     sets where the profile is sampled: the time at the specified points does not depend on it.
+%
+%   Speed between the specified points
+%     v(x) is the makima interpolation of the specified points. It passes through every
+%     specified point, and v(t) is smooth. On a segment between specified points, the time is
+%     the integral of 1/v over x, computed with integral.
+%
+%   Starting from and stopping at rest
+%     With v = 0 at a zone end, dt = dx/v would take infinite time to leave rest. Therefore, the
+%     first and the last segments of each zone are end caps: v is a cubic in time from the end
+%     speed (zero or not) that joins makima smoothly in speed and acceleration, covers the
+%     segment length, and has the smallest integral of the squared acceleration. The time is
+%     finite and continuous in the end speeds, so there is no jump at ZeroSpeedThreshold.
+%
+%   See also mus1.sim.SpeedProfile.buildZoneData, mus1.sim.SpeedProfile.buildSingleZoneData
 
 % Copyright 2026 The MathWorks, Inc.
 

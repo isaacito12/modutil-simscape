@@ -179,6 +179,32 @@ classdef unittest_SpeedProfile_getTimedProfile < matlab.unittest.TestCase
 
     end  % function
 
+    function test_originalComplaint_twoZoneMatchesSingleZone(testcase)
+      %%
+      % Regression test for the original complaint (cl-1-analysis.md): in
+      % Validation_SpeedProfile_3_getTimedProfile_1_1_live, zone 2 of the two-zone profile
+      % started later than the single-zone profile that should match it.
+      % The inputs are those of the validation script. The zones are not back to back
+      % (zone 1 ends before t = 5), so the junction row of zone 2 is kept and all its rows are compared.
+      x  = [0 1 3 4 5 7 8];
+      vx = [0 2 2 0 3 3 0];
+
+      two_zones = mus1.sim.SpeedProfile.getTimedProfile( ...
+        HorizontalPosition = x, SpeedProfile = vx, MaxStep = 1/4, ...
+        ZoneTiming = "ZoneStartTime", ZoneStartTime = [0 5] );
+      single_zone = mus1.sim.SpeedProfile.getTimedProfile( ...
+        HorizontalPosition = x(4:end), SpeedProfile = vx(4:end), MaxStep = 1/4, ...
+        ZoneTiming = "ZoneStartTime", ZoneStartTime = 5 );
+
+      actual = two_zones(two_zones.TDerived >= 5, :);
+
+      verifyEqual(testcase, height(actual), height(single_zone))
+      verifyEqual(testcase, actual.XRefined, single_zone.XRefined, AbsTol=1e-12)
+      verifyEqual(testcase, actual.VRefined, single_zone.VRefined, AbsTol=1e-12)
+      verifyEqual(testcase, actual.TDerived, single_zone.TDerived, AbsTol=1e-12)
+
+    end  % function
+
     function test_timeMonotonic(testcase)
       %%
       % Time never decreases, in either mode.

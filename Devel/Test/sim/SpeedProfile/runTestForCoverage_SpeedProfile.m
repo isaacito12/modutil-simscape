@@ -16,7 +16,9 @@ coverage_target_namespace_1 = "mus1.sim.SpeedProfile";
 test_files = [
   "unittest_SpeedProfile_buildSingleZoneData.m"
   "unittest_SpeedProfile_buildZoneData.m"
+  "unittest_SpeedProfile_getTimedProfile.m"
   "unittest_SpeedProfile_getZones.m"
+  "unittest_SpeedProfile_spliceZones.m"
   "unittest_SpeedProfile.m"
   ];
 test_files = fullfile(pwd, test_files);
