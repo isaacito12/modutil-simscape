@@ -9,10 +9,6 @@ arguments (Input)
 
   NameValuePair.InitialTime (1,1) double {mustBeNonnegative} = 0
 
-  % The time to move from x(1)==x_refined(1) to x_refined(2).
-  % This is used only if vx(1)<=speed_threshold, i.e., ignored if vx(1)>speed_threshold.
-  NameValuePair.InitialMoveDuration (1,1) double {mustBeNonnegative} = 1
-
   % Number of interpolation points
   NameValuePair.NumInterp (1,1) {mustBeInteger, mustBePositive} = 200
 end  % arguments
@@ -43,67 +39,125 @@ vx = NameValuePair.SpeedProfile;
 % t_ini = 2;
 t_ini = NameValuePair.InitialTime;
 
-% vx is treated as 0 below this threshold.
+% vx(1) and vx(end) are treated as 0 at or below this threshold, i.e., the zone starts
+% from rest and/or stops at rest.
 % speed_threshold = 1e-6;
 speed_threshold = NameValuePair.SpeedThreshold;
-
-% initial_move_duration is used if vx(1) is below the speed threshold.
-% Otherwise ignored.
-% initial_move_duration = 0;
-% initial_move_duration = 0.2;
-initial_move_duration = NameValuePair.InitialMoveDuration;
 
 num_interp = NameValuePair.NumInterp;
 
 %%
 
-if vx(1) > speed_threshold
-  dt_ini = 0;
-else
-  dt_ini = initial_move_duration;
+vx_specified = vx;
+if vx(1) <= speed_threshold
+  vx(1) = 0;
+end  % if
+if vx(end) <= speed_threshold
+  vx(end) = 0;
+end  % if
+
+num_points = numel(x);
+starts_at_rest = vx(1) == 0;
+stops_at_rest = vx(end) == 0;
+if num_points == 2 && starts_at_rest && stops_at_rest
+  id = errorID + "ZoneMustMove";
+  msg = mus1.CodeUtil.i18n("A zone with two points must not start and stop at rest.");
+
+  throw(MException(id, msg))
+
 end  % if
 
 x_refined = linspace(x(1), x(end), num_interp);
-if vx(1) <= speed_threshold
-  x_refined(1) = x(1);
-end  % if
-if vx(end) <= speed_threshold
-  x_refined(end) = x(end);
-end  % if
 XRefined = x_refined';
 
 dx_refined = diff(x_refined);
 DXRefined = dx_refined';
 
+% The speed profile v(x) is the makima interpolation of the specified points. It passes
+% through every specified (x, v) point and makes v(t) smooth, because the acceleration
+% a = v*dv/dx is continuous.
 vx_refined = interp1(x, vx, x_refined, "makima");
+
+% The first and the last segments cannot follow makima if the zone starts from or stops at rest:
+% with v(x0) = 0 and a finite slope s, dx/dt = s*(x - x0) near x0, so leaving rest would take
+% infinite time. Just above zero speed, makima would leave the end speed only slowly, so the time
+% would jump at SpeedThreshold. Therefore the first and the last segments are always "end caps":
+% v(t) is a cubic in time from the end speed (zero or not, see solveEndCap). It matches the speed
+% and the acceleration of the makima profile at the inner end of the segment, so v(t) stays
+% smooth there, and it covers the segment length exactly. The time is continuous in the speeds.
+% A zone with two points has one segment, which is one cap from its slower end.
+pp = makima(x, vx);
+dx = diff(x);
+slope = [pp.coefs(:,3)', ...
+  3*pp.coefs(end,1)*dx(end)^2 + 2*pp.coefs(end,2)*dx(end) + pp.coefs(end,3)];
+
+has_start_cap = num_points > 2 || vx(1) <= vx(2);
+has_stop_cap = num_points > 2 || ~has_start_cap;
+
+is_cap_segment = false(1, num_points-1);
+is_cap_segment(1) = has_start_cap;
+is_cap_segment(end) = is_cap_segment(end) || has_stop_cap;
+
 % vx_refined can contain negative elements, but they must be rejected.
-if any(vx_refined < 0)
-  id = errorID + "NegativeSpeedNotAllowed";
-  msg = mus1.CodeUtil.i18n("Refinement of speed profile yielded negative speed, which not allowed.");
+% Check the makima cubic of every moving segment, also between the refined points.
+for k = find(~is_cap_segment)
+  if minCubic(pp.coefs(k,:), dx(k)) <= 0
+    id = errorID + "NegativeSpeedNotAllowed";
+    msg = mus1.CodeUtil.i18n("Refinement of speed profile yielded negative speed, which not allowed.");
 
-  throw(MException(id, msg))
+    throw(MException(id, msg))
 
+  end  % if
+end  % for
+
+% Index k of the specified segment from x(k) to x(k+1) that contains each refined point.
+segment_index = discretize(x_refined, x);
+
+% Time on the moving segments: t(x) - t(x(k)) is the integral of 1/v from x(k) to x.
+% Each specified segment is integrated on its own, together with its refined points, so the
+% specified times do not depend on the refinement.
+dt_identified = zeros(1, num_points-1);
+dt_from_knot = zeros(size(x_refined));
+for k = find(~is_cap_segment)
+  is_in_segment = segment_index == k;
+  x_length = [dx(k), x_refined(is_in_segment) - x(k)];
+  t_segment = integral(@(s) x_length ./ ppval(pp, x(k) + s * x_length), 0, 1, ...
+    ArrayValued = true, RelTol = 1e-10, AbsTol = 1e-12);
+  dt_identified(k) = t_segment(1);
+  dt_from_knot(is_in_segment) = t_segment(2:end);
+end  % for
+
+% Time on the cap segments. The stop cap is solved in reversed coordinates.
+if has_start_cap
+  cap_start = solveEndCap(vx(1), vx(2), vx(2) * slope(2), dx(1));
+  dt_identified(1) = cap_start.Duration;
 end  % if
-if vx(1) <= speed_threshold
-  vx_refined(1) = 0;
+if has_stop_cap
+  cap_stop = solveEndCap(vx(end), vx(end-1), -vx(end-1) * slope(end-1), dx(end));
+  dt_identified(end) = cap_stop.Duration;
 end  % if
+
+t_identified = t_ini + [0, cumsum(dt_identified)];
+TIdentified = t_identified';
+
+t_derived = t_identified(segment_index) + dt_from_knot;
+if has_start_cap
+  is_in_cap = segment_index == 1;
+  [t_in_cap, vx_in_cap] = evaluateEndCap(cap_start, x_refined(is_in_cap) - x(1));
+  t_derived(is_in_cap) = t_identified(1) + t_in_cap;
+  vx_refined(is_in_cap) = vx_in_cap;
+end  % if
+if has_stop_cap
+  is_in_cap = segment_index == num_points - 1;
+  [t_in_cap, vx_in_cap] = evaluateEndCap(cap_stop, x(end) - x_refined(is_in_cap));
+  t_derived(is_in_cap) = t_identified(end) - t_in_cap;
+  vx_refined(is_in_cap) = vx_in_cap;
+end  % if
+TDerived = t_derived';
 VRefined = vx_refined';
 
-% Constant acceleration over each segment: the mean speed is (v_k + v_{k+1})/2, so
-% dt_k = 2*dx_k/(v_k + v_{k+1}). This is second-order accurate and symmetric in v_k and v_{k+1}.
-% By design, vx_refined can be 0 at vx_refined(1) and/or vx_refined(end) only, so the
-% denominator is positive. A segment that starts from rest takes InitialMoveDuration instead.
-dt_refined = 2 * dx_refined ./ (vx_refined(1:end-1) + vx_refined(2:end));
-if vx(1) <= speed_threshold
-  dt_refined(1) = dt_ini;
-end  % if
+dt_refined = diff(t_derived);
 DTRefined = dt_refined';
-
-t_derived = [t_ini, cumsum(dt_refined)+t_ini];
-TDerived = t_derived';
-
-t_identified = interp1(x_refined, t_derived, x, "linear");
-TIdentified = t_identified';
 
 Data.Table1 = table(XRefined, VRefined, TDerived);
 Data.Table1.Properties.Description = "Refined horizontal position x, speed v, and time t";
@@ -112,8 +166,135 @@ Data.Table2 = table(DXRefined, DTRefined);
 Data.Table2.Properties.Description = "Difference of consecutive horizontal positions dx and time points dt";
 
 X = x';
-V = vx';
+V = vx_specified';
 Data.Table3 = table(X, V, TIdentified);
 Data.Table3.Properties.Description = "Specified horizontal position vector and speed vector, together with corresponding time points";
+
+end  % function
+
+function Cap = solveEndCap(StartSpeed, EndSpeed, EndAcceleration, Length)
+% Speed over one segment from StartSpeed (zero or not) to EndSpeed, as a cubic in time tau:
+%   v = EndSpeed * (u0 + P*s + Q*s^2 + R*s^3), with s = tau/Duration, u0 = StartSpeed/EndSpeed.
+% EndSpeed, the acceleration EndAcceleration at s = 1, and the distance Length determine P, Q,
+% and R for a given duration. The duration is the one with the smallest integral of a^2 over
+% the segment, i.e., the smoothest motion, under v >= 0. From rest, the minimum often has
+% a(0) = 0.
+% In dimensionless form, w = Duration*EndSpeed/Length (2 at constant acceleration from rest)
+% and sigma = EndAcceleration*Length/EndSpeed^2 (0.5 at constant acceleration from rest).
+
+u0 = StartSpeed / EndSpeed;
+sigma = EndAcceleration * Length / EndSpeed^2;
+
+% P, Q, and R are linear in (w, 1, 1/w), so w*Cost is a Laurent polynomial in w with powers
+% w^2 to w^-2, and w^4 times dCost/dw is a polynomial of degree 4. Its positive real roots
+% are the candidates inside the feasible set (v >= 0).
+p = [sigma, -6 - 6*u0, 12];
+q = [-3*sigma, 15 + 9*u0, -24];
+r = [2*sigma, -8 - 4*u0, 12];
+cost_times_w = conv(p, p) + 2*conv(p, q) + (4*conv(q, q) + 6*conv(p, r))/3 + ...
+  3*conv(q, r) + 9*conv(r, r)/5;
+w_candidate = roots(cost_times_w .* (1:-1:-3))';
+if u0 == 0
+  % From rest, the boundary a(0) = 0 of the feasible set is known exactly.
+  w_candidate = [w_candidate, roots(p)'];
+end  % if
+w_candidate = real(w_candidate(abs(imag(w_candidate)) <= 1e-12 * abs(w_candidate) & ...
+  real(w_candidate) > 0));
+
+% The minimum can also be on another part of the boundary of the feasible set. Find the
+% boundary points on a grid around the duration of constant acceleration, w = 2/(1 + u0),
+% and refine them by bisection.
+w_grid = 2 / (1 + u0) * logspace(-3, 3, 601);
+is_feasible = arrayfun(@(w) isfinite(capCost(w, u0, sigma)), w_grid);
+for k = find(is_feasible(1:end-1) ~= is_feasible(2:end))
+  w_feasible = w_grid(k + ~is_feasible(k));
+  w_infeasible = w_grid(k + is_feasible(k));
+  for iteration = 1:60
+    w_mid = (w_feasible + w_infeasible) / 2;
+    if isfinite(capCost(w_mid, u0, sigma))
+      w_feasible = w_mid;
+    else
+      w_infeasible = w_mid;
+    end  % if
+  end  % for
+  w_candidate(end+1) = w_feasible; %#ok<AGROW>
+end  % for
+
+cost_candidate = arrayfun(@(w) capCost(w, u0, sigma), w_candidate);
+[cost_min, k] = min(cost_candidate);
+if isempty(cost_min) || ~isfinite(cost_min)
+  % e.g., x = [0 1 2] and v = [0 1 30] (sigma = 11): the speed rises too steeply next to
+  % the end point.
+  id = "buildSingleZoneData:EndTransitionNotFound";
+  msg = mus1.CodeUtil.i18n("Speed profile is too steep next to an end point to start or stop smoothly. Add points near the end point.");
+
+  throw(MException(id, msg))
+
+end  % if
+w = w_candidate(k);
+
+[~, pqr] = capCost(w, u0, sigma);
+Cap.Duration = w * Length / EndSpeed;
+Cap.Speed = EndSpeed;
+Cap.Coefficients = [u0 pqr];
+
+end  % function
+
+function [Cost, PQR] = capCost(W, U0, Sigma)
+% Integral of a^2 over the cap, up to the factor EndSpeed^3/Length. Inf if the speed becomes
+% negative.
+
+p = Sigma*W - 6 - 6*U0 + 12/W;
+q = -3*Sigma*W + 15 + 9*U0 - 24/W;
+r = 2*Sigma*W - 8 - 4*U0 + 12/W;
+
+% From rest, p = 0 within rounding is a(0) = 0, so it is set to 0 exactly.
+if U0 == 0 && p > -1e-12
+  p = max(p, 0);
+end  % if
+PQR = [p q r];
+
+% v/EndSpeed = u0 + p*s + q*s^2 + r*s^3 must be nonnegative for 0 <= s <= 1.
+if minCubic([r q p U0], 1) >= 0
+  Cost = (p^2 + 2*p*q + (4*q^2 + 6*p*r)/3 + 3*q*r + 9*r^2/5) / W;
+else
+  Cost = Inf;
+end  % if
+
+end  % function
+
+function [Time, Speed] = evaluateEndCap(Cap, Distance)
+% Time from the end point and speed at the distances from the end point, by bisection in s
+% (the distance increases with s because the speed is nonnegative).
+
+u0 = Cap.Coefficients(1);
+p = Cap.Coefficients(2);
+q = Cap.Coefficients(3);
+r = Cap.Coefficients(4);
+distance_at = @(s) Cap.Duration * Cap.Speed * (u0*s + p*s.^2/2 + q*s.^3/3 + r*s.^4/4);
+
+s_low = zeros(size(Distance));
+s_high = ones(size(Distance));
+for iteration = 1:60
+  s_mid = (s_low + s_high) / 2;
+  is_below = distance_at(s_mid) < Distance;
+  s_low(is_below) = s_mid(is_below);
+  s_high(~is_below) = s_mid(~is_below);
+end  % for
+s = (s_low + s_high) / 2;
+% The end point itself has exactly zero time and the specified speed.
+s(Distance <= 0) = 0;
+
+Time = Cap.Duration * s;
+Speed = Cap.Speed * (u0 + p*s + q*s.^2 + r*s.^3);
+
+end  % function
+
+function MinValue = minCubic(Coefficients, Length)
+% Minimum of c1*u^3 + c2*u^2 + c3*u + c4 over 0 <= u <= Length.
+
+u = [0, Length, roots(polyder(Coefficients))'];
+u = real(u(abs(imag(u)) < eps & real(u) >= 0 & real(u) <= Length));
+MinValue = min(polyval(Coefficients, u));
 
 end  % function

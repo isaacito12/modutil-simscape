@@ -89,74 +89,85 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       end  % nested function
     end  % function
 
-    function char_singleZone_endTime(testcase)
+
+    function test_singleZone_endTime(testcase)
       %%
-      % Characterization test: pins the current behavior (cl-1-analysis.md, findings 2 and 3).
-      % This is the single-zone reference for zone 2 of char_twoZones_zone2StartTime
-      % in unittest_SpeedProfile_getTimedProfile, but with N = 13 instead of 25 points.
-      % Updated in Step 4a (rule T, dt = 2*dx/(v_k + v_{k+1})): 7.514620509 -> 7.744270320.
-      % Step 4b will intentionally change this expected value again.
+      % Step 4b (makima v(x) with end caps). Characterization: the zone ends at 5 + 2.2465269.
+      % The moving segments 2 and 3 take 0.2779640 each, the end caps (segments 1 and 4) take
+      % 0.8452995 each. This is the single-zone reference for zone 2 of
+      % char_twoZones_zone2StartTime in unittest_SpeedProfile_getTimedProfile.
+      % Replaces char_singleZone_endTime (Step 4a value 7.744270320, which depended on N).
 
       data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
         HorizontalPosition = [4 5 6 7 8], ...
         SpeedProfile = [0 3 4 3 0], ...
         InitialTime = 5, ...
-        InitialMoveDuration = 1, ...
         NumInterp = 13 );
 
-      verifyEqual(testcase, data.Table1.TDerived(end), 7.744270320, RelTol=1e-4)
+      verifyEqual(testcase, data.Table1.TDerived(end), 7.246526902956562, AbsTol=1e-9)
+      verifyEqual(testcase, data.Table3.TIdentified, ...
+        [5 5.845299461620737 6.123263451478281 6.401227441335825 7.246526902956562]', AbsTol=1e-9)
 
     end  % function
 
-    function char_resolutionDependence(testcase)
+    function test_restProfile_resolutionInvariance(testcase)
       %%
-      % Characterization test: pins the current behavior (cl-1-analysis.md, finding 3).
-      % With makima on v, v is proportional to (x - x0) near a rest point, so the integral
-      % of dx/v diverges logarithmically. The zone duration therefore keeps growing with N
-      % instead of converging. Step 4b will intentionally replace this test.
-      % Updated in Step 4a (rule T). Before, with rule L: [0.9166666667 1.514620509 2.169454855 3.424397520].
-      % N = 5 by hand: the grid is the specified points, so dt = [0, 2/7, 2/7, 2/3] and the
-      % duration is 4/7 + 2/3 = 1.2380952381.
+      % Step 4b. The direct fix for cl-1-analysis.md, finding 3: the zone duration does not depend
+      % on the resolution. With makima on v up to the rest points, v was proportional to (x - x0)
+      % near a rest point, so the duration grew with N: [1.2381 1.7443 2.3817 3.6350] for
+      % N = [5 13 41 401] in Step 4a. The end caps give a finite duration, the same at every N.
+      % Replaces char_resolutionDependence.
 
-      num_interp = [5 13 41 401];
-      expected_duration = [1.2380952381 1.744270320 2.381693543 3.634976632];
-
-      duration = zeros(size(num_interp));
-      for k = 1 : numel(num_interp)
+      for num_interp = [5 7 13 41 401]
         data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
           HorizontalPosition = [4 5 6 7 8], ...
           SpeedProfile = [0 3 4 3 0], ...
-          InitialTime = 0, ...
-          InitialMoveDuration = 0, ...
-          NumInterp = num_interp(k) );
-        duration(k) = data.Table1.TDerived(end);
-      end  % for
+          NumInterp = num_interp );
 
-      verifyEqual(testcase, duration, expected_duration, RelTol=1e-4)
+        verifyEqual(testcase, data.Table1.TDerived(end), 2.246526902956562, AbsTol=1e-9)
+      end  % for
 
     end  % function
 
     function test_firstSpeedEqualToThreshold_treatedAsZero(testcase)
       %%
       % A first speed equal to SpeedThreshold is treated as zero, i.e., the zone starts from rest.
-      % The first segment takes InitialMoveDuration = 1. The other takes 2*dx/(v_k + v_{k+1}) = 2/4 = 0.5.
+      % Characterization: the start cap takes 4 - 2*sqrt(2), and the stop cap (from 2 to 2,
+      % matching the makima acceleration at x = 1) takes 0.4886.
 
       data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
         HorizontalPosition = [0 1 2], ...
         SpeedProfile = [1e-6 2 2], ...
         SpeedThreshold = 1e-6, ...
         InitialTime = 0, ...
-        InitialMoveDuration = 1, ...
         NumInterp = 3 );
 
       verifyEqual(testcase, data.Table1.VRefined, [0 2 2]', AbsTol=1e-12)
-      verifyEqual(testcase, data.Table1.TDerived, [0 1 1.5]', AbsTol=1e-12)
+      verifyEqual(testcase, data.Table1.TDerived, [0 4-2*sqrt(2) 1.660178060989715]', AbsTol=1e-9)
+      verifyEqual(testcase, data.Table3.V, [1e-6 2 2]')
+
+    end  % function
+
+    function test_speedThreshold_continuity(testcase)
+      %%
+      % Step 4b. A first speed just above SpeedThreshold gives almost the same duration as a
+      % start from rest, because the first segment is an end cap in both cases. With makima on
+      % the first segment, the duration jumped at the threshold: 2.2465 at 1e-6, 5.3552 at 2e-6.
+      data_rest = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        HorizontalPosition = [4 5 6 7 8], SpeedProfile = [0 3 4 3 0], NumInterp = 41 );
+
+      for first_speed = [2e-6 1e-4]
+        data_moving = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+          HorizontalPosition = [4 5 6 7 8], SpeedProfile = [first_speed 3 4 3 0], NumInterp = 41 );
+
+        verifyEqual(testcase, data_moving.Table1.TDerived(end), data_rest.Table1.TDerived(end), AbsTol=2*first_speed)
+      end  % for
 
     end  % function
 
     function test_constantSpeed_timeEqualsDistanceOverSpeed(testcase)
       %%
-      % Step 4a. Constant speed 2 over a distance of 10 takes 10/2 = 5, at any resolution.
+      % Constant speed 2 over a distance of 10 takes 10/2 = 5, at any resolution.
 
       for num_interp = [2 5 101]
         data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
@@ -167,69 +178,163 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
 
     end  % function
 
-    function test_linearSpeedInX_convergesToLog(testcase)
+    function test_startFromRest_cap(testcase)
       %%
-      % Step 4a. Makima through two points is linear, so v(x) = 1 + x on [0 1] and the exact time
-      % is the integral of 1/(1 + x), i.e., ln 2. Rule T has a second-order error, about 4.9e-6
-      % at N = 81. Rule L has a first-order error, about 3.1e-3.
+      % Step 4b. x = [0 8], v = [0 4]: the whole zone is one end cap. It starts at v = 0, ends at
+      % the specified speed 4, the speed rises monotonically, and the duration does not depend on
+      % the resolution. Characterization: 5.4891. (Constant acceleration would take 4, but its
+      % acceleration jumps at the start.)
 
-      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
-        HorizontalPosition = [0 1], SpeedProfile = [1 2], NumInterp = 81 );
+      for num_interp = [2 5 101]
+        data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+          HorizontalPosition = [0 8], SpeedProfile = [0 4], NumInterp = num_interp );
 
-      verifyLessThan(testcase, abs(data.Table1.TDerived(end) - log(2)), 1e-5)
+        verifyEqual(testcase, data.Table1.TDerived(end), 5.489125293076002, AbsTol=1e-9)
+        verifyEqual(testcase, data.Table1.VRefined([1 end]), [0 4]', AbsTol=1e-12)
+        verifyTrue(testcase, all(diff(data.Table1.VRefined) > 0))
+      end  % for
 
     end  % function
 
-    function test_quadratureOrder(testcase)
+    function test_accelerateThenBrake(testcase)
       %%
-      % Step 4a. Halving the grid spacing (N -> 2N - 1) divides the error by 4 for a second-order
-      % rule, so log2(err(N)/err(2N - 1)) is 2. The end speeds differ on purpose: if they are
-      % equal, the first-order error term of rule L cancels and L also looks second order.
+      % Step 4b. x = [0 1 2], v = [0 2 0]: two end caps, a start and a mirrored stop.
+      % Each takes 1, so the zone takes 2 and the peak speed is at t = 1.
 
-      num_interp = [21 41 81];
-      err = zeros(size(num_interp));
-      for k = 1 : numel(num_interp)
-        data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
-          HorizontalPosition = [0 1], SpeedProfile = [1 2], NumInterp = num_interp(k) );
-        err(k) = data.Table1.TDerived(end) - log(2);
-      end  % for
+      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        HorizontalPosition = [0 1 2], SpeedProfile = [0 2 0], NumInterp = 41 );
 
-      verifyEqual(testcase, log2(err(1:end-1) ./ err(2:end)), [2 2], AbsTol=0.1)
+      [~, k_peak] = max(data.Table1.VRefined);
+      verifyEqual(testcase, data.Table1.TDerived(end), 2, AbsTol=1e-9)
+      verifyEqual(testcase, data.Table1.TDerived(k_peak), 1, AbsTol=1e-9)
+      verifyEqual(testcase, data.Table3.TIdentified, [0 1 2]', AbsTol=1e-9)
+
+    end  % function
+
+    function test_refinedTime_matchesIntegral(testcase)
+      %%
+      % Step 4b. On the moving segments (all but the first and the last), every refined time is
+      % the integral of 1/v(x) from x(2), with v(x) the makima interpolation of the specified
+      % points, derived here independently. N = 7 puts most specified points between refined
+      % points.
+      x = 0:4;
+      vx = [1 5 3 4 2];
+
+      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        HorizontalPosition = x, SpeedProfile = vx, NumInterp = 7 );
+
+      is_moving = (data.Table1.XRefined >= x(2)) & (data.Table1.XRefined <= x(end-1));
+      t_expected = data.Table3.TIdentified(2) + arrayfun(@(x_end) integral( ...
+        @(xi) 1 ./ interp1(x, vx, xi, "makima"), x(2), x_end, RelTol=1e-13, AbsTol=1e-14), ...
+        data.Table1.XRefined(is_moving));
+
+      verifyEqual(testcase, nnz(is_moving), 3)
+      verifyEqual(testcase, data.Table1.TDerived(is_moving), t_expected, AbsTol=1e-9)
+
+    end  % function
+
+    function test_passesThroughSpecifiedSpeed(testcase)
+      %%
+      % Step 4b. The refined speed passes through every specified (x, v) point, and on the moving
+      % segments it is the makima interpolation of v(x).
+      % N = 51 puts the specified points on the refined grid.
+      x = 0:5;
+      vx = [0 3 4 2 3 0];
+
+      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        HorizontalPosition = x, SpeedProfile = vx, NumInterp = 51 );
+
+      x_refined = data.Table1.XRefined;
+      v_refined = data.Table1.VRefined;
+      [is_knot, knot_index] = ismembertol(x, x_refined, 1e-12);
+      verifyTrue(testcase, all(is_knot))
+      verifyEqual(testcase, v_refined(knot_index), vx', AbsTol=1e-9)
+
+      is_moving = (x_refined >= x(2)) & (x_refined <= x(end-1));
+      verifyEqual(testcase, v_refined(is_moving), interp1(x, vx, x_refined(is_moving), "makima"), AbsTol=1e-12)
 
     end  % function
 
     function test_reversalSymmetry(testcase)
       %%
-      % Step 4a. Driving the profile backwards takes the same time. Makima and the grid are
-      % symmetric, and rule T is symmetric in v_k and v_{k+1}. Rule L differs by about 0.05 here.
-      x = 0:4;
-      vx = [1 5 3 4 2];
+      % Driving the profile backwards takes the same time. makima, the grid, and the end caps
+      % (the stop is the mirrored start) are all symmetric. A zone with two points is one cap from
+      % its slower end, in either direction.
 
-      data_forward = mus1.sim.SpeedProfile.buildSingleZoneData( ...
-        HorizontalPosition = x, SpeedProfile = vx, NumInterp = 41 );
-      data_backward = mus1.sim.SpeedProfile.buildSingleZoneData( ...
-        HorizontalPosition = x, SpeedProfile = fliplr(vx), NumInterp = 41 );
+      for vx = {[1 5 3 4 2], [0 3 4 2 0], [1 3]}
+        x = linspace(0, 4, numel(vx{1}));
+        data_forward = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+          HorizontalPosition = x, SpeedProfile = vx{1}, NumInterp = 41 );
+        data_backward = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+          HorizontalPosition = x, SpeedProfile = fliplr(vx{1}), NumInterp = 41 );
 
-      verifyEqual(testcase, data_forward.Table1.TDerived(end), data_backward.Table1.TDerived(end), AbsTol=1e-12)
+        verifyEqual(testcase, data_forward.Table1.TDerived(end), data_backward.Table1.TDerived(end), AbsTol=1e-9)
+      end  % for
 
     end  % function
 
-    function test_backCalculatedPosition(testcase)
+    function test_smoothAtEndCapJunction(testcase)
       %%
-      % Step 4a. With rule T, the mean speed (v_k + v_{k+1})/2 times dt_k is the segment length,
-      % so the positions follow back from v and t. The first segment starts from rest and takes
-      % InitialMoveDuration (Step 4b), so it is excluded.
+      % Step 4b. The end cap matches the speed and the acceleration of makima where it meets the
+      % moving segments (x = 5 and x = 7), so v(t) has no kink there. The acceleration is
+      % estimated from the refined points on both sides of the junction. The caps also start and
+      % stop with zero acceleration, so the first and last refined accelerations are small.
 
       data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
-        HorizontalPosition = [4 5 6 7 8], SpeedProfile = [0 3 4 3 0], ...
-        InitialMoveDuration = 1, NumInterp = 25 );
+        HorizontalPosition = [4 5 6 7 8], SpeedProfile = [0 3 4 3 0], NumInterp = 4001 );
 
-      x_refined = data.Table1.XRefined;
+      v = data.Table1.VRefined;
+      x_mid = (data.Table1.XRefined(1:end-1) + data.Table1.XRefined(2:end)) / 2;
+      acceleration = diff(v) ./ data.Table2.DTRefined;
+
+      for x_junction = [5 7]
+        k = find(x_mid < x_junction, 1, "last");
+        verifyEqual(testcase, acceleration(k+1), acceleration(k), RelTol=1e-3)
+      end  % for
+      verifyLessThan(testcase, abs(acceleration([1 end])), 0.2 * max(abs(acceleration)))
+
+    end  % function
+
+    function errorcase_negativeSpeed(testcase)
+      %%
+      % Step 4b. makima of x = 0:5, v = [0 6 0.3 0.3 6 0] dips below zero between x = 2 and 3
+      % (minimum -0.297). This is rejected, even when no refined point falls on the dip.
+
+      verifyError(testcase, @() mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        HorizontalPosition = 0:5, SpeedProfile = [0 6 0.3 0.3 6 0], NumInterp = 6 ), ...
+        "buildSingleZoneData:NegativeSpeedNotAllowed")
+
+    end  % function
+
+    function char_steepStart(testcase)
+      %%
+      % Step 4b. Characterization: x = [0 1 2], v = [0 1 30]. makima rises so steeply at x = 1
+      % (sigma = 11 in solveEndCap) that the smoothest start cap overshoots to about 2.06 and
+      % almost stops again (about 0.016) before it reaches v = 1 at x = 1. The speed stays
+      % nonnegative, and the knots keep their specified speeds.
+
+      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        HorizontalPosition = [0 1 2], SpeedProfile = [0 1 30], NumInterp = 2001 );
+
       v_refined = data.Table1.VRefined;
-      dt = diff(data.Table1.TDerived);
-      dx_derived = (v_refined(2:end-1) + v_refined(3:end)) / 2 .* dt(2:end);
+      is_cap = data.Table1.XRefined <= 1;
+      verifyGreaterThanOrEqual(testcase, v_refined, 0)
+      verifyEqual(testcase, v_refined([1 1001 end]), [0 1 30]', AbsTol=1e-9)
+      verifyEqual(testcase, max(v_refined(is_cap)), 2.059, AbsTol=1e-3)
+      verifyEqual(testcase, data.Table1.TDerived(end), 1.093220, AbsTol=1e-6)
 
-      verifyEqual(testcase, x_refined(2) + cumsum(dx_derived), x_refined(3:end), AbsTol=1e-10)
+    end  % function
+
+    function test_noZeroDurationSegments(testcase)
+      %%
+      % Step 4b. Time strictly increases within a zone, also from rest. Before, the segment from
+      % rest took InitialMoveDuration, and 0 made two refined points have the same time
+      % (cl-1-analysis.md, finding 4).
+
+      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        HorizontalPosition = [4 5 6 7 8], SpeedProfile = [0 3 4 3 0], NumInterp = 401 );
+
+      verifyTrue(testcase, all(diff(data.Table1.TDerived) > 0))
 
     end  % function
 

@@ -47,33 +47,35 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
 
   methods (Test)
 
-    function errorcase_1(testcase)
+    function test_noNegativeSpeed_1(testcase)
       %%
-      % The makima refinement of this profile undershoots below zero between x = 770 and 800.
-      % The negative speed is detected in buildSingleZoneData, so the error ID comes from there.
+      % Step 4b. With makima on v, the refinement of this profile undershot below zero between
+      % x = 770 and 800, and buildSingleZoneData threw NegativeSpeedNotAllowed (former errorcase_1).
+      % Since Step 4b, the last segment, 770 to 800, stops at rest with an end cap instead of
+      % makima, and the cap's speed is positive by construction.
 
-      verifyError(testcase, @test_target, "buildSingleZoneData:NegativeSpeedNotAllowed")
-      function test_target()
-        mus1.sim.SpeedProfile.buildZoneData( ...
-          HorizontalPosition = [0 50 60 70 150 200 250 300 400 500 550 600 700 750 770 800], ...
-          SpeedProfile       = [0 10 10 10 30  30  30  30  30  30  20  20  20  20  5  0  ], ...
-          ZeroSpeedThreshold = 1e-6, ...
-          MaxStep = 2 );
-      end  % nested function
+      zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
+        HorizontalPosition = [0 50 60 70 150 200 250 300 400 500 550 600 700 750 770 800], ...
+        SpeedProfile       = [0 10 10 10 30  30  30  30  30  30  20  20  20  20  5  0  ], ...
+        ZeroSpeedThreshold = 1e-6, ...
+        MaxStep = 2 );
+
+      verifyNumElements(testcase, zoned_data, 1)
+      verifyGreaterThanOrEqual(testcase, zoned_data.Table1.VRefined, 0)
+      verifyGreaterThanOrEqual(testcase, min(zoned_data.Table1.VRefined(2:end-1)), 0.1)
 
     end  % function
 
     function test_strictascend_1(testcase)
       %%
-      % InitialMoveDuration must be positive here. With 0, the first two refined points have the
-      % same time because the profile starts from rest.
+      % The profile starts from rest. The first segment accelerates from rest and takes a
+      % positive time (Step 4b), so no two refined points have the same time.
 
       zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
         HorizontalPosition = [0 50 60 70 150 200 250 300 400 500 550 600 700 750 770 800], ...
         SpeedProfile       = [0 10 10 10 30  30  30  30  30  30  20  20  20  20  10  0  ], ...
         ZeroSpeedThreshold = 1e-6, ...
-        MaxStep = 2, ...
-        InitialMoveDuration = 1 );
+        MaxStep = 2 );
 
       verifyNumElements(testcase, zoned_data, 1)
       verifyTrue(testcase, issorted(zoned_data.Table1.TDerived, "strictascend"))
@@ -106,16 +108,14 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
 
     function test_1zone_2(testcase)
       %%
-      % Start and stop at rest. The first segment takes InitialMoveDuration = 2.
-      % The other segments use dt = 2*dx/(v_k + v_{k+1}): 2/2 = 1 at constant speed, and
-      % 2/(1 + 0) = 2 for the last one, which brakes to rest at constant deceleration.
-      % So t = [0 2 3 4 6].
+      % Start and stop at rest. The middle segments run at constant speed 1 (makima is flat
+      % there) and take 1 each. The end caps meet a flat makima, so each takes 2*dx/v = 2
+      % (sigma = 0 in solveEndCap). So t = [0 2 3 4 6].
       x  = [1 2 3 4 5];
       vx = [0 1 1 1 0];
 
       zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
-        HorizontalPosition=x, SpeedProfile=vx, MaxStep=1, ...
-        InitialMoveDuration = 2 );
+        HorizontalPosition=x, SpeedProfile=vx, MaxStep=1 );
 
       verifyNumElements(testcase, zoned_data, 1)
 
@@ -141,8 +141,7 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
       zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
         HorizontalPosition=x, SpeedProfile=vx, MaxStep=1, ...
         ZoneTiming = "ZoneStartTime", ...
-        ZoneStartTime = 3, ...
-        InitialMoveDuration = 2 );
+        ZoneStartTime = 3 );
 
       verifyEqual(testcase, zoned_data.Table1.TDerived, [0 2 3 4 6]' + 3, AbsTol=1e-12)
       verifyEqual(testcase, zoned_data.Table2.DTRefined, [2 1 1 2]', AbsTol=1e-12)
@@ -228,7 +227,6 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
       zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
         HorizontalPosition = [0 0.5 1 26 51 76 101], ...
         SpeedProfile       = [0 1   0 10 15 10 0  ], ...
-        InitialMoveDuration = 0.1, ...
         MaxStep = 0.5 );
 
       verifyNumElements(testcase, zoned_data, 2)
@@ -352,19 +350,6 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
           HorizontalPosition = {[0 1 2], [2 3 4]}, ...
           SpeedProfile       = {[0 1 0], [0 1 0]}, ...
           ZoneTiming         = "ZoneStartTime" );
-      end  % nested function
-
-    end  % function
-
-    function errorcase_InvalidInitialMoveDuration(testcase)
-      %%
-
-      verifyError(testcase, @test_target, "buildZoneData:InvalidInitialMoveDuration")
-      function test_target()
-        mus1.sim.SpeedProfile.buildZoneData( ...
-          HorizontalPosition  = {[0 1 2], [2 3 4]}, ...
-          SpeedProfile        = {[0 1 0], [0 1 0]}, ...
-          InitialMoveDuration = [0 1 2] );
       end  % nested function
 
     end  % function

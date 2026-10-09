@@ -1,8 +1,10 @@
 function Result = buildZoneData(NameValuePair)
 
-% The k-th refined speed is derived with the mid-point formula from the specified v[k] and v[k+1].
-% For example, if v[1]=0 and v[2]=1, v_refined[1]=0.5.
-% The final refined speed V_refined[end] is v[end] because there is no v[end+1].
+% The speed v(x) is the makima interpolation of the specified points (see buildSingleZoneData),
+% so it passes through every specified point and v(t) is smooth. On the first and the last
+% segments, v(t) is a cubic in time instead, which joins makima smoothly, starts or stops in
+% finite time, and is continuous in the end speeds (no jump at the zero speed threshold). The
+% time follows from the specified points, independently of MaxStep.
 
 % Copyright 2026 The MathWorks, Inc.
 
@@ -32,8 +34,6 @@ arguments (Input)
   % Time at which each zone starts. Must not be earlier than the end of the previous zone.
   % Required if ZoneTiming is "ZoneStartTime", and not allowed otherwise.
   NameValuePair.ZoneStartTime (1,:) double {mustBeNonnegative}
-
-  NameValuePair.InitialMoveDuration (1,:) double {mustBeNonnegative} = 0
 end  % arguments
 
 arguments (Output)
@@ -148,19 +148,6 @@ else
   end  % if
 end  % if
 
-if isscalar(NameValuePair.InitialMoveDuration)
-  initial_move_duration = NameValuePair.InitialMoveDuration * ones(1, num_zones);
-else
-  initial_move_duration = NameValuePair.InitialMoveDuration;
-  if length(initial_move_duration) ~= num_zones
-    id = errorID + "InvalidInitialMoveDuration";
-    msg = mus1.CodeUtil.i18n("InitialMoveDuration must be either a scalar or a vector whose length is the same as HorizontalPosition.");
-
-    throw(MException(id, msg))
-
-  end  % if
-end  % if
-
 %%
 
 Result = struct;
@@ -192,7 +179,6 @@ for zone_k = 1 : num_zones
     SpeedProfile = vx_specified_vec, ...
     SpeedThreshold = speed_threshold, ...
     InitialTime = t_start, ...
-    InitialMoveDuration = initial_move_duration(zone_k), ...
     NumInterp = num_xpoints(zone_k) );
 
   t_end_prev = data.Table1.TDerived(end);
