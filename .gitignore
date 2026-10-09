@@ -5,6 +5,9 @@ cl-*.md
 # Ignore ".../test-result/" at any folder depth
 **/test-result/
 
+# Code coverage reports at any folder depth, e.g. from runTestForCoverage_*.m
+**/code-coverage*
+
 # ---
 # MATLAB specific ignores
 # ---
