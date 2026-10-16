@@ -55,12 +55,13 @@ classdef unittest_SpeedProfile_getTimedProfile < matlab.unittest.TestCase
       % speed on the middle segments, and end caps that meet a flat makima at both ends), so
       % zone 2 starts at 3 + 5 = 8.
       % Updated in Step 4b. Before: 4.1128 and 9.1128 (Step 4a), 3.8195 and 8.8195 (rule L).
+      % Plan 2: the stop also has a mid row at (3 + 8)/2 = 5.5.
 
       timed_profile = getTwoZoneProfile(StopDuration = 5);
 
       t_at_junction = timed_profile.TDerived(abs(timed_profile.XRefined - 4) < 1e-12);
 
-      verifyEqual(testcase, t_at_junction, [3; 8], AbsTol=1e-12)
+      verifyEqual(testcase, t_at_junction, [3; 5.5; 8], AbsTol=1e-12)
 
     end  % function
 
@@ -102,22 +103,24 @@ classdef unittest_SpeedProfile_getTimedProfile < matlab.unittest.TestCase
 
     function test_stopBetweenZones(testcase)
       %%
-      % StopDuration = 5: the vehicle rests at x = 4 for 5 s. Both rows at x = 4 are kept,
-      % both have v = 0, and their times differ by exactly 5.
+      % StopDuration = 5: the vehicle rests at x = 4 for 5 s. Both rows at x = 4 are kept, and
+      % a mid row is inserted halfway between them (plan 2), so 25 + 25 + 1 = 51 rows. All three
+      % have v = 0, and they are 2.5 apart.
 
       timed_profile = getTwoZoneProfile(StopDuration = 5);
 
       is_junction = abs(timed_profile.XRefined - 4) < 1e-12;
 
-      verifyEqual(testcase, height(timed_profile), 50)
-      verifyEqual(testcase, timed_profile.VRefined(is_junction), [0; 0])
-      verifyEqual(testcase, diff(timed_profile.TDerived(is_junction)), 5, AbsTol=1e-12)
+      verifyEqual(testcase, height(timed_profile), 51)
+      verifyEqual(testcase, timed_profile.VRefined(is_junction), [0; 0; 0])
+      verifyEqual(testcase, diff(timed_profile.TDerived(is_junction)), [2.5; 2.5], AbsTol=1e-12)
 
     end  % function
 
     function test_stopDuration_scalarAppliesToEveryGap(testcase)
       %%
       % Three zones: a scalar StopDuration gives the same result as one value per gap.
+      % 3*25 - 2 + 2 = 75 rows before plan 2; each of the 2 stops now has a mid row: 77.
       x  = 0:12;
       vx = [0 2 2 2 0 3 4 3 0 1 1 1 0];
 
@@ -129,22 +132,23 @@ classdef unittest_SpeedProfile_getTimedProfile < matlab.unittest.TestCase
         MaxStep = 1/6, StopDuration = [2 2] );
 
       verifyEqual(testcase, timed_scalar, timed_vector)
-      verifyEqual(testcase, height(timed_scalar), 75)
+      verifyEqual(testcase, height(timed_scalar), 77)
 
     end  % function
 
     function test_absoluteZoneStart(testcase)
       %%
       % ZoneStartTime = [0 20]: zone 2 starts exactly at t = 20, and the vehicle rests at x = 4
-      % from the end of zone 1 until then.
+      % from the end of zone 1 until then. The mid row of the stop is halfway (plan 2).
 
       timed_profile = getTwoZoneProfile(ZoneTiming = "ZoneStartTime", ZoneStartTime = [0 20]);
       zone_1 = getZone1Profile();
 
       is_junction = abs(timed_profile.XRefined - 4) < 1e-12;
 
-      verifyEqual(testcase, timed_profile.VRefined(is_junction), [0; 0])
-      verifyEqual(testcase, timed_profile.TDerived(is_junction), [zone_1.TDerived(end); 20], AbsTol=1e-12)
+      t_end_1 = zone_1.TDerived(end);
+      verifyEqual(testcase, timed_profile.VRefined(is_junction), [0; 0; 0])
+      verifyEqual(testcase, timed_profile.TDerived(is_junction), [t_end_1; (t_end_1 + 20)/2; 20], AbsTol=1e-12)
 
     end  % function
 
@@ -213,6 +217,43 @@ classdef unittest_SpeedProfile_getTimedProfile < matlab.unittest.TestCase
       verifyTrue(testcase, all(diff(getTwoZoneProfile(StopDuration = 5).TDerived) >= 0))
       verifyTrue(testcase, all(diff(getTwoZoneProfile( ...
         ZoneTiming = "ZoneStartTime", ZoneStartTime = [0 20]).TDerived) >= 0))
+
+    end  % function
+
+    function test_midPoint_makimaFlatDuringStop(testcase)
+      %%
+      % Plan 2, key property: with the mid row, makima on v(t) stays exactly 0 during the stop,
+      % because three equal speeds in a row give zero makima slopes at all three. With only the two
+      % rows at the ends of the stop, makima dipped to -1.171.
+
+      cases = { {"StopDuration", 5}, {"ZoneTiming", "ZoneStartTime", "ZoneStartTime", [0 20]} };
+
+      for case_k = 1 : numel(cases)
+        timed_profile = getTwoZoneProfile(cases{case_k}{:});
+        t_stop = timed_profile.TDerived(abs(timed_profile.XRefined - 4) < 1e-12);
+
+        tq = linspace(t_stop(1), t_stop(end), 1001);
+        vq = interp1(timed_profile.TDerived, timed_profile.VRefined, tq, "makima");
+
+        verifyEqual(testcase, vq, zeros(size(tq)), AbsTol=1e-12)
+      end  % for
+
+    end  % function
+
+    function test_noMidPoint_nonzeroJointSpeed(testcase)
+      %%
+      % Plan 2 covers only stops at v = 0. If the joint speed is not 0, the two rows are kept
+      % without a mid row, as before (out of scope: the position does not change during the gap).
+
+      timed_profile = mus1.sim.SpeedProfile.getTimedProfile( ...
+        HorizontalPosition = {0:4, 4:8}, SpeedProfile = {[0 2 2 2 2], [2 2 3 2 0]}, ...
+        MaxStep = 1/6, StopDuration = 5 );
+
+      is_junction = abs(timed_profile.XRefined - 4) < 1e-12;
+
+      verifyEqual(testcase, height(timed_profile), 50)
+      verifyEqual(testcase, timed_profile.VRefined(is_junction), [2; 2], AbsTol=1e-12)
+      verifyEqual(testcase, diff(timed_profile.TDerived(is_junction)), 5, AbsTol=1e-12)
 
     end  % function
 

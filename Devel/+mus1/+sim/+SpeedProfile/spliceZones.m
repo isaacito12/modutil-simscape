@@ -37,6 +37,16 @@ if num_zones > 1
       % If the last row of the previous zone table and the first row of the current zone table
       % have the same time t and position x (up to round-off), remove the first row of the current table.
       z_table{zone_k} = z_table{zone_k}(2:end, :);
+
+    elseif isNearlyEqual(z_table{zone_k-1}.VRefined(end), 0) ...
+        && isNearlyEqual(z_table{zone_k}.VRefined(1), 0)
+      % The vehicle rests between the zones. Insert a row at rest halfway in time, so that the
+      % stop has three rows with v = 0. With only two, makima on v(t) would not stay at 0
+      % during the stop; with three equal speeds in a row, its slopes are 0 at all three.
+      mid_row = z_table{zone_k}(1, :);
+      mid_row.VRefined = 0;
+      mid_row.TDerived = (z_table{zone_k-1}.TDerived(end) + z_table{zone_k}.TDerived(1)) / 2;
+      z_table{zone_k} = [mid_row; z_table{zone_k}];
     end  % if
 
     prev_x_end = z_table{zone_k}.XRefined(end);

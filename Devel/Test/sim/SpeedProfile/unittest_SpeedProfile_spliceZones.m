@@ -67,16 +67,51 @@ classdef unittest_SpeedProfile_spliceZones < matlab.unittest.TestCase
     function test_splice_keepsDistinctRows(testcase)
       %%
       % Zone 2 starts at t = 2.001, 1e-3 after zone 1 ends. This is a real
-      % difference, so both rows at x = 2 are kept: 3 + 3 = 6 rows.
+      % difference, so both rows at x = 2 are kept. Both are at rest, so a mid row is
+      % inserted between them (plan 2): 3 + 1 + 3 = 7 rows.
 
       zone_1 = makeZoneTable([0 1 2], [0 1 0], [0 1 2]);
       zone_2 = makeZoneTable([0 1 2], [0 1 0], [2.001 3 4]);
 
       result = mus1.sim.SpeedProfile.spliceZones(zone_1, zone_2);
 
+      verifyEqual(testcase, height(result), 7)
+      verifyEqual(testcase, result.XRefined, [0 1 2 2 2 3 4]', AbsTol=1e-12)
+      verifyEqual(testcase, result.TDerived, [0 1 2 2.0005 2.001 3 4]', AbsTol=1e-12)
+
+    end  % function
+
+    function test_splice_insertsMidPoint(testcase)
+      %%
+      % Plan 2. Both joint rows are at rest and zone 2 starts 1 later, so a row with v = 0 is
+      % inserted at the same x, halfway in time. A joint speed of 1e-13 counts as 0 (the
+      % tolerance of isNearlyEqual), and the mid row gets exactly 0.
+
+      for v_joint = [0 1e-13]
+        zone_1 = makeZoneTable([0 1 2], [0 1 v_joint], [0 1 2]);
+        zone_2 = makeZoneTable([0 1 2], [v_joint 1 0], [3 4 5]);
+
+        result = mus1.sim.SpeedProfile.spliceZones(zone_1, zone_2);
+
+        verifyEqual(testcase, height(result), 7)
+        verifyEqual(testcase, result{4, :}, [2 0 2.5], AbsTol=1e-12)
+        verifyEqual(testcase, result.VRefined(4), 0)
+      end  % for
+
+    end  % function
+
+    function test_splice_noMidPointIfMoving(testcase)
+      %%
+      % Plan 2 covers only stops at v = 0. With joint speeds of 1 and a gap in time, the two
+      % rows are kept without a mid row: 3 + 3 = 6 rows.
+
+      zone_1 = makeZoneTable([0 1 2], [0 1 1], [0 1 2]);
+      zone_2 = makeZoneTable([0 1 2], [1 1 0], [3 4 5]);
+
+      result = mus1.sim.SpeedProfile.spliceZones(zone_1, zone_2);
+
       verifyEqual(testcase, height(result), 6)
-      verifyEqual(testcase, result.XRefined, [0 1 2 2 3 4]', AbsTol=1e-12)
-      verifyEqual(testcase, result.TDerived, [0 1 2 2.001 3 4]', AbsTol=1e-12)
+      verifyEqual(testcase, result.TDerived, [0 1 2 3 4 5]', AbsTol=1e-12)
 
     end  % function
 
