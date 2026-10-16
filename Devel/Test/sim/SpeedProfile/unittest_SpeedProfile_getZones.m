@@ -281,5 +281,29 @@ classdef unittest_SpeedProfile_getZones < matlab.unittest.TestCase
       verifyEqual(testcase, result.ZonedV, {[1 0], [0 0], [0 0], [0 1 0]})
     end  % function
 
+    %% ========================================================================
+
+    function test_negativeRoundOff_isZoneBoundary(testcase)
+      %%
+      % A sample below ZeroSpeedThreshold in magnitude is set to exactly 0, also if it is
+      % negative round-off. Before, the boundary kept -1e-17 and buildZoneData rejected it.
+      result = mus1.sim.SpeedProfile.getZones( ...
+        HorizontalPosition = [0 1 2 3 4], ...
+        SpeedProfile       = [0 2 -1e-17 2 0], ZeroSpeedThreshold=1e-6);
+      verifyEqual(testcase, result.NumZones, 2)
+      verifyEqual(testcase, result.ZonedX, {[0 1 2], [2 3 4]})
+      verifyEqual(testcase, result.ZonedV, {[0 2 0], [0 2 0]})
+    end  % function
+
+    function test_nearZero_setToZero(testcase)
+      %%
+      % Near-zero samples at the ends of the profile and positive round-off are set to exactly 0 too.
+      result = mus1.sim.SpeedProfile.getZones( ...
+        HorizontalPosition = [0 1 2 3 4], ...
+        SpeedProfile       = [-1e-17 2 1e-12 2 1e-9], ZeroSpeedThreshold=1e-6);
+      verifyEqual(testcase, result.NumZones, 2)
+      verifyEqual(testcase, result.ZonedV, {[0 2 0], [0 2 0]})
+    end  % function
+
   end  % methods
 end  % classdef

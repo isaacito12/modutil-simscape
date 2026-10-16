@@ -5,6 +5,7 @@ function Result = getZones(NameValuePair)
 % it separates. Zero-speed samples that fall at the start or end of the profile
 % are included in the first or last zone and do not create extra zones.
 % Contiguous runs of interior zeros each contribute one zone boundary per sample.
+% A sample counts as zero if |v| < ZeroSpeedThreshold, and it is set to exactly 0 in the output.
 %
 % Inputs (name-value pair arguments)
 %   HorizontalPosition ... 1×N strictly ascending double. x coordinates
@@ -45,6 +46,10 @@ v_threshold = NameValuePair.ZeroSpeedThreshold;
 % Find x where v=0.
 v0_indices = find(abs(v_vec) < v_threshold);
 num_v0 = numel(v0_indices);
+
+% These samples are at rest, so set them to exactly 0. Otherwise, round-off such as -1e-17
+% would stay in the zones and be rejected as a negative speed.
+v_vec(v0_indices) = 0;
 
 % Number of zones between v=0 positions.
 if (num_v0 == 0)

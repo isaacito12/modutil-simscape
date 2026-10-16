@@ -216,6 +216,26 @@ classdef unittest_SpeedProfile_getTimedProfile < matlab.unittest.TestCase
 
     end  % function
 
+    function test_negativeRoundOff_sameAsZero(testcase)
+      %%
+      % Speeds below ZeroSpeedThreshold in magnitude, including negative round-off, give the
+      % same profile as exact zeros: -1e-17 inside the profile is a stop, and at the start it
+      % is a start from rest.
+      cases = { ...
+        [0 2 -1e-17 2 0], [0 2 0 2 0]; ...
+        [-1e-17 2 2 2 0], [0 2 2 2 0] };
+
+      for case_k = 1 : height(cases)
+        actual = mus1.sim.SpeedProfile.getTimedProfile( ...
+          HorizontalPosition = 0:4, SpeedProfile = cases{case_k, 1}, MaxStep = 1/6 );
+        expected = mus1.sim.SpeedProfile.getTimedProfile( ...
+          HorizontalPosition = 0:4, SpeedProfile = cases{case_k, 2}, MaxStep = 1/6 );
+
+        verifyEqual(testcase, actual, expected)
+      end  % for
+
+    end  % function
+
     function errorcase_negativeStopDuration(testcase)
       %%
       % A negative StopDuration is rejected by the arguments block of the public API,
