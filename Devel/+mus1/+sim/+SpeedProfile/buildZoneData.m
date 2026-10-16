@@ -15,7 +15,8 @@ function Result = buildZoneData(NameValuePair)
 %   the first and the last segments, v(t) is a cubic in time instead, which joins makima
 %   smoothly, starts or stops in finite time, and is continuous in the end speeds (no jump at
 %   the zero speed threshold). The time follows from the specified points, independently of
-%   MaxStep.
+%   MaxStep. The limitations (zero speed only at the zone ends, the meaning of
+%   ZeroSpeedThreshold, and the shape of the end caps) are listed in getTimedProfile.
 %
 %   See also mus1.sim.SpeedProfile.getTimedProfile, mus1.sim.SpeedProfile.spliceZones
 

@@ -1,4 +1,19 @@
 function Data = buildSingleZoneData(NameValuePair)
+% buildSingleZoneData  Time-based speed profile of one zone.
+%
+%   Data = mus1.sim.SpeedProfile.buildSingleZoneData(HorizontalPosition=x, SpeedProfile=v)
+%   returns Table1 (XRefined, VRefined, TDerived), Table2 (DXRefined, DTRefined), and Table3
+%   (the specified X and V, and their times TIdentified) for one zone. The zone starts at
+%   InitialTime and has NumInterp equally spaced refined points.
+%
+%   The speed may be 0 only at the first and the last points (the zone starts from or stops at
+%   rest, exactly at v = 0). Inside the zone, it must be positive. A zone with two points must
+%   not start and stop at rest.
+%
+%   How the speed and the time are computed, and the limitations, are described in
+%   mus1.sim.SpeedProfile.getTimedProfile.
+%
+%   See also mus1.sim.SpeedProfile.buildZoneData, mus1.sim.SpeedProfile.getTimedProfile
 
 % Copyright 2026 The MathWorks, inc.
 

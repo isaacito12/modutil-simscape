@@ -38,6 +38,22 @@ function Result = getTimedProfile(NameValuePair)
 %     segment length, and has the smallest integral of the squared acceleration. The time is
 %     finite and continuous in the end speeds, so a tiny end speed gives almost the same time as 0.
 %
+%   Limitations
+%     - Zero speed is allowed only at the ends of a zone. In vector input, a zero splits the
+%       profile into zones. In cell input, a speed of 0 or less inside a cell is an error
+%       (SpeedProfileMustBePositive).
+%     - ZeroSpeedThreshold decides what counts as a stop in vector input. A speed at or above it
+%       is a slow pass, not a stop: v = [0 2 1e-3 2 0] over x = 0:4 takes about 45.6 instead of
+%       4 for [0 2 0 2 0].
+%     - makima must stay positive between the specified points. If it dips to 0 or below, for
+%       example for v = [0 6 0.3 0.3 6 0] over x = 0:5, the call errors
+%       (NegativeSpeedNotAllowed).
+%     - If makima rises steeply at the inner end of an end cap, the smoothest cap is not
+%       monotonic. For x = [0 1 2] and v = [0 1 30], the speed overshoots to about 2.06 and
+%       almost stops again (about 0.016) before it reaches 1 at x = 1. For v = [0 1 v3], there
+%       is no dip up to v3 = 3. The speed stays nonnegative, and it passes through the
+%       specified points.
+%
 %   See also mus1.sim.SpeedProfile.buildZoneData, mus1.sim.SpeedProfile.buildSingleZoneData
 
 % Copyright 2026 The MathWorks, Inc.
