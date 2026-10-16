@@ -124,6 +124,18 @@ classdef SpeedProfileAppMain < handle
       % -----------------------------------------------------------------------
       left_column_grid = addVerticalGridLayout(left_vertical_container);
 
+      % Use getFileFullPath to check that the file exists.
+      % If it doesn't, an error is issued and the app doesn't start.
+      html_file = mus1.CodeUtil.i18n("SpeedProfileApp_Description_mus1.html");
+      mus1.FileUtil.getFileFullPath(html_file);
+
+      link_ui = mus1.AppUtil.Component.Hyperlink(left_column_grid);
+      link_ui.Text = mus1.CodeUtil.i18n("Description");
+      link_ui.HyperlinkClickedCallback = @() web(html_file);
+
+      % -----------------------------------------------------------------------
+      left_column_grid = addVerticalGridLayout(left_vertical_container);
+
       label_ui = mus1.AppUtil.Component.Label(left_column_grid);
       label_ui.Text = mus1.CodeUtil.i18n("\textbf{Parameters}");
 

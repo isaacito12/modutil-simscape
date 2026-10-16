@@ -59,6 +59,10 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
       verifyWarningFree(testcase, @mus1.sim.SpeedProfile.SpeedProfileAppMain)
     end  % function
 
+    function clean_launch_2(testcase)
+      verifyWarningFree(testcase, @mus1_SpeedProfileApp)
+    end  % function
+
     %% Tests
 
     function test_computation_equalsGetTimedProfile(testcase)
