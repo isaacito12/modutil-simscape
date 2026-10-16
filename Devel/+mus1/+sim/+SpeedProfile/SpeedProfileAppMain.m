@@ -27,6 +27,12 @@ classdef SpeedProfileAppMain < handle
     StopDurationUI mus1.AppUtil.Component.DoubleValueUI
     ZoneStartTimeUI mus1.AppUtil.Component.DoubleValueUI
 
+    NumberOfZonesUI mus1.AppUtil.Component.DoubleValueUI
+    ZoneStartTimesUI mus1.AppUtil.Component.DoubleValueUI
+    ZoneEndTimesUI mus1.AppUtil.Component.DoubleValueUI
+    TotalTimeUI mus1.AppUtil.Component.DoubleValueUI
+    StatusUI mus1.AppUtil.Component.Label
+
     UpdateButtonUI mus1.AppUtil.Component.EnabledButton
     OpenInFigureWindowUI mus1.AppUtil.Component.Hyperlink
     PositionAxesUI mus1.AppUtil.Graphics.Axes
@@ -42,6 +48,9 @@ classdef SpeedProfileAppMain < handle
     alert_ui_width = 30
 
     axes_height = 250
+
+    % Number of decimals of the derived times.
+    display_decimals = 4
   end  % properties
 
   methods
@@ -88,6 +97,7 @@ classdef SpeedProfileAppMain < handle
       App.ZoneStartTimeUI.ValueText = NameValuePair.ZoneStartTime;
 
       % -----------------------------------------------------------------------
+      update_timing_fields(App)
       App.UpdateButtonUI.ButtonDisable = "on";
       auto_update_plot(App)
 
@@ -164,7 +174,7 @@ classdef SpeedProfileAppMain < handle
       App.ZoneTimingUI = mus1.AppUtil.Component.DropDown(row_grid);
       App.ZoneTimingUI.Items = [mus1.CodeUtil.i18n("Stop duration"), mus1.CodeUtil.i18n("Zone start time")];
       App.ZoneTimingUI.MainDropDown.ItemsData = ["StopDuration", "ZoneStartTime"];
-      App.ZoneTimingUI.ValueChangedCallback = @() auto_update_plot(App);
+      App.ZoneTimingUI.ValueChangedCallback = @() zone_timing_changed(App);
 
       % -----------------------------------------------------------------------
       left_column_grid = addVerticalGridLayout(left_vertical_container);
@@ -181,6 +191,55 @@ classdef SpeedProfileAppMain < handle
       App.ZoneStartTimeUI.NameText = mus1.CodeUtil.i18n("Zone start time");
       App.ZoneStartTimeUI.NameUIWidth = App.name_ui_width;
       App.ZoneStartTimeUI.ValueChangedCallback = @() auto_update_plot(App);
+
+      % -----------------------------------------------------------------------
+      left_column_grid = addVerticalGridLayout(left_vertical_container);
+
+      label_ui = mus1.AppUtil.Component.Label(left_column_grid);
+      label_ui.Text = mus1.CodeUtil.i18n("\textbf{Derived values}");
+
+      % -----------------------------------------------------------------------
+      left_column_grid = addVerticalGridLayout(left_vertical_container);
+
+      App.NumberOfZonesUI = mus1.AppUtil.Component.DoubleValueUI(left_column_grid);
+      App.NumberOfZonesUI.NameText = mus1.CodeUtil.i18n("Number of zones");
+      App.NumberOfZonesUI.NameUIWidth = App.name_ui_width;
+      App.NumberOfZonesUI.ReadOnlyValueText = true;
+
+      % -----------------------------------------------------------------------
+      left_column_grid = addVerticalGridLayout(left_vertical_container);
+
+      App.ZoneStartTimesUI = mus1.AppUtil.Component.DoubleValueUI(left_column_grid);
+      App.ZoneStartTimesUI.NameText = mus1.CodeUtil.i18n("Zone start times");
+      App.ZoneStartTimesUI.NameUIWidth = App.name_ui_width;
+      App.ZoneStartTimesUI.ReadOnlyValueText = true;
+
+      % -----------------------------------------------------------------------
+      left_column_grid = addVerticalGridLayout(left_vertical_container);
+
+      App.ZoneEndTimesUI = mus1.AppUtil.Component.DoubleValueUI(left_column_grid);
+      App.ZoneEndTimesUI.NameText = mus1.CodeUtil.i18n("Zone end times");
+      App.ZoneEndTimesUI.NameUIWidth = App.name_ui_width;
+      App.ZoneEndTimesUI.ReadOnlyValueText = true;
+
+      % -----------------------------------------------------------------------
+      left_column_grid = addVerticalGridLayout(left_vertical_container);
+
+      App.TotalTimeUI = mus1.AppUtil.Component.DoubleValueUI(left_column_grid);
+      App.TotalTimeUI.NameText = mus1.CodeUtil.i18n("Total time");
+      App.TotalTimeUI.NameUIWidth = App.name_ui_width;
+      App.TotalTimeUI.ReadOnlyValueText = true;
+
+      % -----------------------------------------------------------------------
+      left_column_grid = addVerticalGridLayout(left_vertical_container);
+
+      % Error messages are shown as they are, so the LaTeX interpreter is off.
+      App.StatusUI = mus1.AppUtil.Component.Label(left_column_grid);
+      App.StatusUI.Interpreter = "none";
+      App.StatusUI.WordWrap = "on";
+      App.StatusUI.VerticalAlignment = "top";
+      App.StatusUI.ComponentHeight = 3 * mus1.AppUtil.Constant.Height{"oneline"};
+      App.StatusUI.Text = "";
 
       % =======================================================================
       % Right area
@@ -242,7 +301,28 @@ classdef SpeedProfileAppMain < handle
         NameValuePair.StandAloneFigure (1,1) logical = false
       end  % arguments
 
-      App.ZoneData = compute_zone_data(App);
+      % On an error, show it in the status line and keep the last valid result:
+      % the plots and the derived values are not changed.
+      invalid_field_names = get_invalid_field_names(App);
+      if not(isempty(invalid_field_names))
+        App.StatusUI.Text = mus1.CodeUtil.i18n("Invalid value:") + " " + join(invalid_field_names, ", ");
+
+        return
+
+      end  % if
+
+      try
+        zone_data = compute_zone_data(App);
+      catch exception
+        App.StatusUI.Text = exception.message;
+
+        return
+
+      end  % try, catch
+
+      App.ZoneData = zone_data;
+      update_derived_values(App)
+      App.StatusUI.Text = mus1.CodeUtil.i18n("OK");
 
       if NameValuePair.StandAloneFigure
         mus1.sim.SpeedProfile.plotTimedProfile(DataSource="zonedata", ZoneData=App.ZoneData);
@@ -286,6 +366,60 @@ classdef SpeedProfileAppMain < handle
       name_value_cell = namedargs2cell(options);
       zone_data = mus1.sim.SpeedProfile.buildZoneData(name_value_cell{:});
 
+    end  % function
+
+    function zone_timing_changed(App)
+      %%
+      update_timing_fields(App)
+      auto_update_plot(App)
+    end  % function
+
+    function update_timing_fields(App)
+      %%
+      % Only the timing field of the selected zone timing can be edited. The other one is
+      % read-only, because getTimedProfile does not accept the option of the other mode.
+      % ReadOnlyValueText of DoubleValueUI is applied only once, so the edit field is set directly.
+      is_stop_duration = App.ZoneTimingUI.Value == "StopDuration";
+      App.StopDurationUI.ValueTextUI.ReadOnly = not(is_stop_duration);
+      App.ZoneStartTimeUI.ValueTextUI.ReadOnly = is_stop_duration;
+    end  % function
+
+    function names = get_invalid_field_names(App)
+      %%
+      % Names of the parameter fields whose text cannot be evaluated. For such a field,
+      % DoubleValueUI keeps the last valid value, which must not be used silently.
+
+      arguments (Output)
+        names (1,:) string
+      end  % arguments
+
+      field_uis = [App.HorizontalPositionUI, App.SpeedProfileUI, App.ZeroSpeedThresholdUI, App.MaxStepUI];
+      field_names = [ ...
+        mus1.CodeUtil.i18n("Horizontal position"), mus1.CodeUtil.i18n("Speed"), ...
+        mus1.CodeUtil.i18n("Zero speed threshold"), mus1.CodeUtil.i18n("Maximum step")];
+      if App.ZoneTimingUI.Value == "StopDuration"
+        field_uis(end + 1) = App.StopDurationUI;
+        field_names(end + 1) = mus1.CodeUtil.i18n("Stop duration");
+      else
+        field_uis(end + 1) = App.ZoneStartTimeUI;
+        field_names(end + 1) = mus1.CodeUtil.i18n("Zone start time");
+      end  % if
+
+      names = field_names([field_uis.hasError]);
+
+    end  % function
+
+    function update_derived_values(App)
+      %%
+      % Number of zones, the start and end times of each zone, and the total time of ZoneData.
+      num_zones = numel(App.ZoneData);
+      t_start = arrayfun(@(zone) zone.Table1.TDerived(1), App.ZoneData);
+      t_end = arrayfun(@(zone) zone.Table1.TDerived(end), App.ZoneData);
+
+      App.NumberOfZonesUI.ValueText = string(num_zones);
+      App.ZoneStartTimesUI.ValueText = mus1.CodeUtil.stringify(round(t_start, App.display_decimals));
+      App.ZoneEndTimesUI.ValueText = mus1.CodeUtil.stringify(round(t_end, App.display_decimals));
+      App.TotalTimeUI.ValueText = mus1.CodeUtil.stringify(round(t_end(end), App.display_decimals));
     end  % function
 
   end  % methods

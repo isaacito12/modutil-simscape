@@ -106,7 +106,115 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
 
     end  % function
 
+    function test_derivedValues(testcase)
+      %%
+      % Number of zones, zone start and end times, and total time of the computed profile.
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain(StopDuration="2");
+      t_start = arrayfun(@(zone) zone.Table1.TDerived(1), app.ZoneData);
+      t_end = arrayfun(@(zone) zone.Table1.TDerived(end), app.ZoneData);
+
+      verifyEqual(testcase, app.NumberOfZonesUI.MainDoubleValue, 2)
+      verifyEqual(testcase, app.ZoneStartTimesUI.MainDoubleValue, t_start, AbsTol=1e-4)
+      verifyEqual(testcase, app.ZoneEndTimesUI.MainDoubleValue, t_end, AbsTol=1e-4)
+      verifyEqual(testcase, app.TotalTimeUI.MainDoubleValue, t_end(end), AbsTol=1e-4)
+      verifyEqual(testcase, t_start(2) - t_end(1), 2, AbsTol=1e-12)
+      verifyEqual(testcase, app.StatusUI.Text, "OK")
+
+    end  % function
+
+    function test_errorAtLaunch_appStaysOpen(testcase)
+      %%
+      % An error at launch is shown in the status line; the app opens without a plot.
+      app = verifyWarningFree(testcase, @() mus1.sim.SpeedProfile.SpeedProfileAppMain( ...
+        ZoneTiming="ZoneStartTime", ZoneStartTime="[0 5 9]"));
+
+      verifyTrue(testcase, isvalid(app.Window.MainFigure))
+      verifyEqual(testcase, app.StatusUI.Text, ...
+        "ZoneStartTime must be a vector whose length is the number of zones.")
+      verifyEmpty(testcase, app.ZoneData)
+      verifyEmpty(testcase, findobj(app.TimeAxesUI.MainAxes, Tag="RefinedProfile"))
+
+    end  % function
+
     %% UI test
+
+    function uitest_zoneTimingSwitchesReadOnlyField(testcase)
+      %%
+      % Only the timing field of the selected zone timing can be edited.
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain();
+      stop_duration_field = app.StopDurationUI.ValueTextUI.MainEditField;
+      zone_start_time_field = app.ZoneStartTimeUI.ValueTextUI.MainEditField;
+
+      verifyEqual(testcase, string(stop_duration_field.Editable), "on")
+      verifyEqual(testcase, string(zone_start_time_field.Editable), "off")
+
+      choose(testcase, app.ZoneTimingUI.MainDropDown, "Zone start time")
+      verifyEqual(testcase, string(stop_duration_field.Editable), "off")
+      verifyEqual(testcase, string(zone_start_time_field.Editable), "on")
+
+      choose(testcase, app.ZoneTimingUI.MainDropDown, "Stop duration")
+      verifyEqual(testcase, string(stop_duration_field.Editable), "on")
+      verifyEqual(testcase, string(zone_start_time_field.Editable), "off")
+
+    end  % function
+
+    function uitest_errorKeepsLastResult(testcase)
+      %%
+      % makima of v = [0 6 0.3 0.3 6 0] dips below zero, so getTimedProfile errors. The message
+      % is shown in the status line, and the plots and the derived values keep the last result.
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain( ...
+        HorizontalPosition="0:5", SpeedProfile="[0 2 2 2 2 0]");
+      zone_data = app.ZoneData;
+      line_x = findobj(app.TimeAxesUI.MainAxes, Tag="RefinedProfile").XData;
+      total_time = app.TotalTimeUI.ValueText;
+
+      type(testcase, app.SpeedProfileUI.ValueTextUI.MainEditField, "[0 6 0.3 0.3 6 0]")
+
+      verifySubstring(testcase, app.StatusUI.Text, "negative speed")
+      verifyEqual(testcase, app.ZoneData, zone_data)
+      verifyEqual(testcase, findobj(app.TimeAxesUI.MainAxes, Tag="RefinedProfile").XData, line_x)
+      verifyEqual(testcase, app.TotalTimeUI.ValueText, total_time)
+
+      type(testcase, app.SpeedProfileUI.ValueTextUI.MainEditField, "[0 3 3 3 3 0]")
+      verifyEqual(testcase, app.StatusUI.Text, "OK")
+
+    end  % function
+
+    function uitest_invalidTextKeepsLastResult(testcase)
+      %%
+      % A text that cannot be evaluated: DoubleValueUI shows its alert icon next to the field and
+      % does not call the app (so the status line is not changed yet), and the last result is
+      % kept. The next update, here with the Update button, reports the field by name instead of
+      % silently using its last valid value.
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain();
+      zone_data = app.ZoneData;
+
+      type(testcase, app.HorizontalPositionUI.ValueTextUI.MainEditField, "abc")
+
+      verifyTrue(testcase, app.HorizontalPositionUI.hasError)
+      verifyEqual(testcase, app.ZoneData, zone_data)
+
+      % The Update button is enabled only when auto update is off.
+      press(testcase, app.UpdateButtonUI.CheckBoxUI.MainCheckBox)
+      press(testcase, app.UpdateButtonUI.ButtonUI.MainButton)
+      verifyEqual(testcase, app.StatusUI.Text, "Invalid value: Horizontal position")
+      verifyEqual(testcase, app.ZoneData, zone_data)
+
+    end  % function
+
+    function uitest_openInFigureWindowWithError(testcase)
+      %%
+      % With an error, "Open in figure window" shows the error and opens no figure.
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain( ...
+        ZoneTiming="ZoneStartTime", ZoneStartTime="[0 5 9]");
+      figs_before = findall(groot, Type="figure");
+
+      app.OpenInFigureWindowUI.HyperlinkClickedCallback()
+
+      verifyEmpty(testcase, setdiff(findall(groot, Type="figure"), figs_before))
+      verifySubstring(testcase, app.StatusUI.Text, "ZoneStartTime")
+
+    end  % function
 
     function uitest_typeStopDuration(testcase)
       %%
