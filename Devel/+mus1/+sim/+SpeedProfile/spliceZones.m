@@ -1,4 +1,20 @@
 function Result = spliceZones(ZoneTable)
+% spliceZones  Join the tables of consecutive zones into one table.
+%
+%   Result = mus1.sim.SpeedProfile.spliceZones(T1, T2, ...) joins zone tables with the
+%   variables XRefined, VRefined, and TDerived (Table1 of buildZoneData). The times are
+%   absolute, so they are kept. The position of each zone is shifted so that it starts where
+%   the previous zone ends.
+%
+%   At each joint, the last row of a zone and the first row of the next zone are compared:
+%   - Same time and position (up to round-off): the zones are back to back, and the first row
+%     of the next zone is removed.
+%   - Different times, and both speeds are 0 (up to round-off): the vehicle stops. A row with
+%     v = 0 is inserted at the same position, halfway in time, so the stop has three rows at
+%     rest and makima interpolation of v(t) stays at 0 during the stop.
+%   - Otherwise, both rows are kept.
+%
+%   See also mus1.sim.SpeedProfile.getTimedProfile, mus1.sim.SpeedProfile.buildZoneData
 
 % Copyright 2026 The MathWorks, Inc.
 

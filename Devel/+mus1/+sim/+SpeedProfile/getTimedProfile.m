@@ -19,8 +19,12 @@ function Result = getTimedProfile(NameValuePair)
 %       not specified, the zones are back to back.
 %     "ZoneStartTime": ZoneStartTime is the time at which each zone starts. It must not be
 %       earlier than the end of the previous zone.
-%     Specifying the option of the other mode is an error. A stop appears as two rows at the
-%     same position, both with v = 0. For back-to-back zones, the duplicate row is removed.
+%     Specifying the option of the other mode is an error. A stop appears as three rows at the
+%     same position, all with v = 0: the end of the zone, a row halfway in time, and the start
+%     of the next zone. With three equal speeds in a row, makima interpolation of v(t) stays at
+%     0 during the whole stop; with two, it would dip below 0. For back-to-back zones, the
+%     duplicate row is removed, and there is no stop. If a joint speed is not 0, the two rows
+%     are kept without a middle row.
 %
 %   Resolution (MaxStep)
 %     The refined points of each zone are equally spaced, at most MaxStep apart. MaxStep only
