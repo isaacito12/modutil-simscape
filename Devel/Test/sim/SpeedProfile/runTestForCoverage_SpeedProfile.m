@@ -18,6 +18,7 @@ test_files = [
   "unittest_SpeedProfile_buildZoneData.m"
   "unittest_SpeedProfile_getTimedProfile.m"
   "unittest_SpeedProfile_getZones.m"
+  "unittest_SpeedProfile_plotTimedProfile.m"
   "unittest_SpeedProfile_spliceZones.m"
   "unittest_SpeedProfile.m"
   ];
