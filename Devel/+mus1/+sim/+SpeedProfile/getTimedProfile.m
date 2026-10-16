@@ -8,9 +8,9 @@ function Result = getTimedProfile(NameValuePair)
 %   Zones
 %     A zone is a part of the profile that starts and ends at rest or at the ends of the
 %     profile. If HorizontalPosition and SpeedProfile are vectors, they are split into zones
-%     where the speed is at or below ZeroSpeedThreshold. If they are cell arrays, each cell is
-%     one zone. Inside a zone, the speed must be positive. The zones are computed separately
-%     (see buildZoneData) and joined in one table.
+%     where |v| is below ZeroSpeedThreshold (such a speed is set to 0). If they are cell
+%     arrays, each cell is one zone. Inside a zone, the speed must be positive. The zones are
+%     computed separately (see buildZoneData) and joined in one table.
 %
 %   Placing the zones in time (ZoneTiming)
 %     "StopDuration" (default): zone 1 starts at t = 0, and each later zone starts
@@ -36,7 +36,7 @@ function Result = getTimedProfile(NameValuePair)
 %     first and the last segments of each zone are end caps: v is a cubic in time from the end
 %     speed (zero or not) that joins makima smoothly in speed and acceleration, covers the
 %     segment length, and has the smallest integral of the squared acceleration. The time is
-%     finite and continuous in the end speeds, so there is no jump at ZeroSpeedThreshold.
+%     finite and continuous in the end speeds, so a tiny end speed gives almost the same time as 0.
 %
 %   See also mus1.sim.SpeedProfile.buildZoneData, mus1.sim.SpeedProfile.buildSingleZoneData
 
@@ -46,8 +46,9 @@ arguments (Input)
   NameValuePair.HorizontalPosition (1,:) {mustBeA(NameValuePair.HorizontalPosition, ["double" "cell"])} = {[0 1 2], [2 3 4 5], [5 6 7]}
   NameValuePair.SpeedProfile (1,:) {mustBeA(NameValuePair.SpeedProfile, ["double" "cell"])} = {[0 1 0], [0 1 1 0], [0 1 0]}
 
-  % ZeroSpeedThreshold is used to determine horizontal zones.
-  % ZeroSpeedThreshold is ignored if HorizontalPosition has only one zone.
+  % ZeroSpeedThreshold is used only to split vector input into zones: a speed with
+  % |v| < ZeroSpeedThreshold is a stop (set to v = 0), and the zones meet there.
+  % It is ignored if HorizontalPosition and SpeedProfile are cell arrays.
   NameValuePair.ZeroSpeedThreshold (1,1) double {mustBePositive} = 1e-6
 
   % Maximum distance between two refined points, in the unit of HorizontalPosition.

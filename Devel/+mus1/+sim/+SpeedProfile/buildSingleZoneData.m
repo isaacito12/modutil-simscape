@@ -5,7 +5,6 @@ function Data = buildSingleZoneData(NameValuePair)
 arguments (Input)
   NameValuePair.HorizontalPosition (1,:) double = [0 1 2 3 4]
   NameValuePair.SpeedProfile (1,:) double {mustBeNonnegative} = [1 5 2 3 0]
-  NameValuePair.SpeedThreshold (1,1) double {mustBeNonnegative} = 1e-6
 
   NameValuePair.InitialTime (1,1) double {mustBeNonnegative} = 0
 
@@ -39,21 +38,20 @@ vx = NameValuePair.SpeedProfile;
 % t_ini = 2;
 t_ini = NameValuePair.InitialTime;
 
-% vx(1) and vx(end) are treated as 0 at or below this threshold, i.e., the zone starts
-% from rest and/or stops at rest.
-% speed_threshold = 1e-6;
-speed_threshold = NameValuePair.SpeedThreshold;
-
 num_interp = NameValuePair.NumInterp;
 
 %%
 
-vx_specified = vx;
-if vx(1) <= speed_threshold
-  vx(1) = 0;
-end  % if
-if vx(end) <= speed_threshold
-  vx(end) = 0;
+% The zone starts from rest if vx(1) == 0 and stops at rest if vx(end) == 0, exactly.
+% No threshold is needed: the end caps make the time continuous in the end speeds, so a tiny
+% end speed gives almost the same result as 0. Inside the zone, the speed must be positive,
+% because dt = dx/v would take infinite time at v = 0.
+if any(vx(2:end-1) <= 0)
+  id = errorID + "SpeedProfileMustBePositive";
+  msg = mus1.CodeUtil.i18n("Speed values excluding the first and last ones must be positive.");
+
+  throw(MException(id, msg))
+
 end  % if
 
 num_points = numel(x);
@@ -81,7 +79,7 @@ vx_refined = interp1(x, vx, x_refined, "makima");
 % The first and the last segments cannot follow makima if the zone starts from or stops at rest:
 % with v(x0) = 0 and a finite slope s, dx/dt = s*(x - x0) near x0, so leaving rest would take
 % infinite time. Just above zero speed, makima would leave the end speed only slowly, so the time
-% would jump at SpeedThreshold. Therefore the first and the last segments are always "end caps":
+% would jump between v = 0 and a tiny end speed. Therefore the first and the last segments are always "end caps":
 % v(t) is a cubic in time from the end speed (zero or not, see solveEndCap). It matches the speed
 % and the acceleration of the makima profile at the inner end of the segment, so v(t) stays
 % smooth there, and it covers the segment length exactly. The time is continuous in the speeds.
@@ -166,7 +164,7 @@ Data.Table2 = table(DXRefined, DTRefined);
 Data.Table2.Properties.Description = "Difference of consecutive horizontal positions dx and time points dt";
 
 X = x';
-V = vx_specified';
+V = vx';
 Data.Table3 = table(X, V, TIdentified);
 Data.Table3.Properties.Description = "Specified horizontal position vector and speed vector, together with corresponding time points";
 

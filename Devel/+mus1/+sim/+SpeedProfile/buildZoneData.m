@@ -25,8 +25,9 @@ arguments (Input)
   NameValuePair.HorizontalPosition (1,:) {mustBeA(NameValuePair.HorizontalPosition, ["double" "cell"])} = {[0 1 2], [2 3 4 5], [5 6 7]}
   NameValuePair.SpeedProfile (1,:) {mustBeA(NameValuePair.SpeedProfile, ["double" "cell"])} = {[0 1 0], [0 1 1 0], [0 1 0]}
 
-  % ZeroSpeedThreshold is used to determine horizontal zones.
-  % ZeroSpeedThreshold is ignored if HorizontalPosition has only one zone.
+  % ZeroSpeedThreshold is used only to split vector input into zones: a speed with
+  % |v| < ZeroSpeedThreshold is a stop (set to v = 0), and the zones meet there.
+  % It is ignored if HorizontalPosition and SpeedProfile are cell arrays.
   NameValuePair.ZeroSpeedThreshold (1,1) double {mustBePositive} = 1e-6
 
   % Maximum distance between two refined points, in the unit of HorizontalPosition.
@@ -190,7 +191,6 @@ for zone_k = 1 : num_zones
   data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
     HorizontalPosition = x_specified_vec, ...
     SpeedProfile = vx_specified_vec, ...
-    SpeedThreshold = speed_threshold, ...
     InitialTime = t_start, ...
     NumInterp = num_xpoints(zone_k) );
 

@@ -129,34 +129,35 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
 
     end  % function
 
-    function test_firstSpeedEqualToThreshold_treatedAsZero(testcase)
+    function test_startFromRest_exactZero(testcase)
       %%
-      % A first speed equal to SpeedThreshold is treated as zero, i.e., the zone starts from rest.
+      % The zone starts from rest if the first speed is exactly 0 (there is no threshold).
       % Characterization: the start cap takes 4 - 2*sqrt(2), and the stop cap (from 2 to 2,
       % matching the makima acceleration at x = 1) takes 0.4886.
+      % Replaces test_firstSpeedEqualToThreshold_treatedAsZero (v(1) = 1e-6 with SpeedThreshold 1e-6).
 
       data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
         HorizontalPosition = [0 1 2], ...
-        SpeedProfile = [1e-6 2 2], ...
-        SpeedThreshold = 1e-6, ...
+        SpeedProfile = [0 2 2], ...
         InitialTime = 0, ...
         NumInterp = 3 );
 
       verifyEqual(testcase, data.Table1.VRefined, [0 2 2]', AbsTol=1e-12)
       verifyEqual(testcase, data.Table1.TDerived, [0 4-2*sqrt(2) 1.660178060989715]', AbsTol=1e-9)
-      verifyEqual(testcase, data.Table3.V, [1e-6 2 2]')
+      verifyEqual(testcase, data.Table3.V, [0 2 2]')
 
     end  % function
 
-    function test_speedThreshold_continuity(testcase)
+    function test_endSpeed_continuity(testcase)
       %%
-      % Step 4b. A first speed just above SpeedThreshold gives almost the same duration as a
-      % start from rest, because the first segment is an end cap in both cases. With makima on
-      % the first segment, the duration jumped at the threshold: 2.2465 at 1e-6, 5.3552 at 2e-6.
+      % Step 4b. A tiny first speed gives almost the same duration as a start from rest, because
+      % the first segment is an end cap in both cases. With makima on the first segment, the
+      % duration jumped at the former SpeedThreshold: 2.2465 at 1e-6, 5.3552 at 2e-6.
+      % This is why no threshold is needed for the end speeds.
       data_rest = mus1.sim.SpeedProfile.buildSingleZoneData( ...
         HorizontalPosition = [4 5 6 7 8], SpeedProfile = [0 3 4 3 0], NumInterp = 41 );
 
-      for first_speed = [2e-6 1e-4]
+      for first_speed = [1e-12 1e-6 2e-6 1e-4]
         data_moving = mus1.sim.SpeedProfile.buildSingleZoneData( ...
           HorizontalPosition = [4 5 6 7 8], SpeedProfile = [first_speed 3 4 3 0], NumInterp = 41 );
 
@@ -303,6 +304,30 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       verifyError(testcase, @() mus1.sim.SpeedProfile.buildSingleZoneData( ...
         HorizontalPosition = 0:5, SpeedProfile = [0 6 0.3 0.3 6 0], NumInterp = 6 ), ...
         "buildSingleZoneData:NegativeSpeedNotAllowed")
+
+    end  % function
+
+    function errorcase_interiorZeroSpeed(testcase)
+      %%
+      % Zero speed is allowed only at the ends of a zone. Before the check, [1 2 0 2 1] and
+      % [0 2 0 2 0] gave NegativeSpeedNotAllowed (by luck), and [1 0 2] failed inside roots
+      % with a non-finite input, because the zero is the inner knot of the two end caps.
+
+      for vx = {[1 2 0 2 1], [0 2 0 2 0], [1 0 2]}
+        verifyError(testcase, @() mus1.sim.SpeedProfile.buildSingleZoneData( ...
+          HorizontalPosition = 0:numel(vx{1})-1, SpeedProfile = vx{1}, NumInterp = 41 ), ...
+          "buildSingleZoneData:SpeedProfileMustBePositive")
+      end  % for
+
+    end  % function
+
+    function errorcase_zoneMustMove(testcase)
+      %%
+      % A zone with two points that starts and stops exactly at rest does not move.
+
+      verifyError(testcase, @() mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        HorizontalPosition = [0 1], SpeedProfile = [0 0], NumInterp = 3 ), ...
+        "buildSingleZoneData:ZoneMustMove")
 
     end  % function
 
