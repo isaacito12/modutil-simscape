@@ -194,6 +194,8 @@ classdef SpeedProfileAppMain < handle
       App.StopDurationUI = mus1.AppUtil.Component.DoubleValueUI(left_column_grid);
       App.StopDurationUI.NameText = mus1.CodeUtil.i18n("Stop duration");
       App.StopDurationUI.NameUIWidth = App.name_ui_width;
+      % The checkbox icon shows whether the zone timing uses this field.
+      App.StopDurationUI.AlertIconMode = "checkbox";
       App.StopDurationUI.ValueChangedCallback = @() auto_update_plot(App);
 
       % -----------------------------------------------------------------------
@@ -202,6 +204,7 @@ classdef SpeedProfileAppMain < handle
       App.ZoneStartTimeUI = mus1.AppUtil.Component.DoubleValueUI(left_column_grid);
       App.ZoneStartTimeUI.NameText = mus1.CodeUtil.i18n("Zone start time");
       App.ZoneStartTimeUI.NameUIWidth = App.name_ui_width;
+      App.ZoneStartTimeUI.AlertIconMode = "checkbox";
       App.ZoneStartTimeUI.ValueChangedCallback = @() auto_update_plot(App);
 
       % -----------------------------------------------------------------------
@@ -388,12 +391,12 @@ classdef SpeedProfileAppMain < handle
 
     function update_timing_fields(App)
       %%
-      % Only the timing field of the selected zone timing can be edited. The other one is
-      % read-only, because getTimedProfile does not accept the option of the other mode.
-      % ReadOnlyValueText of DoubleValueUI is applied only once, so the edit field is set directly.
+      % The checkbox icon of the timing field of the selected zone timing is checked.
+      % Both timing fields stay editable, so that the user can prepare the value of the other mode.
+      % Only the option of the selected mode is passed to getTimedProfile (see compute_zone_data).
       is_stop_duration = App.ZoneTimingUI.Value == "StopDuration";
-      App.StopDurationUI.ValueTextUI.ReadOnly = not(is_stop_duration);
-      App.ZoneStartTimeUI.ValueTextUI.ReadOnly = is_stop_duration;
+      App.StopDurationUI.Checked = is_stop_duration;
+      App.ZoneStartTimeUI.Checked = not(is_stop_duration);
     end  % function
 
     function names = get_invalid_field_names(App)

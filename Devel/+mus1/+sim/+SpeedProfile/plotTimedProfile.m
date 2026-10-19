@@ -170,9 +170,10 @@ for zone_k = 1 : numel(zone_data) - 1
 end  % for
 
 % Specify the curves for the legend, so that the boundary lines are not included.
+% The legend is below the axes, so that it never hides the curves.
 legend(ax, [refined_line, specified_marker], ...
   [mus1.CodeUtil.i18n("Refined profile"), mus1.CodeUtil.i18n("Specified points")], ...
-  Location="best")
+  Location="southoutside", Orientation="horizontal")
 
 title(ax, "Speed over position, $v(x)$", Interpreter="latex")
 xlabel(ax, "Horizontal position, $x$", Interpreter="latex")
@@ -206,7 +207,8 @@ if any(is_stop)
   curves = [curves, stop_shade(1)];
   legend_text = [legend_text, mus1.CodeUtil.i18n("Stop")];
 end  % if
-legend(ax, curves, legend_text, Location="best")
+% The legend is below the axes, so that it never hides the curves.
+legend(ax, curves, legend_text, Location="southoutside", Orientation="horizontal")
 
 title(ax, "Speed over time, $v(t)$", Interpreter="latex")
 xlabel(ax, "Time, $t$", Interpreter="latex")

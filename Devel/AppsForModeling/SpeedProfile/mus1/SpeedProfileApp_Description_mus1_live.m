@@ -4,7 +4,7 @@
 %[text] - **Horizontal position, x** and **Speed, v**: the specified points of the profile. The positions must be strictly ascending. Where the speed is zero, the profile is split into zones: the vehicle stops there.
 %[text] - **Zero speed threshold**: a speed whose magnitude is below this value counts as a stop.
 %[text] - **Maximum step**: the largest distance between two refined points. It sets only where the profile is sampled, not the times of the specified points.
-%[text] - **Zone timing**: how the zones are placed in time. With **Stop duration**, each zone starts the stop duration after the previous zone ends. With **Zone start time**, each zone starts at the given time. Only the field of the selected mode can be edited.
+%[text] - **Zone timing**: how the zones are placed in time. With **Stop duration**, each zone starts the stop duration after the previous zone ends. With **Zone start time**, each zone starts at the given time. The checkbox icon next to the field of the selected mode is checked, and only that field is used. The other field stays editable, so you can prepare its value before you switch the mode.
 %[text] ## Plots
 %[text] - **Speed over position, v(x)**: the refined profile, the specified points, and the boundaries between zones.
 %[text] - **Speed over time, v(t)**: the refined profile, the specified points at their times, and the stops between zones (shaded).

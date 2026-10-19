@@ -142,23 +142,71 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
 
     %% UI test
 
-    function uitest_zoneTimingSwitchesReadOnlyField(testcase)
+    function uitest_zoneTimingSwitchesTimingField(testcase)
       %%
-      % Only the timing field of the selected zone timing can be edited.
+      % Only the checkbox icon of the timing field of the selected zone timing is checked.
+      % Both timing fields stay editable.
       app = mus1.sim.SpeedProfile.SpeedProfileAppMain();
       stop_duration_field = app.StopDurationUI.ValueTextUI.MainEditField;
       zone_start_time_field = app.ZoneStartTimeUI.ValueTextUI.MainEditField;
 
+      verifyEqual(testcase, app.StopDurationUI.AlertIconMode, "checkbox")
+      verifyEqual(testcase, app.ZoneStartTimeUI.AlertIconMode, "checkbox")
+
       verifyEqual(testcase, string(stop_duration_field.Editable), "on")
-      verifyEqual(testcase, string(zone_start_time_field.Editable), "off")
+      verifyEqual(testcase, string(zone_start_time_field.Editable), "on")
+      verifyTimingCheckbox(testcase, app.StopDurationUI, true)
+      verifyTimingCheckbox(testcase, app.ZoneStartTimeUI, false)
 
       choose(testcase, app.ZoneTimingUI.MainDropDown, "Zone start time")
-      verifyEqual(testcase, string(stop_duration_field.Editable), "off")
+      verifyEqual(testcase, string(stop_duration_field.Editable), "on")
       verifyEqual(testcase, string(zone_start_time_field.Editable), "on")
+      verifyTimingCheckbox(testcase, app.StopDurationUI, false)
+      verifyTimingCheckbox(testcase, app.ZoneStartTimeUI, true)
 
       choose(testcase, app.ZoneTimingUI.MainDropDown, "Stop duration")
       verifyEqual(testcase, string(stop_duration_field.Editable), "on")
-      verifyEqual(testcase, string(zone_start_time_field.Editable), "off")
+      verifyEqual(testcase, string(zone_start_time_field.Editable), "on")
+      verifyTimingCheckbox(testcase, app.StopDurationUI, true)
+      verifyTimingCheckbox(testcase, app.ZoneStartTimeUI, false)
+
+    end  % function
+
+    function uitest_unselectedTimingFieldIsIgnored(testcase)
+      %%
+      % The timing field of the unselected zone timing can be edited, but it does not change
+      % the result, and an invalid text in it is not reported in the status line.
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain();
+      zone_data = app.ZoneData;
+      total_time = app.TotalTimeUI.ValueText;
+
+      type(testcase, app.ZoneStartTimeUI.ValueTextUI.MainEditField, "[0 9]")
+      verifyEqual(testcase, app.ZoneStartTimeUI.ValueText, "[0 9]")
+      verifyEqual(testcase, app.ZoneData, zone_data)
+      verifyEqual(testcase, app.TotalTimeUI.ValueText, total_time)
+      verifyEqual(testcase, app.StatusUI.Text, "OK")
+
+      % The error icon of the unselected field still shows the invalid text.
+      type(testcase, app.ZoneStartTimeUI.ValueTextUI.MainEditField, "0-")
+      verifyTrue(testcase, app.ZoneStartTimeUI.hasError)
+      verifyEqual(testcase, app.ZoneData, zone_data)
+      verifyEqual(testcase, app.StatusUI.Text, "OK")
+
+      % The value prepared in the unselected field is used after switching the zone timing.
+      type(testcase, app.ZoneStartTimeUI.ValueTextUI.MainEditField, "[0 9]")
+      choose(testcase, app.ZoneTimingUI.MainDropDown, "Zone start time")
+      verifyEqual(testcase, app.ZoneStartTimesUI.ValueText, "[0, 9]")
+      verifyEqual(testcase, app.StatusUI.Text, "OK")
+
+    end  % function
+
+    function uitest_zoneTimingCheckedAtLaunch(testcase)
+      %%
+      % The ZoneTiming option at launch decides which checkbox icon is checked.
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain(ZoneTiming="ZoneStartTime", ZoneStartTime="[0 5]");
+
+      verifyTimingCheckbox(testcase, app.StopDurationUI, false)
+      verifyTimingCheckbox(testcase, app.ZoneStartTimeUI, true)
 
     end  % function
 
@@ -275,3 +323,17 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
 
   end  % methods
 end  % classdef
+
+% -----------------------------------------------------------------------------
+% Local functions
+
+function verifyTimingCheckbox(testcase, dvalue_ui, expected_checked)
+% Verify Checked and the checkbox icon of a timing field (DoubleValueUI).
+verifyEqual(testcase, dvalue_ui.Checked, expected_checked)
+[~, name, ext] = fileparts(dvalue_ui.AlertUI.ImageSource);
+if expected_checked
+  verifyEqual(testcase, string(name) + ext, "mus-icon-checkbox-checked.svg")
+else
+  verifyEqual(testcase, string(name) + ext, "mus-icon-checkbox-unchecked.svg")
+end  % if
+end  % function

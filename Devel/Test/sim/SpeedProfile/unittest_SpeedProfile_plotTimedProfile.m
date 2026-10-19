@@ -128,6 +128,21 @@ classdef unittest_SpeedProfile_plotTimedProfile < matlab.unittest.TestCase
 
     end  % function
 
+    function test_legendBelowAxes(testcase)
+      %%
+      % The legends are below the axes in one row, so that they never hide the curves.
+      ax_position = axes(figure);
+      mus1.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax_position, Plot="Position", StopDuration=1);
+      verifyEqual(testcase, string(ax_position.Legend.Location), "southoutside")
+      verifyEqual(testcase, string(ax_position.Legend.Orientation), "horizontal")
+
+      ax_time = axes(figure);
+      mus1.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax_time, Plot="Time", StopDuration=1);
+      verifyEqual(testcase, string(ax_time.Legend.Location), "southoutside")
+      verifyEqual(testcase, string(ax_time.Legend.Orientation), "horizontal")
+
+    end  % function
+
     function test_zoneData_sameAsDirect(testcase)
       %%
       % DataSource="zonedata" with the output of buildZoneData gives the same plot as computing
