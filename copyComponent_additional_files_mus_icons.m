@@ -31,6 +31,12 @@ safe_mkdir(destination_top_folder, NameValuePair.DryRun)
 releasing_file = fullfile(source_folder, "mus-icon-error.svg");
 safe_copyfile(releasing_file, destination_top_folder, NameValuePair.DryRun)
 
+releasing_file = fullfile(source_folder, "mus-icon-checkbox-checked.svg");
+safe_copyfile(releasing_file, destination_top_folder, NameValuePair.DryRun)
+
+releasing_file = fullfile(source_folder, "mus-icon-checkbox-unchecked.svg");
+safe_copyfile(releasing_file, destination_top_folder, NameValuePair.DryRun)
+
 releasing_file = fullfile(source_folder, "mus-icon-rotation-arrow.svg");
 safe_copyfile(releasing_file, destination_top_folder, NameValuePair.DryRun)
 

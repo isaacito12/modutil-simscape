@@ -53,6 +53,10 @@ classdef uiTest_DoubleValueUI < matlab.uitest.TestCase
       verifyWarningFree(testcase, @DemoApp_DoubleValueUI_2)
     end  % function
 
+    function clean_launch_3(testcase)
+      verifyWarningFree(testcase, @DemoApp_DoubleValueUI_3_checkbox)
+    end  % function
+
     %% Gesture test
 
     function Gesture_1(testcase)
@@ -232,5 +236,130 @@ classdef uiTest_DoubleValueUI < matlab.uitest.TestCase
       verifyEqual(testcase, dvalue_ui.ValueText, "[3, 4]")
     end  % function
 
+    %% Checkbox icon
+
+    function Checkbox_InitialState(testcase)
+      % The drop down selects "A" at launch, so only DoubleValueUI_1 is checked.
+      app = DemoApp_DoubleValueUI_3_checkbox;
+
+      verifyCheckedIcons(testcase, app, [true, false, false])
+      for dvalue_ui = [app.DoubleValueUI_1, app.DoubleValueUI_2, app.DoubleValueUI_3]
+        verifyEqual(testcase, dvalue_ui.AlertUI.MainImage.Visible, matlab.lang.OnOffSwitchState("on"))
+        verifyFalse(testcase, dvalue_ui.hasError)
+        % The checkbox icon has no tooltip.
+        verifyEqual(testcase, string(dvalue_ui.AlertUI.MainImage.Tooltip), "")
+      end  % for
+    end  % function
+
+    function Checkbox_DropDownSelection(testcase)
+      % Only the DoubleValueUI of the selected item is checked.
+      app = DemoApp_DoubleValueUI_3_checkbox;
+
+      choose(testcase, app.DropDown.MainDropDown, "B")
+      verifyCheckedIcons(testcase, app, [false, true, false])
+
+      choose(testcase, app.DropDown.MainDropDown, "C")
+      verifyCheckedIcons(testcase, app, [false, false, true])
+
+      choose(testcase, app.DropDown.MainDropDown, "A")
+      verifyCheckedIcons(testcase, app, [true, false, false])
+    end  % function
+
+    function Checkbox_ErrorTakesPrecedence(testcase)
+      % The error icon replaces the checkbox icon while the value text is invalid.
+      % After the error is cleared, the checkbox icon follows the current Checked.
+      app = DemoApp_DoubleValueUI_3_checkbox;
+      dvalue_ui = app.DoubleValueUI_2;
+
+      type(testcase, dvalue_ui.ValueTextUI.MainEditField, "0-")
+      verifyEqual(testcase, iconName(dvalue_ui), "mus-icon-error.svg")
+      verifyTrue(testcase, dvalue_ui.hasError)
+      verifyNotEqual(testcase, string(dvalue_ui.AlertUI.MainImage.Tooltip), "")
+      verifyNotEmpty(testcase, dvalue_ui.AlertUI.ImageClickedCallback)
+
+      % Checked changes while the error is shown, but the error icon stays.
+      choose(testcase, app.DropDown.MainDropDown, "B")
+      verifyTrue(testcase, dvalue_ui.Checked)
+      verifyEqual(testcase, iconName(dvalue_ui), "mus-icon-error.svg")
+
+      type(testcase, dvalue_ui.ValueTextUI.MainEditField, "1")
+      verifyEqual(testcase, iconName(dvalue_ui), "mus-icon-checkbox-checked.svg")
+      verifyFalse(testcase, dvalue_ui.hasError)
+      verifyEqual(testcase, string(dvalue_ui.AlertUI.MainImage.Tooltip), "")
+      verifyEmpty(testcase, dvalue_ui.AlertUI.ImageClickedCallback)
+    end  % function
+
+    function Checkbox_SwitchMode(testcase)
+      app = DemoApp_DoubleValueUI_3_checkbox;
+      dvalue_ui = app.DoubleValueUI_1;
+
+      dvalue_ui.AlertIconMode = "error";
+      drawnow
+      verifyEqual(testcase, dvalue_ui.AlertUI.MainImage.Visible, matlab.lang.OnOffSwitchState("off"))
+
+      dvalue_ui.AlertIconMode = "checkbox";
+      drawnow
+      verifyEqual(testcase, dvalue_ui.AlertUI.MainImage.Visible, matlab.lang.OnOffSwitchState("on"))
+      verifyEqual(testcase, iconName(dvalue_ui), "mus-icon-checkbox-checked.svg")
+    end  % function
+
+    function Checkbox_ProgrammaticChecked(testcase)
+      % Checked can be set from code without the drop down.
+      app = DemoApp_DoubleValueUI_3_checkbox;
+      dvalue_ui = app.DoubleValueUI_3;
+
+      dvalue_ui.Checked = true;
+      drawnow
+      verifyEqual(testcase, iconName(dvalue_ui), "mus-icon-checkbox-checked.svg")
+
+      dvalue_ui.Checked = false;
+      drawnow
+      verifyEqual(testcase, iconName(dvalue_ui), "mus-icon-checkbox-unchecked.svg")
+    end  % function
+
+    function Checkbox_ClickDoesNothing(testcase)
+      % The checkbox icon is for display only.
+      app = DemoApp_DoubleValueUI_3_checkbox;
+
+      for dvalue_ui = [app.DoubleValueUI_1, app.DoubleValueUI_2]
+        checked = dvalue_ui.Checked;
+        icon_name = iconName(dvalue_ui);
+        verifyEmpty(testcase, dvalue_ui.AlertUI.ImageClickedCallback)
+
+        press(testcase, dvalue_ui.AlertUI.MainImage)
+        verifyEqual(testcase, dvalue_ui.Checked, checked)
+        verifyEqual(testcase, iconName(dvalue_ui), icon_name)
+      end  % for
+    end  % function
+
+    function Checkbox_InvalidMode(testcase)
+      app = DemoApp_DoubleValueUI_3_checkbox;
+
+      verifyError(testcase, @() set(app.DoubleValueUI_1, "AlertIconMode", "foo"), ...
+        "MATLAB:validators:mustBeMember")
+    end  % function
+
   end  % methods
 end  % classdef
+
+% -----------------------------------------------------------------------------
+% Local functions
+
+function name = iconName(dvalue_ui)
+% Return the file name of the alert icon, e.g. "mus-icon-checkbox-checked.svg".
+[~, name, ext] = fileparts(dvalue_ui.AlertUI.ImageSource);
+name = string(name) + ext;
+end  % function
+
+function verifyCheckedIcons(testcase, app, expected_checked)
+% Verify Checked and the checkbox icon of the three DoubleValueUI components in DemoApp_DoubleValueUI_3_checkbox.
+dvalue_uis = [app.DoubleValueUI_1, app.DoubleValueUI_2, app.DoubleValueUI_3];
+for k = 1:numel(dvalue_uis)
+  verifyEqual(testcase, dvalue_uis(k).Checked, expected_checked(k))
+  if expected_checked(k)
+    verifyEqual(testcase, iconName(dvalue_uis(k)), "mus-icon-checkbox-checked.svg")
+  else
+    verifyEqual(testcase, iconName(dvalue_uis(k)), "mus-icon-checkbox-unchecked.svg")
+  end  % if
+end  % for
+end  % function

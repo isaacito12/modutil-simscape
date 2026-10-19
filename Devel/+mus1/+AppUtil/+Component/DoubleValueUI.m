@@ -2,6 +2,11 @@ classdef DoubleValueUI < mus1.AppUtil.Component.ComponentBase
   % UI component for a value of type double with name, value, info, and side note.
   %
   % This component supports using a variable in the base workspace.
+  %
+  % The alert icon next to the name shows an error icon when the value text is invalid.
+  % Set AlertIconMode to "checkbox" to show a checked or unchecked icon according to Checked.
+  % The error icon takes precedence over the checkbox icon.
+  % The checkbox icon is for display only: it has no tooltip, and clicking it does nothing.
 
   % Copyright 2025-2026 The MathWorks, Inc.
 
@@ -38,6 +43,13 @@ classdef DoubleValueUI < mus1.AppUtil.Component.ComponentBase
     ValueUIWidth (1,:) {mus1.CodeUtil.mustBeTextOrPositiveNumber} = "1x"
     InfoUIWidth (1,:) {mus1.CodeUtil.mustBeTextOrPositiveNumber} = mus1.AppUtil.Constant.Width{"unitwidth"} * 10
     SideNoteUIWidth (1,:) {mus1.CodeUtil.mustBeTextOrPositiveNumber} = 1
+
+    % "error"   : The alert icon appears only when the value text is invalid.
+    % "checkbox": The alert icon always appears and shows Checked. The error icon takes precedence.
+    AlertIconMode (1,1) string {mustBeMember(AlertIconMode, ["error", "checkbox"])} = "error"
+
+    % Used only when AlertIconMode is "checkbox".
+    Checked (1,1) logical = false
 
     NameUI mus1.AppUtil.Component.Label
     AlertUI mus1.AppUtil.Graphics.Image
@@ -168,6 +180,9 @@ classdef DoubleValueUI < mus1.AppUtil.Component.ComponentBase
       if component.NameInInfo == ""
         component.NameInInfo = component.NameText;
       end  % if
+
+      % Follow the changes in AlertIconMode and Checked.
+      updateAlertUI(component)
 
       if strlength(component.InfoText) > 0
         % Show the Info UI.
@@ -391,13 +406,25 @@ classdef DoubleValueUI < mus1.AppUtil.Component.ComponentBase
 
     function updateAlertUI(component)
       %%
-      % Show or hide the error icon according to the error message.
+      % Show the error icon, the checkbox icon, or no icon
+      % according to the error message, AlertIconMode, and Checked.
       % This is the only method which changes the AlertUI.
       if component.error_message ~= ""
         msg = component.error_message;
+        component.AlertUI.ImageSource = which("mus-icon-error.svg");
         component.AlertUI.MainImage.Visible = "on";
         component.AlertUI.MainImage.Tooltip = msg + mus1.CodeUtil.i18n(" (Click the icon to copy the message to clipboard.)");
         component.AlertUI.ImageClickedCallback = @() clipboard("copy", msg);
+      elseif component.AlertIconMode == "checkbox"
+        if component.Checked
+          component.AlertUI.ImageSource = which("mus-icon-checkbox-checked.svg");
+        else
+          component.AlertUI.ImageSource = which("mus-icon-checkbox-unchecked.svg");
+        end  % if
+        component.AlertUI.MainImage.Visible = "on";
+        % The checkbox icon has no tooltip, and clicking it does nothing.
+        component.AlertUI.MainImage.Tooltip = "";
+        component.AlertUI.ImageClickedCallback = [];
       else
         component.AlertUI.MainImage.Visible = "off";
         component.AlertUI.MainImage.Tooltip = "";
