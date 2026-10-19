@@ -20,9 +20,9 @@ An object is drawn in front of the previous one.
     stroke-linejoin="round"
   />
 
-  <!-- Check mark -->
+  <!-- Chevron pointing right (selected) -->
   <path
-    d="M28 52 L44 68 L73 34"
+    d="M40 28 L62 50 L40 72"
     fill="none"
     stroke="#ffffff"
     stroke-width="12"
