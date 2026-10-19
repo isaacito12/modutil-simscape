@@ -14,8 +14,8 @@ An object is drawn in front of the previous one.
     height="80"
     rx="12"
     ry="12"
-    fill="#ffffff"
-    stroke="#616161"
+    fill="none"
+    stroke="#757575"
     stroke-width="8"
     stroke-linejoin="round"
   />
