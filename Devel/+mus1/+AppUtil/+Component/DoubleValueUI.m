@@ -6,7 +6,9 @@ classdef DoubleValueUI < mus1.AppUtil.Component.ComponentBase
   % The alert icon next to the name shows an error icon when the value text is invalid.
   % Set AlertIconMode to "checkbox" to show a checked or unchecked icon according to Checked.
   % The error icon takes precedence over the checkbox icon.
-  % The checkbox icon is for display only: it has no tooltip, and clicking it does nothing.
+  % By default, the checkbox icon is for display only: it has no tooltip, and clicking it does nothing.
+  % Set CheckboxClickedCallback to run a function when the checkbox icon is clicked, and
+  % CheckboxTooltip to show a tooltip on it. Clicking does not change Checked: the callback decides.
 
   % Copyright 2025-2026 The MathWorks, Inc.
 
@@ -50,6 +52,13 @@ classdef DoubleValueUI < mus1.AppUtil.Component.ComponentBase
 
     % Used only when AlertIconMode is "checkbox".
     Checked (1,1) logical = false
+
+    % Used only when AlertIconMode is "checkbox" and the value text is valid.
+    % The callback runs when the checkbox icon is clicked. It does not change Checked by itself.
+    CheckboxClickedCallback {mus1.CodeUtil.mustBeFunctionHandleOrEmpty} = []
+
+    % Used only when AlertIconMode is "checkbox" and the value text is valid.
+    CheckboxTooltip (1,1) string = ""
 
     NameUI mus1.AppUtil.Component.Label
     AlertUI mus1.AppUtil.Graphics.Image
@@ -181,7 +190,7 @@ classdef DoubleValueUI < mus1.AppUtil.Component.ComponentBase
         component.NameInInfo = component.NameText;
       end  % if
 
-      % Follow the changes in AlertIconMode and Checked.
+      % Follow the changes in AlertIconMode, Checked, CheckboxClickedCallback, and CheckboxTooltip.
       updateAlertUI(component)
 
       if strlength(component.InfoText) > 0
@@ -422,9 +431,10 @@ classdef DoubleValueUI < mus1.AppUtil.Component.ComponentBase
           component.AlertUI.ImageSource = which("mus-icon-checkbox-unchecked.svg");
         end  % if
         component.AlertUI.MainImage.Visible = "on";
-        % The checkbox icon has no tooltip, and clicking it does nothing.
-        component.AlertUI.MainImage.Tooltip = "";
-        component.AlertUI.ImageClickedCallback = [];
+        % By default (empty CheckboxTooltip and CheckboxClickedCallback),
+        % the checkbox icon has no tooltip, and clicking it does nothing.
+        component.AlertUI.MainImage.Tooltip = component.CheckboxTooltip;
+        component.AlertUI.ImageClickedCallback = component.CheckboxClickedCallback;
       else
         component.AlertUI.MainImage.Visible = "off";
         component.AlertUI.MainImage.Tooltip = "";

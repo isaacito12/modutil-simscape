@@ -339,6 +339,154 @@ classdef uiTest_DoubleValueUI < matlab.uitest.TestCase
         "MATLAB:validators:mustBeMember")
     end  % function
 
+    %% Checkbox icon with a click callback
+
+    function CheckboxClick_InitialState(testcase)
+      % With CheckboxClickedCallback and CheckboxTooltip, the checkbox icon has the tooltip and the callback.
+      app = DemoApp_DoubleValueUI_4_checkbox_click;
+
+      verifyCheckedIcons(testcase, app, [true, false, false])
+      dvalue_uis = [app.DoubleValueUI_1, app.DoubleValueUI_2, app.DoubleValueUI_3];
+      items = ["A", "B", "C"];
+      for k = 1:numel(dvalue_uis)
+        verifyEqual(testcase, string(dvalue_uis(k).AlertUI.MainImage.Tooltip), "Click to select " + items(k) + ".")
+        verifyEqual(testcase, dvalue_uis(k).AlertUI.ImageClickedCallback, dvalue_uis(k).CheckboxClickedCallback)
+      end  % for
+    end  % function
+
+    function CheckboxClick_SelectsItem(testcase)
+      % Clicking an unchecked icon runs the callback, which selects the item in the drop down.
+      app = DemoApp_DoubleValueUI_4_checkbox_click;
+
+      press(testcase, app.DoubleValueUI_2.AlertUI.MainImage)
+      verifyEqual(testcase, app.DropDown.Value, "B")
+      verifyCheckedIcons(testcase, app, [false, true, false])
+
+      press(testcase, app.DoubleValueUI_3.AlertUI.MainImage)
+      verifyEqual(testcase, app.DropDown.Value, "C")
+      verifyCheckedIcons(testcase, app, [false, false, true])
+
+      press(testcase, app.DoubleValueUI_1.AlertUI.MainImage)
+      verifyEqual(testcase, app.DropDown.Value, "A")
+      verifyCheckedIcons(testcase, app, [true, false, false])
+
+      % The drop down still works, and the icons keep their callbacks.
+      choose(testcase, app.DropDown.MainDropDown, "B")
+      verifyCheckedIcons(testcase, app, [false, true, false])
+      press(testcase, app.DoubleValueUI_3.AlertUI.MainImage)
+      verifyCheckedIcons(testcase, app, [false, false, true])
+    end  % function
+
+    function CheckboxClick_CheckedIcon(testcase)
+      % The callback of the demo does nothing for the checked icon (radio button behavior).
+      app = DemoApp_DoubleValueUI_4_checkbox_click;
+
+      press(testcase, app.DoubleValueUI_1.AlertUI.MainImage)
+      verifyEqual(testcase, app.DropDown.Value, "A")
+      verifyCheckedIcons(testcase, app, [true, false, false])
+      verifyEqual(testcase, app.getNumDropDownChanges(), 0)
+    end  % function
+
+    function CheckboxClick_DoesNotChangeChecked(testcase)
+      % The component runs the callback but does not change Checked by itself.
+      app = DemoApp_DoubleValueUI_3_checkbox;
+      dvalue_ui = app.DoubleValueUI_2;
+      num_calls = 0;
+      dvalue_ui.CheckboxClickedCallback = @countCallback;
+      drawnow
+
+      press(testcase, dvalue_ui.AlertUI.MainImage)
+      verifyEqual(testcase, num_calls, 1)
+      verifyFalse(testcase, dvalue_ui.Checked)
+      verifyEqual(testcase, iconName(dvalue_ui), "mus-icon-checkbox-unchecked.svg")
+
+      dvalue_ui.Checked = true;
+      drawnow
+      press(testcase, dvalue_ui.AlertUI.MainImage)
+      verifyEqual(testcase, num_calls, 2)
+      verifyTrue(testcase, dvalue_ui.Checked)
+      verifyEqual(testcase, iconName(dvalue_ui), "mus-icon-checkbox-checked.svg")
+
+      function countCallback
+        num_calls = num_calls + 1;
+      end  % nested function
+    end  % function
+
+    function CheckboxClick_SetAndClearLater(testcase)
+      % The callback and the tooltip can be set and cleared after launch.
+      app = DemoApp_DoubleValueUI_3_checkbox;
+      dvalue_ui = app.DoubleValueUI_1;
+      num_calls = 0;
+
+      dvalue_ui.CheckboxClickedCallback = @countCallback;
+      dvalue_ui.CheckboxTooltip = "Tooltip";
+      drawnow
+      verifyEqual(testcase, string(dvalue_ui.AlertUI.MainImage.Tooltip), "Tooltip")
+      press(testcase, dvalue_ui.AlertUI.MainImage)
+      verifyEqual(testcase, num_calls, 1)
+
+      dvalue_ui.CheckboxClickedCallback = [];
+      dvalue_ui.CheckboxTooltip = "";
+      drawnow
+      verifyEqual(testcase, string(dvalue_ui.AlertUI.MainImage.Tooltip), "")
+      verifyEmpty(testcase, dvalue_ui.AlertUI.ImageClickedCallback)
+      press(testcase, dvalue_ui.AlertUI.MainImage)
+      verifyEqual(testcase, num_calls, 1)
+
+      function countCallback
+        num_calls = num_calls + 1;
+      end  % nested function
+    end  % function
+
+    function CheckboxClick_ErrorTakesPrecedence(testcase)
+      % While the value text is invalid, clicking the error icon copies the message and does not
+      % run CheckboxClickedCallback. After the error is cleared, the checkbox click works again.
+      app = DemoApp_DoubleValueUI_4_checkbox_click;
+      dvalue_ui = app.DoubleValueUI_2;
+
+      type(testcase, dvalue_ui.ValueTextUI.MainEditField, "0-")
+      verifyEqual(testcase, iconName(dvalue_ui), "mus-icon-error.svg")
+      verifyNotEqual(testcase, string(dvalue_ui.AlertUI.MainImage.Tooltip), "Click to select B.")
+
+      clipboard("copy", "")
+      press(testcase, dvalue_ui.AlertUI.MainImage)
+      verifyEqual(testcase, app.DropDown.Value, "A")
+      verifyTrue(testcase, app.DoubleValueUI_1.Checked)
+      verifyFalse(testcase, dvalue_ui.Checked)
+      verifyEqual(testcase, iconName(dvalue_ui), "mus-icon-error.svg")
+      verifyNotEqual(testcase, string(clipboard("paste")), "")
+
+      type(testcase, dvalue_ui.ValueTextUI.MainEditField, "1")
+      verifyEqual(testcase, string(dvalue_ui.AlertUI.MainImage.Tooltip), "Click to select B.")
+      press(testcase, dvalue_ui.AlertUI.MainImage)
+      verifyEqual(testcase, app.DropDown.Value, "B")
+      verifyCheckedIcons(testcase, app, [false, true, false])
+    end  % function
+
+    function CheckboxClick_ErrorMode(testcase)
+      % In "error" mode, the callback and the tooltip are not used: the icon is hidden.
+      app = DemoApp_DoubleValueUI_4_checkbox_click;
+      dvalue_ui = app.DoubleValueUI_2;
+
+      dvalue_ui.AlertIconMode = "error";
+      drawnow
+      verifyEqual(testcase, dvalue_ui.AlertUI.MainImage.Visible, matlab.lang.OnOffSwitchState("off"))
+      verifyEqual(testcase, string(dvalue_ui.AlertUI.MainImage.Tooltip), "")
+      verifyEmpty(testcase, dvalue_ui.AlertUI.ImageClickedCallback)
+
+      dvalue_ui.AlertIconMode = "checkbox";
+      drawnow
+      verifyEqual(testcase, string(dvalue_ui.AlertUI.MainImage.Tooltip), "Click to select B.")
+      verifyEqual(testcase, dvalue_ui.AlertUI.ImageClickedCallback, dvalue_ui.CheckboxClickedCallback)
+    end  % function
+
+    function CheckboxClick_InvalidCallback(testcase)
+      app = DemoApp_DoubleValueUI_3_checkbox;
+
+      verifyError(testcase, @() set(app.DoubleValueUI_1, "CheckboxClickedCallback", "foo"), ...
+        "Type:notCorrectType")
+    end  % function
+
   end  % methods
 end  % classdef
 
