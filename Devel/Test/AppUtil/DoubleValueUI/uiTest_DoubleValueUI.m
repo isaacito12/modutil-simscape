@@ -88,5 +88,48 @@ classdef uiTest_DoubleValueUI < matlab.uitest.TestCase
 
     end  % function
 
+    %% Alert icon
+
+    function Alert_InitialState(testcase)
+      % The error icon must be hidden before any value is entered.
+      app = DemoApp_DoubleValueUI_1_simplest;
+      dvalue_ui = app.DoubleValueUI_1;
+
+      verifyEqual(testcase, dvalue_ui.AlertUI.MainImage.Visible, matlab.lang.OnOffSwitchState("off"))
+      verifyFalse(testcase, dvalue_ui.hasError)
+    end  % function
+
+    function Alert_Recovery(testcase)
+      % The error icon must appear for an invalid text and disappear for a valid text.
+      app = DemoApp_DoubleValueUI_2;
+      dvalue_ui = app.DoubleValueUI_1;
+
+      type(testcase, dvalue_ui.ValueTextUI.MainEditField, "0-")
+      verifyEqual(testcase, dvalue_ui.AlertUI.MainImage.Visible, matlab.lang.OnOffSwitchState("on"))
+      verifyTrue(testcase, dvalue_ui.hasError)
+      verifyNotEqual(testcase, string(dvalue_ui.AlertUI.MainImage.Tooltip), "")
+      verifyNotEmpty(testcase, dvalue_ui.AlertUI.ImageClickedCallback)
+
+      type(testcase, dvalue_ui.ValueTextUI.MainEditField, "1")
+      verifyEqual(testcase, dvalue_ui.AlertUI.MainImage.Visible, matlab.lang.OnOffSwitchState("off"))
+      verifyFalse(testcase, dvalue_ui.hasError)
+      verifyEqual(testcase, string(dvalue_ui.AlertUI.MainImage.Tooltip), "")
+      % Clicking the hidden icon must not copy the old message.
+      verifyEmpty(testcase, dvalue_ui.AlertUI.ImageClickedCallback)
+    end  % function
+
+    %% MainDoubleValue
+
+    function MainDoubleValue_NonScalar(testcase)
+      app = DemoApp_DoubleValueUI_1_simplest;
+      dvalue_ui = app.DoubleValueUI_1;
+
+      dvalue_ui.MainDoubleValue = [1 2];
+
+      verifyEqual(testcase, dvalue_ui.ValueText, "[1, 2]")
+      verifyEqual(testcase, dvalue_ui.MainDoubleValue, [1 2])
+      verifyFalse(testcase, dvalue_ui.hasError)
+    end  % function
+
   end  % methods
 end  % classdef

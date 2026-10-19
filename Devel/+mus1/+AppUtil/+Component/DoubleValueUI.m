@@ -65,6 +65,10 @@ classdef DoubleValueUI < mus1.AppUtil.Component.ComponentBase
     % Setting Reporting to "on" in other ways does not enable reporting in the constructor.
     Reporting (1,1) matlab.lang.OnOffSwitchState = "off"
   end  % properties
+  properties (Access=private)
+    % The error message of the current value text. "" means no error.
+    error_message (1,1) string = ""
+  end  % properties
 
   events (HasCallbackProperty, NotifyAccess=protected)
     % DoubleValueChanged event adds DoubleValueChangedFcn property to this class.
@@ -103,6 +107,9 @@ classdef DoubleValueUI < mus1.AppUtil.Component.ComponentBase
       component.AlertUI = mus1.AppUtil.Graphics.Image(component.alert_layout);
       component.AlertUI.ComponentHeight = component.ComponentHeight;
       component.AlertUI.ComponentWidth = component.AlertUIWidth;
+
+      % Hide the error icon until an error occurs.
+      updateAlertUI(component)
 
       % ------------------------------------------------------------------------
       % Value
@@ -257,27 +264,15 @@ classdef DoubleValueUI < mus1.AppUtil.Component.ComponentBase
       try
         component.double_value.MainDoubleValue = x;
       catch exception
-        msg = exception.message;
+        handleValueError(component, exception)
 
-        main_fig = ancestor(component, "figure");
-        if isempty(main_fig)
-          id = component.errorID + exception.identifier;
+        return
 
-          throw(MException(id, msg))
-
-        else
-          component.AlertUI.MainImage.Visible = "on";
-          component.AlertUI.MainImage.Tooltip = msg + mus1.CodeUtil.i18n(" (Click the icon to copy the message to clipboard.)");
-          component.AlertUI.ImageClickedCallback = @() clipboard("copy", msg);
-
-          return
-
-        end  % if
       end  % try, catch
-      component.AlertUI.MainImage.Visible = "off";
-      component.AlertUI.MainImage.Tooltip = "";
+      clearValueError(component)
 
-      component.ValueText = x;
+      % Convert to a single text such as "[1, 2]". string(x) would make a string array for a non-scalar x.
+      component.ValueText = mus1.CodeUtil.stringify(x);
     end  % function
 
     % --------------------------------------------------------------------------
@@ -291,7 +286,7 @@ classdef DoubleValueUI < mus1.AppUtil.Component.ComponentBase
       if component.Reporting
         mus1.FileUtil.displayTimeAndFileLocation
       end  % if
-      true_or_false = logical(component.AlertUI.MainImage.Visible);
+      true_or_false = component.error_message ~= "";
     end  % function
 
     % --------------------------------------------------------------------------
@@ -324,25 +319,12 @@ classdef DoubleValueUI < mus1.AppUtil.Component.ComponentBase
         component.double_value.ValueText = str;
 
       catch exception
-        msg = exception.message;
+        handleValueError(component, exception)
 
-        main_fig = ancestor(component, "figure");
-        if isempty(main_fig)
-          id = component.errorID + exception.identifier;
+        return
 
-          throw(MException(id, msg))
-
-        else
-          component.AlertUI.MainImage.Visible = "on";
-          component.AlertUI.MainImage.Tooltip = msg + mus1.CodeUtil.i18n(" (Click the icon to copy the message to clipboard.)");
-          component.AlertUI.ImageClickedCallback = @() clipboard("copy", msg);
-
-          return
-
-        end  % if
       end  % try, catch
-      component.AlertUI.MainImage.Visible = "off";
-      component.AlertUI.MainImage.Tooltip = "";
+      clearValueError(component)
 
       % This assignment avoids triggering the react_ValueTextUI_ValueChanged callback.
       component.ValueTextUI.MainEditField.Value = str;
@@ -366,25 +348,12 @@ classdef DoubleValueUI < mus1.AppUtil.Component.ComponentBase
       try
         component.double_value.ValueText = current_value_text;
       catch exception
-        msg = exception.message;
+        handleValueError(component, exception)
 
-        main_fig = ancestor(component, "figure");
-        if isempty(main_fig)
-          id = component.errorID + exception.identifier;
+        return
 
-          throw(MException(id, msg))
-
-        else
-          component.AlertUI.MainImage.Visible = "on";
-          component.AlertUI.MainImage.Tooltip = msg + mus1.CodeUtil.i18n(" (Click the icon to copy the message to clipboard.)");
-          component.AlertUI.ImageClickedCallback = @() clipboard("copy", msg);
-
-          return
-
-        end  % if
       end  % try, catch
-      component.AlertUI.MainImage.Visible = "off";
-      component.AlertUI.MainImage.Tooltip = "";
+      clearValueError(component)
 
       component.ValueTextUI.MainEditField.Tooltip = current_value_text;
 
@@ -398,6 +367,42 @@ classdef DoubleValueUI < mus1.AppUtil.Component.ComponentBase
       notify(component, "DoubleValueChanged")
       % Make sure to define DoubleValueChanged event.
 
+    end  % function
+
+    function handleValueError(component, exception)
+      %%
+      % Throw the exception if the component is not in a figure. Otherwise, show the error icon.
+      main_fig = ancestor(component, "figure");
+      if isempty(main_fig)
+        id = component.errorID + exception.identifier;
+
+        throw(MException(id, exception.message))
+
+      end  % if
+      component.error_message = exception.message;
+      updateAlertUI(component)
+    end  % function
+
+    function clearValueError(component)
+      %%
+      component.error_message = "";
+      updateAlertUI(component)
+    end  % function
+
+    function updateAlertUI(component)
+      %%
+      % Show or hide the error icon according to the error message.
+      % This is the only method which changes the AlertUI.
+      if component.error_message ~= ""
+        msg = component.error_message;
+        component.AlertUI.MainImage.Visible = "on";
+        component.AlertUI.MainImage.Tooltip = msg + mus1.CodeUtil.i18n(" (Click the icon to copy the message to clipboard.)");
+        component.AlertUI.ImageClickedCallback = @() clipboard("copy", msg);
+      else
+        component.AlertUI.MainImage.Visible = "off";
+        component.AlertUI.MainImage.Tooltip = "";
+        component.AlertUI.ImageClickedCallback = [];
+      end  % if
     end  % function
 
   end  % methods
