@@ -34,7 +34,7 @@ classdef SpeedProfileAppMain < handle
     NumberOfTimePointsUI mus1.AppUtil.Component.DoubleValueUI
     MaxSpeedUI mus1.AppUtil.Component.DoubleValueUI
     AverageSpeedUI mus1.AppUtil.Component.DoubleValueUI
-    StatusUI mus1.AppUtil.Component.Label
+    StatusUI mus1.AppUtil.Component.TextArea
 
     UpdateButtonUI mus1.AppUtil.Component.EnabledButton
     OpenInFigureWindowUI mus1.AppUtil.Component.Hyperlink
@@ -275,13 +275,20 @@ classdef SpeedProfileAppMain < handle
       % -----------------------------------------------------------------------
       left_column_grid = addVerticalGridLayout(left_vertical_container);
 
-      % Error messages are shown as they are, so the LaTeX interpreter is off.
-      App.StatusUI = mus1.AppUtil.Component.Label(left_column_grid);
-      App.StatusUI.Interpreter = "none";
-      App.StatusUI.WordWrap = "on";
-      App.StatusUI.VerticalAlignment = "top";
-      App.StatusUI.ComponentHeight = 3 * mus1.AppUtil.Constant.Height{"oneline"};
-      App.StatusUI.Text = "";
+      label_ui = mus1.AppUtil.Component.Label(left_column_grid);
+      label_ui.Text = mus1.CodeUtil.i18n("\textbf{Status}");
+
+      % -----------------------------------------------------------------------
+      left_column_grid = addVerticalGridLayout(left_vertical_container);
+
+      % Read-only text area: the user can select and copy the message, and a long message
+      % scrolls. Messages are shown as they are (no interpreter).
+      App.StatusUI = mus1.AppUtil.Component.TextArea(left_column_grid);
+      App.StatusUI.MainTextArea.Editable = "off";
+      App.StatusUI.MainTextArea.Placeholder = "";
+      % TextArea requires an integer height (the one-line height is 20.9).
+      App.StatusUI.ComponentHeight = round(3 * mus1.AppUtil.Constant.Height{"oneline"});
+      App.StatusUI.ValueString = "";
 
       % =======================================================================
       % Right area
@@ -343,11 +350,11 @@ classdef SpeedProfileAppMain < handle
         NameValuePair.StandAloneFigure (1,1) logical = false
       end  % arguments
 
-      % On an error, show it in the status line and keep the last valid result:
+      % On an error, show it in the status area and keep the last valid result:
       % the plots and the derived values are not changed.
       invalid_field_names = get_invalid_field_names(App);
       if not(isempty(invalid_field_names))
-        App.StatusUI.Text = mus1.CodeUtil.i18n("Invalid value:") + " " + join(invalid_field_names, ", ");
+        App.StatusUI.ValueString = mus1.CodeUtil.i18n("Invalid value:") + " " + join(invalid_field_names, ", ");
 
         return
 
@@ -356,7 +363,7 @@ classdef SpeedProfileAppMain < handle
       try
         zone_data = compute_zone_data(App);
       catch exception
-        App.StatusUI.Text = exception.message;
+        App.StatusUI.ValueString = splitlines(string(exception.message));
 
         return
 
@@ -364,7 +371,7 @@ classdef SpeedProfileAppMain < handle
 
       App.ZoneData = zone_data;
       update_derived_parameters(App)
-      App.StatusUI.Text = mus1.CodeUtil.i18n("OK");
+      App.StatusUI.ValueString = mus1.CodeUtil.i18n("OK");
 
       if NameValuePair.StandAloneFigure
         mus1.sim.SpeedProfile.plotTimedProfile(DataSource="zonedata", ZoneData=App.ZoneData);

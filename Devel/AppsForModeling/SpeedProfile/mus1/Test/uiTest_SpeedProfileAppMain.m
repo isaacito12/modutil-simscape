@@ -122,7 +122,7 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
       verifyEqual(testcase, app.ZoneEndTimesUI.MainDoubleValue, t_end, AbsTol=1e-4)
       verifyEqual(testcase, app.TotalTimeUI.MainDoubleValue, t_end(end), AbsTol=1e-4)
       verifyEqual(testcase, t_start(2) - t_end(1), 2, AbsTol=1e-12)
-      verifyEqual(testcase, app.StatusUI.Text, "OK")
+      verifyEqual(testcase, statusText(app), "OK")
 
       % Summary of the joined profile. The positions run from 0 to 8, and the stop of 2 is
       % part of the total time, so the average speed is 8 / total time.
@@ -140,7 +140,7 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
       app = mus1.sim.SpeedProfile.SpeedProfileAppMain(MaxStep="1e-3");
       timed_profile = mus1.sim.SpeedProfile.spliceZones(app.ZoneData.Table1);
 
-      verifyEqual(testcase, app.StatusUI.Text, "OK")
+      verifyEqual(testcase, statusText(app), "OK")
       verifyGreaterThan(testcase, height(timed_profile), 1000)
       verifyEqual(testcase, app.NumberOfTimePointsUI.MainDoubleValue, height(timed_profile))
       summary_uis = [app.NumberOfTimePointsUI, app.MaxSpeedUI, app.AverageSpeedUI];
@@ -159,14 +159,28 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
 
     end  % function
 
+    function test_statusArea(testcase)
+      %%
+      % The status is a read-only text area (its text can be selected) under a "Status" heading.
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain;
+      label_uis = findall(app.Window.MainFigure, "-isa", "mus1.AppUtil.Component.Label");
+
+      verifyEqual(testcase, nnz(string({label_uis.Text}) == "\textbf{Status}"), 1)
+      verifyClass(testcase, app.StatusUI, "mus1.AppUtil.Component.TextArea")
+      verifyEqual(testcase, string(app.StatusUI.MainTextArea.Editable), "off")
+      verifyEqual(testcase, string(app.StatusUI.MainTextArea.Placeholder), "")
+      verifyEqual(testcase, app.StatusUI.ValueString, "OK")
+
+    end  % function
+
     function test_errorAtLaunch_appStaysOpen(testcase)
       %%
-      % An error at launch is shown in the status line; the app opens without a plot.
+      % An error at launch is shown in the status area; the app opens without a plot.
       app = verifyWarningFree(testcase, @() mus1.sim.SpeedProfile.SpeedProfileAppMain( ...
         ZoneTiming="ZoneStartTime", ZoneStartTime="[0 5 9]"));
 
       verifyTrue(testcase, isvalid(app.Window.MainFigure))
-      verifyEqual(testcase, app.StatusUI.Text, ...
+      verifyEqual(testcase, statusText(app), ...
         "ZoneStartTime must be a vector whose length is the number of zones.")
       verifyEmpty(testcase, app.ZoneData)
       verifyEmpty(testcase, findobj(app.TimeAxesUI.MainAxes, Tag="RefinedProfile"))
@@ -223,7 +237,7 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
     function uitest_unselectedTimingFieldIsIgnored(testcase)
       %%
       % The timing field of the unselected zone timing can be edited, but it does not change
-      % the result, and an invalid text in it is not reported in the status line.
+      % the result, and an invalid text in it is not reported in the status area.
       app = mus1.sim.SpeedProfile.SpeedProfileAppMain();
       zone_data = app.ZoneData;
       total_time = app.TotalTimeUI.ValueText;
@@ -232,19 +246,19 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
       verifyEqual(testcase, app.ZoneStartTimeUI.ValueText, "[0 9]")
       verifyEqual(testcase, app.ZoneData, zone_data)
       verifyEqual(testcase, app.TotalTimeUI.ValueText, total_time)
-      verifyEqual(testcase, app.StatusUI.Text, "OK")
+      verifyEqual(testcase, statusText(app), "OK")
 
       % The error icon of the unselected field still shows the invalid text.
       type(testcase, app.ZoneStartTimeUI.ValueTextUI.MainEditField, "0-")
       verifyTrue(testcase, app.ZoneStartTimeUI.hasError)
       verifyEqual(testcase, app.ZoneData, zone_data)
-      verifyEqual(testcase, app.StatusUI.Text, "OK")
+      verifyEqual(testcase, statusText(app), "OK")
 
       % The value prepared in the unselected field is used after switching the zone timing.
       type(testcase, app.ZoneStartTimeUI.ValueTextUI.MainEditField, "[0 9]")
       choose(testcase, app.ZoneTimingUI.MainDropDown, "Zone start time")
       verifyEqual(testcase, app.ZoneStartTimesUI.ValueText, "[0, 9]")
-      verifyEqual(testcase, app.StatusUI.Text, "OK")
+      verifyEqual(testcase, statusText(app), "OK")
 
     end  % function
 
@@ -261,7 +275,7 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
     function uitest_errorKeepsLastResult(testcase)
       %%
       % makima of v = [0 6 0.3 0.3 6 0] dips below zero, so getTimedProfile errors. The message
-      % is shown in the status line, and the plots and the derived values keep the last result.
+      % is shown in the status area, and the plots and the derived values keep the last result.
       app = mus1.sim.SpeedProfile.SpeedProfileAppMain( ...
         HorizontalPosition="0:5", SpeedProfile="[0 2 2 2 2 0]");
       zone_data = app.ZoneData;
@@ -270,20 +284,20 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
 
       type(testcase, app.SpeedProfileUI.ValueTextUI.MainEditField, "[0 6 0.3 0.3 6 0]")
 
-      verifySubstring(testcase, app.StatusUI.Text, "negative speed")
+      verifySubstring(testcase, statusText(app), "negative speed")
       verifyEqual(testcase, app.ZoneData, zone_data)
       verifyEqual(testcase, findobj(app.TimeAxesUI.MainAxes, Tag="RefinedProfile").XData, line_x)
       verifyEqual(testcase, app.TotalTimeUI.ValueText, total_time)
 
       type(testcase, app.SpeedProfileUI.ValueTextUI.MainEditField, "[0 3 3 3 3 0]")
-      verifyEqual(testcase, app.StatusUI.Text, "OK")
+      verifyEqual(testcase, statusText(app), "OK")
 
     end  % function
 
     function uitest_invalidTextKeepsLastResult(testcase)
       %%
       % A text that cannot be evaluated: DoubleValueUI shows its alert icon next to the field and
-      % does not call the app (so the status line is not changed yet), and the last result is
+      % does not call the app (so the status area is not changed yet), and the last result is
       % kept. The next update, here with the Update button, reports the field by name instead of
       % silently using its last valid value.
       app = mus1.sim.SpeedProfile.SpeedProfileAppMain();
@@ -297,7 +311,7 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
       % The Update button is enabled only when auto update is off.
       press(testcase, app.UpdateButtonUI.CheckBoxUI.MainCheckBox)
       press(testcase, app.UpdateButtonUI.ButtonUI.MainButton)
-      verifyEqual(testcase, app.StatusUI.Text, "Invalid value: Horizontal position")
+      verifyEqual(testcase, statusText(app), "Invalid value: Horizontal position")
       verifyEqual(testcase, app.ZoneData, zone_data)
 
     end  % function
@@ -312,7 +326,7 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
       app.OpenInFigureWindowUI.HyperlinkClickedCallback()
 
       verifyEmpty(testcase, setdiff(findall(groot, Type="figure"), figs_before))
-      verifySubstring(testcase, app.StatusUI.Text, "ZoneStartTime")
+      verifySubstring(testcase, statusText(app), "ZoneStartTime")
 
     end  % function
 
@@ -384,4 +398,9 @@ if expected_checked
 else
   verifyEqual(testcase, string(name) + ext, "mus-icon-checkbox-unchecked.svg")
 end  % if
+end  % function
+
+function text = statusText(app)
+% Text of the status area, one line per message line.
+text = join(app.StatusUI.ValueString, newline);
 end  % function
