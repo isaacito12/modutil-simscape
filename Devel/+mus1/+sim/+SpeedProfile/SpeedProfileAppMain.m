@@ -5,6 +5,10 @@ classdef SpeedProfileAppMain < handle
   %   opens the app. The name-value arguments are the texts of the parameter fields. The
   %   computation is that of mus1.sim.SpeedProfile.getTimedProfile.
   %
+  %   App = mus1.sim.SpeedProfile.SpeedProfileAppMain(AppParameterFileName=file, AppParameterStructName="SpeedParams")
+  %   evaluates the parameter file in the base workspace and loads the struct, as the "Get"
+  %   button. The app always opens: a problem gives a warning and a message in the status area.
+  %
   %   See also mus1.sim.SpeedProfile.getTimedProfile, mus1.sim.SpeedProfile.plotTimedProfile
 
   % Copyright 2026 The MathWorks, Inc.
@@ -12,6 +16,9 @@ classdef SpeedProfileAppMain < handle
   properties
     % Result of the last update (the output of buildZoneData).
     ZoneData (1,:) struct
+
+    % Name of the struct (or object) in the base workspace of the last successful "Get".
+    AppParameterStructName (1,1) string = ""
 
     % -------------------------------------------------------------------------
     % GUI parts
@@ -45,6 +52,8 @@ classdef SpeedProfileAppMain < handle
   end  % properties
 
   properties (Constant, Access=private)
+    errorID (1,1) string = "SpeedProfileAppMain:"
+
     width_unit = mus1.AppUtil.Constant.Width{"unitwidth"}
     name_ui_width = mus1.AppUtil.Constant.Width{"unitwidth"} * 22
     button_width = mus1.AppUtil.Constant.Width{"unitwidth"} * 12
@@ -71,6 +80,10 @@ classdef SpeedProfileAppMain < handle
         NameValuePair.ZoneTiming (1,1) string {mustBeMember(NameValuePair.ZoneTiming, ["StopDuration" "ZoneStartTime"])} = "StopDuration"
         NameValuePair.StopDuration (1,1) string = "0"
         NameValuePair.ZoneStartTime (1,1) string = "[0 5]"
+
+        % Parameter file (evaluated in the base workspace) and struct (or object) to load.
+        NameValuePair.AppParameterFileName (1,1) string = ""
+        NameValuePair.AppParameterStructName (1,1) string = ""
       end  % arguments
 
       % Do not declare the output arguments for a class constructor.
@@ -105,6 +118,9 @@ classdef SpeedProfileAppMain < handle
       update_timing_fields(App)
       App.UpdateButtonUI.ButtonDisable = "on";
       auto_update_plot(App)
+
+      % The struct is loaded last, so it wins over the field-text arguments above.
+      load_app_parameters(App, NameValuePair.AppParameterFileName, NameValuePair.AppParameterStructName)
 
       movegui(main_figure, "center")
       main_figure.Visible = "on";
@@ -381,7 +397,7 @@ classdef SpeedProfileAppMain < handle
 
       % Only a variable name or a field path such as "Params.Speed", so that no other code
       % is evaluated in the base workspace.
-      if not(matches(struct_name, regexpPattern("[A-Za-z]\w*(\.[A-Za-z]\w*)*")))
+      if not(isStructName(struct_name))
         App.StatusUI.ValueString = mus1.CodeUtil.i18n("Invalid variable name:") + " " + struct_name;
 
         return
@@ -445,6 +461,7 @@ classdef SpeedProfileAppMain < handle
         load_line = load_line + " " + mus1.CodeUtil.i18n("Not found:") + " " + join(missing_names, ", ");
       end  % if
 
+      App.AppParameterStructName = struct_name;
       update_timing_fields(App)
       update_plot(App, StatusPrefix=[load_line; invalid_lines])
 
@@ -467,6 +484,74 @@ classdef SpeedProfileAppMain < handle
           % No match or an ambiguous match.
         end  % try, catch
       end  % nested function
+    end  % function
+
+    function load_app_parameters(App, file_name, struct_name)
+      %%
+      % At launch: evaluate the parameter file in the base workspace and load the struct.
+      % Lenient, unlike the Abstract Motor Efficiency App: instead of an error, issue a warning
+      % (so that scripts can detect it) and show the message in the status area.
+      if file_name ~= ""
+        if not(isfile(file_name))
+          report_launch_problem(App, "InvalidAppParameterFileName", ...
+            mus1.CodeUtil.i18n("Parameter file not found:") + " " + file_name)
+
+          return
+
+        end  % if
+        % The full path, also for a relative file name.
+        file_info = dir(file_name);
+        % The component's callback changes to the folder of the file while evaluating it, and
+        % does not change back if the file throws.
+        previous_folder = pwd;
+        try
+          % Selecting the file evaluates it in the base workspace (the component's callback).
+          App.StructParameterUI.ParameterFileFullPath = fullfile(file_info.folder, file_info.name);
+        catch exception
+          cd(previous_folder)
+          report_launch_problem(App, "AppParameterFileFailed", ...
+            mus1.CodeUtil.i18n("Evaluation of the parameter file failed:") + " " + file_name + newline + exception.message)
+
+          return
+
+        end  % try, catch
+        if struct_name == ""
+          report_launch_problem(App, "AppParameterStructNameIsRequired", ...
+            mus1.CodeUtil.i18n("AppParameterStructName is required to load the parameter file. Select a variable name and click Get."))
+
+          return
+
+        end  % if
+      end  % if
+
+      if struct_name == ""
+
+        return
+
+      end  % if
+
+      % Show the name in the drop down, as if the user had chosen it. The component's callback
+      % evaluates the name and enables the Get button, so only a variable name or a field path
+      % is set, and its error (if the name is not found) is ignored: the load below reports it.
+      struct_name_ui = App.StructParameterUI.StructNameDropDownUI;
+      if isStructName(struct_name)
+        if not(any(struct_name_ui.Items == struct_name))
+          struct_name_ui.Items(end + 1) = struct_name;
+        end  % if
+        try
+          struct_name_ui.Value = struct_name;
+        catch
+          % Reported by loadParametersFromBaseWorkspace.
+        end  % try, catch
+      end  % if
+
+      loadParametersFromBaseWorkspace(App, StructName=struct_name)
+    end  % function
+
+    function report_launch_problem(App, id, msg)
+      %%
+      warning(App.errorID + id, "%s", msg)
+      App.StatusUI.ValueString = [splitlines(msg); App.StatusUI.ValueString];
     end  % function
 
     function auto_update_plot(App)
@@ -629,3 +714,12 @@ classdef SpeedProfileAppMain < handle
 
   end  % methods
 end  % classdef
+
+% -----------------------------------------------------------------------------
+% Local functions
+
+function tf = isStructName(name)
+% True for a variable name or a field path such as "Params.Speed". Only such a name is
+% evaluated in the base workspace, so that no other code runs.
+tf = matches(name, regexpPattern("[A-Za-z]\w*(\.[A-Za-z]\w*)*"));
+end  % function

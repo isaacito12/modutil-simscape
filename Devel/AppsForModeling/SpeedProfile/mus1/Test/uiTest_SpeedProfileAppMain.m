@@ -606,6 +606,126 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
 
     end  % function
 
+    %% Launch with a parameter file and a struct
+
+    function test_launchWithFileAndStruct(testcase)
+      %%
+      % The file is evaluated in the base workspace and the struct is loaded, as with "Get".
+      app = verifyWarningFree(testcase, @() mus1.sim.SpeedProfile.SpeedProfileAppMain( ...
+        AppParameterFileName=sampleParamsFile(), AppParameterStructName="SpeedParams"));
+      params = evalin("base", "SpeedParams");
+
+      verifyEqual(testcase, app.HorizontalPositionUI.ValueText, "SpeedParams.HorizontalPosition")
+      verifyEqual(testcase, app.ZoneTimingUI.Value, "ZoneStartTime")
+      expected = mus1.sim.SpeedProfile.getTimedProfile( ...
+        HorizontalPosition=params.HorizontalPosition, SpeedProfile=params.SpeedProfile, ...
+        ZeroSpeedThreshold=params.ZeroSpeedThreshold, MaxStep=params.MaxStep, ...
+        ZoneTiming="ZoneStartTime", ZoneStartTime=params.ZoneStartTime);
+      verifyEqual(testcase, mus1.sim.SpeedProfile.spliceZones(app.ZoneData.Table1), expected)
+      verifyEqual(testcase, app.StatusUI.ValueString, ["Loaded from SpeedParams."; "OK"])
+      verifyEqual(testcase, app.AppParameterStructName, "SpeedParams")
+
+      % The drop downs show the file and the name, and "Get" is ready.
+      verifyTrue(testcase, endsWith(app.StructParameterUI.ParameterFileDropDownUI.Value, "SpeedProfile_SampleParams1.m"))
+      verifyEqual(testcase, app.StructParameterUI.StructNameDropDownUI.Value, "SpeedParams")
+      verifyEqual(testcase, string(app.StructParameterUI.GetParametersFromBaseWorkspaceUI.MainButton.Enable), "on")
+
+    end  % function
+
+    function test_launchFileIsEvaluatedOnce(testcase)
+      %%
+      % The file is evaluated once, and the working folder does not change.
+      % A file name relative to the working folder also works.
+      folder = string(applyFixture(testcase, matlab.unittest.fixtures.TemporaryFolderFixture).Folder);
+      writelines(["if exist(""EvalCount"", ""var""), EvalCount = EvalCount + 1; else, EvalCount = 1; end"
+        "CountParams = struct(MaxStep=1/8);"], fullfile(folder, "countParams.m"))
+      applyFixture(testcase, matlab.unittest.fixtures.CurrentFolderFixture(folder));
+      current_folder = pwd;
+
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain(AppParameterFileName="countParams.m", AppParameterStructName="CountParams");
+
+      verifyEqual(testcase, evalin("base", "EvalCount"), 1)
+      verifyEqual(testcase, app.MaxStepUI.ValueText, "CountParams.MaxStep")
+      verifyEqual(testcase, app.StructParameterUI.ParameterFileFullPath, string(fullfile(folder, "countParams.m")))
+      verifyEqual(testcase, pwd, current_folder)
+
+    end  % function
+
+    function test_launchWithStructOnly(testcase)
+      %%
+      % A struct which already exists in the base workspace. It wins over the field texts.
+      evalin("base", "LaunchParams = struct(MaxStep=1/8, StopDuration=2);")
+
+      app = verifyWarningFree(testcase, @() mus1.sim.SpeedProfile.SpeedProfileAppMain( ...
+        MaxStep="1/2", AppParameterStructName="LaunchParams"));
+
+      verifyEqual(testcase, app.MaxStepUI.ValueText, "LaunchParams.MaxStep")
+      verifyEqual(testcase, app.StopDurationUI.ValueText, "LaunchParams.StopDuration")
+      verifyEqual(testcase, app.HorizontalPositionUI.ValueText, "[0 1 3 4 5 7 8]")
+      verifyEqual(testcase, app.ZoneData(2).Table1.TDerived(1) - app.ZoneData(1).Table1.TDerived(end), 2, AbsTol=1e-12)
+      verifyEqual(testcase, app.AppParameterStructName, "LaunchParams")
+
+    end  % function
+
+    function test_launchLenientFile(testcase)
+      %%
+      % A problem with the file gives a warning and a message in the status area.
+      % The app opens with the field texts (the defaults here).
+      app = verifyWarning(testcase, @() mus1.sim.SpeedProfile.SpeedProfileAppMain( ...
+        AppParameterFileName="no_such_file.m", AppParameterStructName="SpeedParams"), ...
+        "SpeedProfileAppMain:InvalidAppParameterFileName");
+      verifyTrue(testcase, isvalid(app.Window.MainFigure))
+      verifyEqual(testcase, app.StatusUI.ValueString, ["Parameter file not found: no_such_file.m"; "OK"])
+      verifyEqual(testcase, app.MaxStepUI.ValueText, "1/4")
+      verifyEqual(testcase, app.AppParameterStructName, "")
+
+      % Without a struct name, the file is evaluated and selected, but nothing is loaded.
+      app = verifyWarning(testcase, @() mus1.sim.SpeedProfile.SpeedProfileAppMain( ...
+        AppParameterFileName=sampleParamsFile()), "SpeedProfileAppMain:AppParameterStructNameIsRequired");
+      verifyEqual(testcase, evalin("base", "class(SpeedParams)"), 'mus1.sim.SpeedProfile.SpeedProfileAppParameters')
+      verifyTrue(testcase, endsWith(app.StructParameterUI.ParameterFileDropDownUI.Value, "SpeedProfile_SampleParams1.m"))
+      verifyEqual(testcase, app.MaxStepUI.ValueText, "1/4")
+      verifySubstring(testcase, statusText(app), "Select a variable name and click Get.")
+
+    end  % function
+
+    function test_launchLenientFileThrows(testcase)
+      %%
+      % A file which throws: warning, nothing loaded, and the working folder does not change.
+      folder = string(applyFixture(testcase, matlab.unittest.fixtures.TemporaryFolderFixture).Folder);
+      file = fullfile(folder, "brokenParams.m");
+      writelines("error(""test:broken"", ""The parameter file is broken."")", file)
+      current_folder = pwd;
+
+      app = verifyWarning(testcase, @() mus1.sim.SpeedProfile.SpeedProfileAppMain( ...
+        AppParameterFileName=file, AppParameterStructName="BrokenParams"), ...
+        "SpeedProfileAppMain:AppParameterFileFailed");
+
+      verifyEqual(testcase, pwd, current_folder)
+      verifySubstring(testcase, statusText(app), "The parameter file is broken.")
+      verifyEqual(testcase, app.StatusUI.ValueString(end), "OK")
+      verifyEqual(testcase, app.MaxStepUI.ValueText, "1/4")
+
+    end  % function
+
+    function test_launchLenientStruct(testcase)
+      %%
+      % A struct name which cannot be loaded: the app opens with the field texts, and the status
+      % area tells why (as with "Get"). A name which is not a variable name is not evaluated.
+      app = verifyWarningFree(testcase, @() mus1.sim.SpeedProfile.SpeedProfileAppMain( ...
+        AppParameterStructName="NoSuchParams"));
+      verifyEqual(testcase, app.StatusUI.ValueString, "Not found in the base workspace: NoSuchParams")
+      verifyNumElements(testcase, app.ZoneData, 2)
+      verifyEqual(testcase, app.AppParameterStructName, "")
+
+      app = verifyWarningFree(testcase, @() mus1.sim.SpeedProfile.SpeedProfileAppMain( ...
+        AppParameterStructName="assignin('base', 'Injected', 1)"));
+      verifyEqual(testcase, app.StatusUI.ValueString, "Invalid variable name: assignin('base', 'Injected', 1)")
+      verifyFalse(testcase, evalin("base", "exist(""Injected"", ""var"")") == 1)
+      verifyEqual(testcase, app.StructParameterUI.StructNameDropDownUI.Value, "")
+
+    end  % function
+
   end  % methods
 end  % classdef
 

@@ -66,6 +66,19 @@ classdef unittest_SpeedProfileApp < matlab.unittest.TestCase
 
     end  % function
 
+    function test_wrapper_passesParameterFileAndStruct(testcase)
+      %%
+      % The wrapper passes the parameter file and the struct name.
+      sample_file = mus1.FileUtil.getFileFullPath("SpeedProfile_SampleParams1.m");
+
+      app = mus1_SpeedProfileApp(AppParameterFileName=sample_file, AppParameterStructName="SpeedParams");
+
+      verifyEqual(testcase, app.MaxStepUI.ValueText, "SpeedParams.MaxStep")
+      verifyEqual(testcase, app.ZoneTimingUI.Value, "ZoneStartTime")
+      verifyEqual(testcase, app.AppParameterStructName, "SpeedParams")
+
+    end  % function
+
     function test_wrapper_setsAppSourceName(testcase)
       %%
       % The window header shows the name of the wrapper.
