@@ -397,7 +397,7 @@ classdef SpeedProfileAppMain < handle
 
       % Only a variable name or a field path such as "Params.Speed", so that no other code
       % is evaluated in the base workspace.
-      if not(isStructName(struct_name))
+      if not(mus1.CodeUtil.isVariableNameOrFieldPath(struct_name))
         App.StatusUI.ValueString = mus1.CodeUtil.i18n("Invalid variable name:") + " " + struct_name;
 
         return
@@ -534,7 +534,7 @@ classdef SpeedProfileAppMain < handle
       % evaluates the name and enables the Get button, so only a variable name or a field path
       % is set, and its error (if the name is not found) is ignored: the load below reports it.
       struct_name_ui = App.StructParameterUI.StructNameDropDownUI;
-      if isStructName(struct_name)
+      if mus1.CodeUtil.isVariableNameOrFieldPath(struct_name)
         if not(any(struct_name_ui.Items == struct_name))
           struct_name_ui.Items(end + 1) = struct_name;
         end  % if
@@ -715,11 +715,3 @@ classdef SpeedProfileAppMain < handle
   end  % methods
 end  % classdef
 
-% -----------------------------------------------------------------------------
-% Local functions
-
-function tf = isStructName(name)
-% True for a variable name or a field path such as "Params.Speed". Only such a name is
-% evaluated in the base workspace, so that no other code runs.
-tf = matches(name, regexpPattern("[A-Za-z]\w*(\.[A-Za-z]\w*)*"));
-end  % function
