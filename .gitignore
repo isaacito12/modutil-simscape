@@ -8,6 +8,9 @@ cl-*.md
 # Code coverage reports at any folder depth, e.g. from runTestForCoverage_*.m
 **/code-coverage*
 
+# Crash reporter logs of the embedded browser (CEF), written to the current folder at any depth
+debug.log
+
 # ---
 # MATLAB specific ignores
 # ---
