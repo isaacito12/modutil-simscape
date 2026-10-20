@@ -437,6 +437,175 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
 
     end  % function
 
+    %% Parameters from the base workspace ("Get")
+
+    function uitest_getLoadsSampleParams(testcase)
+      %%
+      % "Get" loads all fields of the sample parameters. Each field refers to the base workspace.
+      evalin("base", "run(""" + sampleParamsFile() + """)")
+      params = evalin("base", "SpeedParams");
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain();
+      verifyEqual(testcase, string(app.StructParameterUI.GetParametersFromBaseWorkspaceUI.MainButton.Enable), "off")
+
+      type(testcase, app.StructParameterUI.StructNameDropDownUI.MainDropDown, "SpeedParams")
+      press(testcase, app.StructParameterUI.GetParametersFromBaseWorkspaceUI.MainButton)
+
+      for name = ["HorizontalPosition", "SpeedProfile", "ZeroSpeedThreshold", "MaxStep", "StopDuration", "ZoneStartTime"]
+        verifyEqual(testcase, app.(name + "UI").ValueText, "SpeedParams." + name)
+      end  % for
+      verifyEqual(testcase, app.ZoneTimingUI.Value, "ZoneStartTime")
+      verifyTimingCheckbox(testcase, app.StopDurationUI, false)
+      verifyTimingCheckbox(testcase, app.ZoneStartTimeUI, true)
+
+      expected = mus1.sim.SpeedProfile.getTimedProfile( ...
+        HorizontalPosition=params.HorizontalPosition, SpeedProfile=params.SpeedProfile, ...
+        ZeroSpeedThreshold=params.ZeroSpeedThreshold, MaxStep=params.MaxStep, ...
+        ZoneTiming="ZoneStartTime", ZoneStartTime=params.ZoneStartTime);
+      verifyEqual(testcase, mus1.sim.SpeedProfile.spliceZones(app.ZoneData.Table1), expected)
+      verifyEqual(testcase, app.NumberOfZonesUI.MainDoubleValue, 3)
+      verifyEqual(testcase, app.StatusUI.ValueString, ["Loaded from SpeedParams."; "OK"])
+
+    end  % function
+
+    function uitest_getPartialStruct(testcase)
+      %%
+      % A struct with some of the fields loads only these fields, and lists the missing ones.
+      evalin("base", "PartialParams = struct(MaxStep=1/8);")
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain();
+      num_points = app.NumberOfTimePointsUI.MainDoubleValue;
+
+      type(testcase, app.StructParameterUI.StructNameDropDownUI.MainDropDown, "PartialParams")
+      press(testcase, app.StructParameterUI.GetParametersFromBaseWorkspaceUI.MainButton)
+
+      verifyEqual(testcase, app.MaxStepUI.ValueText, "PartialParams.MaxStep")
+      verifyEqual(testcase, app.HorizontalPositionUI.ValueText, "[0 1 3 4 5 7 8]")
+      verifyEqual(testcase, app.StopDurationUI.ValueText, "0")
+      verifyEqual(testcase, app.ZoneTimingUI.Value, "StopDuration")
+      verifyGreaterThan(testcase, app.NumberOfTimePointsUI.MainDoubleValue, num_points)
+      verifyEqual(testcase, app.StatusUI.ValueString, ["Loaded from PartialParams." + ...
+        " Not found: HorizontalPosition, SpeedProfile, ZeroSpeedThreshold, StopDuration, ZoneStartTime, ZoneTiming"; "OK"])
+
+    end  % function
+
+    function uitest_getWithoutAutoUpdate(testcase)
+      %%
+      % "Get" updates the plot once even if auto update is off. The checkbox stays off.
+      evalin("base", "PartialParams = struct(StopDuration=5);")
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain();
+      press(testcase, app.UpdateButtonUI.CheckBoxUI.MainCheckBox)
+      verifyFalse(testcase, logical(app.UpdateButtonUI.CheckBoxUI.Value))
+
+      type(testcase, app.StructParameterUI.StructNameDropDownUI.MainDropDown, "PartialParams")
+      press(testcase, app.StructParameterUI.GetParametersFromBaseWorkspaceUI.MainButton)
+
+      stop_shade = findobj(app.TimeAxesUI.MainAxes, Tag="Stop");
+      verifyNumElements(testcase, stop_shade, 1)
+      verifyEqual(testcase, diff(stop_shade.Value), 5, AbsTol=1e-12)
+      verifyFalse(testcase, logical(app.UpdateButtonUI.CheckBoxUI.Value))
+
+    end  % function
+
+    function test_getParametersObject(testcase)
+      %%
+      % An object of SpeedProfileAppParameters with its defaults gives the default result.
+      evalin("base", "ObjectParams = mus1.sim.SpeedProfile.SpeedProfileAppParameters;")
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain();
+      zone_data = app.ZoneData;
+
+      loadParametersFromBaseWorkspace(app, StructName="ObjectParams")
+
+      verifyEqual(testcase, app.MaxStepUI.ValueText, "ObjectParams.MaxStep")
+      verifyEqual(testcase, app.ZoneData, zone_data)
+      verifyEqual(testcase, app.StatusUI.ValueString, ["Loaded from ObjectParams."; "OK"])
+
+    end  % function
+
+    function test_getNestedStruct(testcase)
+      %%
+      % A field path such as "Params.Speed" works, and the texts use the full path.
+      evalin("base", "Params.Speed = struct(StopDuration=2);")
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain();
+
+      loadParametersFromBaseWorkspace(app, StructName="Params.Speed")
+
+      verifyEqual(testcase, app.StopDurationUI.ValueText, "Params.Speed.StopDuration")
+      verifyEqual(testcase, app.ZoneData(2).Table1.TDerived(1) - app.ZoneData(1).Table1.TDerived(end), 2, AbsTol=1e-12)
+
+    end  % function
+
+    function test_getLenientNotFound(testcase)
+      %%
+      % A name that cannot be loaded changes nothing and is reported in the status area.
+      % No exception and no plot update.
+      evalin("base", "Params.Speed = struct(MaxStep=1/8);")
+      evalin("base", "NotStruct = 1;")
+      evalin("base", "EmptyStruct = struct();")
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain();
+      zone_data = app.ZoneData;
+      texts = string(arrayfun(@(ui) ui.ValueText, [app.HorizontalPositionUI, app.MaxStepUI, app.StopDurationUI], UniformOutput=false));
+
+      cases = [ ...
+        "Missing",           "Not found in the base workspace: Missing"
+        "Params.Missing",    "Not found in the base workspace: Params.Missing"
+        "NotStruct",         "Not a struct or an object: NotStruct"
+        "EmptyStruct",       "No parameters found in EmptyStruct"
+        "disp(1)",           "Invalid variable name: disp(1)"
+        "Params.Speed; x=1", "Invalid variable name: Params.Speed; x=1"];
+      for k = 1:height(cases)
+        verifyWarningFree(testcase, @() loadParametersFromBaseWorkspace(app, StructName=cases(k, 1)))
+        verifyEqual(testcase, app.StatusUI.ValueString, cases(k, 2))
+      end  % for
+
+      verifyEqual(testcase, app.ZoneData, zone_data)
+      verifyEqual(testcase, string(arrayfun(@(ui) ui.ValueText, [app.HorizontalPositionUI, app.MaxStepUI, app.StopDurationUI], UniformOutput=false)), texts)
+      verifyFalse(testcase, evalin("base", "exist(""x"", ""var"")") == 1)
+
+    end  % function
+
+    function test_getLenientZoneTiming(testcase)
+      %%
+      % ZoneTiming matches permissively (case and partial match). An invalid value keeps the
+      % current choice and is reported; the other fields are still loaded.
+      evalin("base", "Partial = struct(ZoneTiming=""zone"");")
+      evalin("base", "Invalid = struct(ZoneTiming=""xyz"", StopDuration=3);")
+      evalin("base", "Ambiguous = struct(ZoneTiming=42, Extra=""ignored"");")
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain();
+
+      loadParametersFromBaseWorkspace(app, StructName="Partial")
+      drawnow  % The icons are redrawn at the next drawnow (after a callback in the app).
+      verifyEqual(testcase, app.ZoneTimingUI.Value, "ZoneStartTime")
+      verifyTimingCheckbox(testcase, app.ZoneStartTimeUI, true)
+      verifyEqual(testcase, app.StatusUI.ValueString(end), "OK")
+
+      loadParametersFromBaseWorkspace(app, StructName="Invalid")
+      verifyEqual(testcase, app.ZoneTimingUI.Value, "ZoneStartTime")
+      verifyEqual(testcase, app.StopDurationUI.ValueText, "Invalid.StopDuration")
+      verifyEqual(testcase, app.StatusUI.ValueString(2), "Invalid value: ZoneTiming")
+      verifyEqual(testcase, app.StatusUI.ValueString(end), "OK")
+
+      % Only an invalid ZoneTiming (and an unknown field): nothing is loaded.
+      loadParametersFromBaseWorkspace(app, StructName="Ambiguous")
+      verifyEqual(testcase, app.ZoneTimingUI.Value, "ZoneStartTime")
+      verifyEqual(testcase, app.StatusUI.ValueString, ["No parameters found in Ambiguous"; "Invalid value: ZoneTiming"])
+
+    end  % function
+
+    function test_getLenientInvalidValue(testcase)
+      %%
+      % A field whose value is invalid shows its error icon, and the plot keeps the last result.
+      evalin("base", "BadParams = struct(MaxStep=""abc"", StopDuration=2);")
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain();
+      zone_data = app.ZoneData;
+
+      verifyWarningFree(testcase, @() loadParametersFromBaseWorkspace(app, StructName="BadParams"))
+
+      verifyTrue(testcase, app.MaxStepUI.hasError)
+      verifyEqual(testcase, app.StopDurationUI.ValueText, "BadParams.StopDuration")
+      verifyEqual(testcase, app.ZoneData, zone_data)
+      verifyEqual(testcase, app.StatusUI.ValueString, ["Loaded from BadParams. Not found: HorizontalPosition, SpeedProfile, ZeroSpeedThreshold, ZoneStartTime, ZoneTiming"; "Invalid value: Maximum step"])
+
+    end  % function
+
   end  % methods
 end  % classdef
 
@@ -452,6 +621,11 @@ if expected_checked
 else
   verifyEqual(testcase, string(name) + ext, "mus-icon-checkbox-unchecked.svg")
 end  % if
+end  % function
+
+function file = sampleParamsFile()
+% Full path of the sample parameter script.
+file = string(mus1.FileUtil.getFileFullPath("SpeedProfile_SampleParams1.m"));
 end  % function
 
 function text = statusText(app)

@@ -20,6 +20,7 @@ test_files = [
   "unittest_SpeedProfile_getZones.m"
   "unittest_SpeedProfile_plotTimedProfile.m"
   "unittest_SpeedProfile_spliceZones.m"
+  "unittest_SpeedProfile_SpeedProfileAppParameters.m"
   "unittest_SpeedProfile.m"
   ];
 test_files = fullfile(pwd, test_files);

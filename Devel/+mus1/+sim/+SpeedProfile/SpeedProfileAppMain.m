@@ -40,6 +40,8 @@ classdef SpeedProfileAppMain < handle
     OpenInFigureWindowUI mus1.AppUtil.Component.Hyperlink
     PositionAxesUI mus1.AppUtil.Graphics.Axes
     TimeAxesUI mus1.AppUtil.Graphics.Axes
+
+    StructParameterUI mus1.AppUtil.Component.BaseWorkspaceStructParameterUI
   end  % properties
 
   properties (Constant, Access=private)
@@ -82,7 +84,7 @@ classdef SpeedProfileAppMain < handle
 
       App.Window = mus1.AppUtil.AppWindow(main_figure, SourceFile=which(meta_data.Name));
       App.Window.Name = mus1.CodeUtil.i18n("Speed Profile App");
-      App.Window.Height = 600;
+      App.Window.Height = 650;
       App.Window.Width = 1000;
 
       % -----------------------------------------------------------------------
@@ -337,6 +339,134 @@ classdef SpeedProfileAppMain < handle
       App.TimeAxesUI = mus1.AppUtil.Graphics.Axes(right_column_grid);
       App.TimeAxesUI.ComponentHeight = App.axes_height;
 
+      % =======================================================================
+      % Bottom area
+      % =======================================================================
+      main_column_grid = addVerticalGridLayout(main_vertical_container);
+      mus1.AppUtil.Component.HorizontalLine(main_column_grid);
+
+      % -----------------------------------------------------------------------
+      main_column_grid = addVerticalGridLayout(main_vertical_container);
+      App.StructParameterUI = mus1.AppUtil.Component.BaseWorkspaceStructParameterUI(main_column_grid);
+      App.StructParameterUI.GetParametersFromBaseWorkspaceCallback = @() loadParametersFromBaseWorkspace(App);
+
+    end  % function
+
+    function loadParametersFromBaseWorkspace(App, NameValuePair)
+      %%
+      % Load the parameters from a struct or an object in the base workspace ("Get" button).
+      % Each field refers to the base workspace, e.g. the text of MaxStepUI becomes
+      % "SpeedParams.MaxStep". See SpeedProfileAppParameters for the field names.
+      %
+      % Lenient: this never throws. Missing fields are skipped, unknown fields are ignored, and
+      % the result is reported in the status area. The plot is updated once, even if auto
+      % update is off, because "Get" is an explicit command like the Update button.
+      arguments (Input)
+        App
+        NameValuePair.StructName (1,1) string = ""
+      end  % arguments
+
+      if NameValuePair.StructName ~= ""
+        struct_name = NameValuePair.StructName;
+      else
+        struct_name = string(App.StructParameterUI.StructNameDropDownUI.Value);
+      end  % if
+      struct_name = strip(struct_name);
+
+      if struct_name == ""
+
+        return
+
+      end  % if
+
+      % Only a variable name or a field path such as "Params.Speed", so that no other code
+      % is evaluated in the base workspace.
+      if not(matches(struct_name, regexpPattern("[A-Za-z]\w*(\.[A-Za-z]\w*)*")))
+        App.StatusUI.ValueString = mus1.CodeUtil.i18n("Invalid variable name:") + " " + struct_name;
+
+        return
+
+      end  % if
+
+      try
+        params = evalin("base", struct_name + ";");
+      catch
+        App.StatusUI.ValueString = mus1.CodeUtil.i18n("Not found in the base workspace:") + " " + struct_name;
+
+        return
+
+      end  % try, catch
+
+      if not(isscalar(params) && (isstruct(params) || isobject(params)))
+        App.StatusUI.ValueString = mus1.CodeUtil.i18n("Not a struct or an object:") + " " + struct_name;
+
+        return
+
+      end  % if
+
+      % Fields of DoubleValueUI. ZoneTiming (drop down) is loaded separately.
+      value_field_names = ["HorizontalPosition", "SpeedProfile", "ZeroSpeedThreshold", "MaxStep", ...
+        "StopDuration", "ZoneStartTime"];
+      loaded_names = strings(1, 0);
+      missing_names = strings(1, 0);
+      invalid_lines = strings(0, 1);
+
+      for name = value_field_names
+        if hasParameter(name)
+          App.(name + "UI").ValueText = struct_name + "." + name;
+          loaded_names(end + 1) = name;  %#ok<AGROW>
+        else
+          missing_names(end + 1) = name;  %#ok<AGROW>
+        end  % if
+      end  % for
+
+      if hasParameter("ZoneTiming")
+        zone_timing = matchZoneTiming(params.ZoneTiming);
+        if zone_timing ~= ""
+          % Set the drop down without its callback, so that the plot is updated only once below.
+          App.ZoneTimingUI.MainDropDown.Value = zone_timing;
+          loaded_names(end + 1) = "ZoneTiming";
+        else
+          invalid_lines(end + 1) = mus1.CodeUtil.i18n("Invalid value:") + " ZoneTiming";
+        end  % if
+      else
+        missing_names(end + 1) = "ZoneTiming";
+      end  % if
+
+      if isempty(loaded_names)
+        App.StatusUI.ValueString = [mus1.CodeUtil.i18n("No parameters found in") + " " + struct_name; invalid_lines];
+
+        return
+
+      end  % if
+
+      load_line = mus1.CodeUtil.i18n("Loaded from") + " " + struct_name + ".";
+      if not(isempty(missing_names))
+        load_line = load_line + " " + mus1.CodeUtil.i18n("Not found:") + " " + join(missing_names, ", ");
+      end  % if
+
+      update_timing_fields(App)
+      update_plot(App, StatusPrefix=[load_line; invalid_lines])
+
+      function tf = hasParameter(name)
+        tf = (isstruct(params) && isfield(params, name)) || (isobject(params) && isprop(params, name));
+      end  % nested function
+
+      function zone_timing = matchZoneTiming(value)
+        % Permissive matching: case-insensitive, and a unique partial match ("stop").
+        % Returns "" if the value does not match.
+        zone_timing = "";
+        if not((isstring(value) && isscalar(value)) || (ischar(value) && isrow(value)))
+
+          return
+
+        end  % if
+        try
+          zone_timing = string(validatestring(value, ["StopDuration", "ZoneStartTime"]));
+        catch
+          % No match or an ambiguous match.
+        end  % try, catch
+      end  % nested function
     end  % function
 
     function auto_update_plot(App)
@@ -353,13 +483,16 @@ classdef SpeedProfileAppMain < handle
       arguments (Input)
         App
         NameValuePair.StandAloneFigure (1,1) logical = false
+        % Lines shown before the result in the status area (e.g. the report of "Get").
+        NameValuePair.StatusPrefix (:,1) string = string.empty(0, 1)
       end  % arguments
+      status_prefix = NameValuePair.StatusPrefix;
 
       % On an error, show it in the status area and keep the last valid result:
       % the plots and the derived values are not changed.
       invalid_field_names = get_invalid_field_names(App);
       if not(isempty(invalid_field_names))
-        App.StatusUI.ValueString = mus1.CodeUtil.i18n("Invalid value:") + " " + join(invalid_field_names, ", ");
+        App.StatusUI.ValueString = [status_prefix; mus1.CodeUtil.i18n("Invalid value:") + " " + join(invalid_field_names, ", ")];
 
         return
 
@@ -368,7 +501,7 @@ classdef SpeedProfileAppMain < handle
       try
         zone_data = compute_zone_data(App);
       catch exception
-        App.StatusUI.ValueString = splitlines(string(exception.message));
+        App.StatusUI.ValueString = [status_prefix; splitlines(string(exception.message))];
 
         return
 
@@ -376,7 +509,7 @@ classdef SpeedProfileAppMain < handle
 
       App.ZoneData = zone_data;
       update_derived_parameters(App)
-      App.StatusUI.ValueString = mus1.CodeUtil.i18n("OK");
+      App.StatusUI.ValueString = [status_prefix; mus1.CodeUtil.i18n("OK")];
 
       if NameValuePair.StandAloneFigure
         mus1.sim.SpeedProfile.plotTimedProfile(DataSource="zonedata", ZoneData=App.ZoneData);
