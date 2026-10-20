@@ -344,6 +344,60 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
 
     end  % function
 
+    function uitest_clickTimingIconSelectsZoneTiming(testcase)
+      %%
+      % Clicking the checkbox icon of a timing field selects its zone timing, as the drop down.
+      % Clicking the icon of the selected zone timing does nothing.
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain(ZoneStartTime="[0 5]");
+      verifyEqual(testcase, string(app.StopDurationUI.AlertUI.MainImage.Tooltip), "Select")
+      verifyEqual(testcase, string(app.ZoneStartTimeUI.AlertUI.MainImage.Tooltip), "Select")
+
+      press(testcase, app.ZoneStartTimeUI.AlertUI.MainImage)
+      verifyEqual(testcase, app.ZoneTimingUI.Value, "ZoneStartTime")
+      verifyTimingCheckbox(testcase, app.StopDurationUI, false)
+      verifyTimingCheckbox(testcase, app.ZoneStartTimeUI, true)
+      verifyEqual(testcase, app.ZoneData(2).Table1.TDerived(1), 5, AbsTol=1e-12)
+      verifyEqual(testcase, string(app.ZoneStartTimeUI.AlertUI.MainImage.Tooltip), "Select")
+
+      % The same result as choosing it in the drop down.
+      app_dropdown = mus1.sim.SpeedProfile.SpeedProfileAppMain(ZoneStartTime="[0 5]");
+      choose(testcase, app_dropdown.ZoneTimingUI.MainDropDown, "Zone start time")
+      verifyEqual(testcase, app.ZoneData, app_dropdown.ZoneData)
+
+      zone_data = app.ZoneData;
+      press(testcase, app.ZoneStartTimeUI.AlertUI.MainImage)
+      verifyEqual(testcase, app.ZoneTimingUI.Value, "ZoneStartTime")
+      verifyTimingCheckbox(testcase, app.ZoneStartTimeUI, true)
+      verifyEqual(testcase, app.ZoneData, zone_data)
+
+      press(testcase, app.StopDurationUI.AlertUI.MainImage)
+      verifyEqual(testcase, app.ZoneTimingUI.Value, "StopDuration")
+      verifyTimingCheckbox(testcase, app.StopDurationUI, true)
+      verifyTimingCheckbox(testcase, app.ZoneStartTimeUI, false)
+
+    end  % function
+
+    function uitest_invalidTimingFieldShowsErrorIcon(testcase)
+      %%
+      % On an invalid value, the icon shows the error (with its own tooltip and copy action)
+      % instead of the checkbox, so it does not select the zone timing.
+      % The icon is not pressed here: that would copy the message to the user's clipboard.
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain();
+
+      type(testcase, app.ZoneStartTimeUI.ValueTextUI.MainEditField, "[0 5")
+
+      [~, name, ext] = fileparts(app.ZoneStartTimeUI.AlertUI.ImageSource);
+      verifyEqual(testcase, string(name) + ext, "mus-icon-error.svg")
+      verifyNotEqual(testcase, string(app.ZoneStartTimeUI.AlertUI.MainImage.Tooltip), "Select")
+      verifyEqual(testcase, app.ZoneTimingUI.Value, "StopDuration")
+
+      % Fixing the value restores the checkbox and its "Select" tooltip.
+      type(testcase, app.ZoneStartTimeUI.ValueTextUI.MainEditField, "[0 5]")
+      verifyTimingCheckbox(testcase, app.ZoneStartTimeUI, false)
+      verifyEqual(testcase, string(app.ZoneStartTimeUI.AlertUI.MainImage.Tooltip), "Select")
+
+    end  % function
+
     function uitest_chooseZoneTiming(testcase)
       %%
       % Choosing "Zone start time" uses the zone start times: zone 2 starts at t = 5.

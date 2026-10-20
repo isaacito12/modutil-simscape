@@ -197,8 +197,11 @@ classdef SpeedProfileAppMain < handle
       App.StopDurationUI = mus1.AppUtil.Component.DoubleValueUI(left_column_grid);
       App.StopDurationUI.NameText = mus1.CodeUtil.i18n("Stop duration");
       App.StopDurationUI.NameUIWidth = App.name_ui_width;
-      % The checkbox icon shows whether the zone timing uses this field.
+      % The checkbox icon shows whether the zone timing uses this field. Clicking it selects
+      % this zone timing (on an invalid value, the icon shows the error instead).
       App.StopDurationUI.AlertIconMode = "checkbox";
+      App.StopDurationUI.CheckboxTooltip = mus1.CodeUtil.i18n("Select");
+      App.StopDurationUI.CheckboxClickedCallback = @() select_zone_timing(App, "StopDuration");
       App.StopDurationUI.ValueChangedCallback = @() auto_update_plot(App);
 
       % -----------------------------------------------------------------------
@@ -208,6 +211,8 @@ classdef SpeedProfileAppMain < handle
       App.ZoneStartTimeUI.NameText = mus1.CodeUtil.i18n("Zone start time");
       App.ZoneStartTimeUI.NameUIWidth = App.name_ui_width;
       App.ZoneStartTimeUI.AlertIconMode = "checkbox";
+      App.ZoneStartTimeUI.CheckboxTooltip = mus1.CodeUtil.i18n("Select");
+      App.ZoneStartTimeUI.CheckboxClickedCallback = @() select_zone_timing(App, "ZoneStartTime");
       App.ZoneStartTimeUI.ValueChangedCallback = @() auto_update_plot(App);
 
       % -----------------------------------------------------------------------
@@ -421,6 +426,16 @@ classdef SpeedProfileAppMain < handle
       %%
       update_timing_fields(App)
       auto_update_plot(App)
+    end  % function
+
+    function select_zone_timing(App, zone_timing)
+      %%
+      % Click on the checkbox icon of a timing field: select its zone timing, as the drop down.
+      % Clicking the icon of the selected zone timing does nothing (like a radio button).
+      if App.ZoneTimingUI.Value ~= zone_timing
+        % Setting Value runs zone_timing_changed.
+        App.ZoneTimingUI.Value = zone_timing;
+      end  % if
     end  % function
 
     function update_timing_fields(App)
