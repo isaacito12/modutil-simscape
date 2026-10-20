@@ -528,18 +528,14 @@ classdef SpeedProfileAppMain < handle
       end  % if
 
       % Show the name in the drop down, as if the user had chosen it. The component's callback
-      % evaluates the name and enables the Get button, so only a variable name or a field path
-      % is set, and its error (if the name is not found) is ignored: the load below reports it.
+      % enables the Get button. Only a variable name or a field path is shown; for another text,
+      % the load below reports it. (The component does not evaluate such a text either.)
       struct_name_ui = App.StructParameterUI.StructNameDropDownUI;
       if mus1.CodeUtil.isVariableNameOrFieldPath(struct_name)
         if not(any(struct_name_ui.Items == struct_name))
           struct_name_ui.Items(end + 1) = struct_name;
         end  % if
-        try
-          struct_name_ui.Value = struct_name;
-        catch
-          % Reported by loadParametersFromBaseWorkspace.
-        end  % try, catch
+        struct_name_ui.Value = struct_name;
       end  % if
 
       loadParametersFromBaseWorkspace(App, StructName=struct_name)

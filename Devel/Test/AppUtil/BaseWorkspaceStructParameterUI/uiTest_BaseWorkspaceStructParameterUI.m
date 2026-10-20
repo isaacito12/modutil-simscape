@@ -64,18 +64,55 @@ classdef uiTest_BaseWorkspaceStructParameterUI < matlab.uitest.TestCase
     %% Gesture test
 
     function Gesture_1_1_1(testcase)
+      % A valid name of a variable which does not exist: no error. Get stays enabled (the variable
+      % may be created later), Open is disabled, and the tooltip tells why.
       evalin("base", "clear dummy_variable_1")
       app = DemoApp_BaseWorkspaceStructParameterUI_1_simplest;
-      verifyError(testcase, @test_target, "BaseWorkspaceStructParameterUI:InvalidStructName")
-      function test_target
-        type(testcase, app.BaseWorkspaceStructParameterUI_1.StructNameDropDownUI.MainDropDown, "dummy_variable_1")
-      end  % nested function
+      ui = app.BaseWorkspaceStructParameterUI_1;
+
+      verifyWarningFree(testcase, @() type(testcase, ui.StructNameDropDownUI.MainDropDown, "dummy_variable_1"))
+
+      verifyEqual(testcase, string(ui.GetParametersFromBaseWorkspaceUI.MainButton.Enable), "on")
+      verifyEqual(testcase, string(ui.OpenVariablesEditorButtonUI.MainButton.Enable), "off")
+      verifyEqual(testcase, string(ui.StructNameDropDownUI.MainDropDown.Tooltip), "Not found in the base workspace: dummy_variable_1")
     end  % function
 
     function Gesture_1_1_2(testcase)
+      % A variable which exists: Get and Open are enabled, and the tooltip is the help text.
       evalin("base", "dummy_variable_1 = struct; dummy_variable_1.A = 2;")
+      addTeardown(testcase, @() evalin("base", "clear dummy_variable_1"))
       app = DemoApp_BaseWorkspaceStructParameterUI_1_simplest;
-      type(testcase, app.BaseWorkspaceStructParameterUI_1.StructNameDropDownUI.MainDropDown, "dummy_variable_1")
+      ui = app.BaseWorkspaceStructParameterUI_1;
+
+      type(testcase, ui.StructNameDropDownUI.MainDropDown, "dummy_variable_1")
+
+      verifyEqual(testcase, string(ui.GetParametersFromBaseWorkspaceUI.MainButton.Enable), "on")
+      verifyEqual(testcase, string(ui.OpenVariablesEditorButtonUI.MainButton.Enable), "on")
+      verifySubstring(testcase, string(ui.StructNameDropDownUI.MainDropDown.Tooltip), "Specify a struct or a class object")
+
+      % A field path of the variable.
+      type(testcase, ui.StructNameDropDownUI.MainDropDown, "dummy_variable_1.A")
+      verifyEqual(testcase, string(ui.OpenVariablesEditorButtonUI.MainButton.Enable), "on")
+    end  % function
+
+    function Gesture_1_1_3(testcase)
+      % A text which is not a variable name or a field path is not evaluated: no error, and Get and
+      % Open are disabled.
+      evalin("base", "clear Injected")
+      addTeardown(testcase, @() evalin("base", "clear Injected"))
+      app = DemoApp_BaseWorkspaceStructParameterUI_1_simplest;
+      ui = app.BaseWorkspaceStructParameterUI_1;
+
+      verifyWarningFree(testcase, @() type(testcase, ui.StructNameDropDownUI.MainDropDown, "assignin('base', 'Injected', 1)"))
+
+      verifyFalse(testcase, evalin("base", "exist(""Injected"", ""var"")") == 1)
+      verifyEqual(testcase, string(ui.GetParametersFromBaseWorkspaceUI.MainButton.Enable), "off")
+      verifyEqual(testcase, string(ui.OpenVariablesEditorButtonUI.MainButton.Enable), "off")
+      verifyEqual(testcase, string(ui.StructNameDropDownUI.MainDropDown.Tooltip), "Invalid variable name: assignin('base', 'Injected', 1)")
+
+      % A valid name afterwards enables Get again.
+      type(testcase, ui.StructNameDropDownUI.MainDropDown, "SomeParams")
+      verifyEqual(testcase, string(ui.GetParametersFromBaseWorkspaceUI.MainButton.Enable), "on")
     end  % function
 
     % -------------------------------------------------------------------------

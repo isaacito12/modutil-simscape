@@ -59,6 +59,20 @@ classdef uiTest_RotationalFrictionTorque < matlab.uitest.TestCase
 
     %% Error case tests
 
+    function Test_loadParams_struct_not_found(testcase)
+      % "Get" with a struct name which is not in the base workspace throws, as in the
+      % Abstract Motor Efficiency and Vehicle 1D Force apps, and does not change AppParameterStructName.
+      app = mus1.app.RotationalFrictionTorque.RotationalFrictionTorqueAppMain;
+      verifyError(testcase, ...
+        @() app.loadParametersFromBaseWorkspace(StructName="nonexistent_var_xyz"), ...
+        "RotationalFrictionTorqueAppMain:StructNotFoundInBaseWorkspace")
+      verifyEqual(testcase, app.AppParameterStructName, "")
+
+      verifyError(testcase, ...
+        @() app.loadParametersFromBaseWorkspace(StructName="nonexistent_var_xyz.sub"), ...
+        "RotationalFrictionTorqueAppMain:StructNotFoundInBaseWorkspace")
+    end  % function
+
     function Test_error_1(testcase)
       verifyError(testcase, @() test_target, "RotationalFrictionTorqueAppMain:AppParameterStructNameIsRequired")
       function test_target

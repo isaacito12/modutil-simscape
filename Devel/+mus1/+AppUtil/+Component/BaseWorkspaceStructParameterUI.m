@@ -59,6 +59,9 @@ classdef BaseWorkspaceStructParameterUI < mus1.AppUtil.Component.ComponentBase
 
     current_parameterfile_fullpath (1,1) string = ""
 
+    % Help text of the "Variable name" drop down, shown when the name is found.
+    struct_name_tooltip (1,1) string = ""
+
   end  % properties
   properties
 
@@ -246,20 +249,33 @@ classdef BaseWorkspaceStructParameterUI < mus1.AppUtil.Component.ComponentBase
 
       end  % if
 
+      % This callback never throws. Only a variable name or a field path is evaluated, so that a
+      % typed text cannot run other code in the base workspace.
+      if not(mus1.CodeUtil.isVariableNameOrFieldPath(selected_struct_name))
+        component.StructNameDropDownUI.MainDropDown.Tooltip = ...
+          mus1.CodeUtil.i18n("Invalid variable name:") + " " + selected_struct_name;
+        component.GetParametersFromBaseWorkspaceUI.MainButton.Enable = "off";
+        component.OpenVariablesEditorButtonUI.MainButton.Enable = "off";
+
+        return
+
+      end  % if
+
+      % A valid name enables Get even if the variable does not exist yet: it may be created later,
+      % e.g. by a script, and the app's Get reports the result.
       component.GetParametersFromBaseWorkspaceUI.MainButton.Enable = "on";
-      component.OpenVariablesEditorButtonUI.MainButton.Enable = "on";
 
       if component.Reporting
         disp("Checking struct: " + selected_struct_name)
       end  % if
       try
         evalin("base", selected_struct_name + ";");
-      catch exception
-        id = component.errorID + "InvalidStructName";
-        msg = mus1.CodeUtil.i18n("Evaluation failed: ") + selected_struct_name + newline + exception.message;
-
-        throw(MException(id, msg))
-
+        component.StructNameDropDownUI.MainDropDown.Tooltip = component.struct_name_tooltip;
+        component.OpenVariablesEditorButtonUI.MainButton.Enable = "on";
+      catch
+        component.StructNameDropDownUI.MainDropDown.Tooltip = ...
+          mus1.CodeUtil.i18n("Not found in the base workspace:") + " " + selected_struct_name;
+        component.OpenVariablesEditorButtonUI.MainButton.Enable = "off";
       end  % try, catch
 
       if component.Reporting
@@ -364,9 +380,10 @@ classdef BaseWorkspaceStructParameterUI < mus1.AppUtil.Component.ComponentBase
       component.StructNameDropDownUI.Value = "";
       component.StructNameDropDownUI.Editable = "on";
       component.StructNameDropDownUI.ValueChangedCallback = @() callback_change_structname_dropdown(component);
-      component.StructNameDropDownUI.MainDropDown.Tooltip = ...
+      component.struct_name_tooltip = ...
         mus1.CodeUtil.i18n("Specify a struct or a class object in the base workspace." + ...
         " To load a struct or a class object, the struct fields or the class properties must match the app's definitions.");
+      component.StructNameDropDownUI.MainDropDown.Tooltip = component.struct_name_tooltip;
 
       component.GetParametersFromBaseWorkspaceUI = mus1.AppUtil.Component.Button(component.StructNameRow);
       component.GetParametersFromBaseWorkspaceUI.Layout.Row = 1;
