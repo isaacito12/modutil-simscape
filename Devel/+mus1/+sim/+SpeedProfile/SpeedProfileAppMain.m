@@ -31,6 +31,9 @@ classdef SpeedProfileAppMain < handle
     ZoneStartTimesUI mus1.AppUtil.Component.DoubleValueUI
     ZoneEndTimesUI mus1.AppUtil.Component.DoubleValueUI
     TotalTimeUI mus1.AppUtil.Component.DoubleValueUI
+    NumberOfTimePointsUI mus1.AppUtil.Component.DoubleValueUI
+    MaxSpeedUI mus1.AppUtil.Component.DoubleValueUI
+    AverageSpeedUI mus1.AppUtil.Component.DoubleValueUI
     StatusUI mus1.AppUtil.Component.Label
 
     UpdateButtonUI mus1.AppUtil.Component.EnabledButton
@@ -211,7 +214,7 @@ classdef SpeedProfileAppMain < handle
       left_column_grid = addVerticalGridLayout(left_vertical_container);
 
       label_ui = mus1.AppUtil.Component.Label(left_column_grid);
-      label_ui.Text = mus1.CodeUtil.i18n("\textbf{Derived values}");
+      label_ui.Text = mus1.CodeUtil.i18n("\textbf{Derived parameters}");
 
       % -----------------------------------------------------------------------
       left_column_grid = addVerticalGridLayout(left_vertical_container);
@@ -244,6 +247,30 @@ classdef SpeedProfileAppMain < handle
       App.TotalTimeUI.NameText = mus1.CodeUtil.i18n("Total time");
       App.TotalTimeUI.NameUIWidth = App.name_ui_width;
       App.TotalTimeUI.ReadOnlyValueText = true;
+
+      % -----------------------------------------------------------------------
+      left_column_grid = addVerticalGridLayout(left_vertical_container);
+
+      App.NumberOfTimePointsUI = mus1.AppUtil.Component.DoubleValueUI(left_column_grid);
+      App.NumberOfTimePointsUI.NameText = mus1.CodeUtil.i18n("Number of time points");
+      App.NumberOfTimePointsUI.NameUIWidth = App.name_ui_width;
+      App.NumberOfTimePointsUI.ReadOnlyValueText = true;
+
+      % -----------------------------------------------------------------------
+      left_column_grid = addVerticalGridLayout(left_vertical_container);
+
+      App.MaxSpeedUI = mus1.AppUtil.Component.DoubleValueUI(left_column_grid);
+      App.MaxSpeedUI.NameText = mus1.CodeUtil.i18n("Maximum speed");
+      App.MaxSpeedUI.NameUIWidth = App.name_ui_width;
+      App.MaxSpeedUI.ReadOnlyValueText = true;
+
+      % -----------------------------------------------------------------------
+      left_column_grid = addVerticalGridLayout(left_vertical_container);
+
+      App.AverageSpeedUI = mus1.AppUtil.Component.DoubleValueUI(left_column_grid);
+      App.AverageSpeedUI.NameText = mus1.CodeUtil.i18n("Average speed");
+      App.AverageSpeedUI.NameUIWidth = App.name_ui_width;
+      App.AverageSpeedUI.ReadOnlyValueText = true;
 
       % -----------------------------------------------------------------------
       left_column_grid = addVerticalGridLayout(left_vertical_container);
@@ -336,7 +363,7 @@ classdef SpeedProfileAppMain < handle
       end  % try, catch
 
       App.ZoneData = zone_data;
-      update_derived_values(App)
+      update_derived_parameters(App)
       App.StatusUI.Text = mus1.CodeUtil.i18n("OK");
 
       if NameValuePair.StandAloneFigure
@@ -424,17 +451,25 @@ classdef SpeedProfileAppMain < handle
 
     end  % function
 
-    function update_derived_values(App)
+    function update_derived_parameters(App)
       %%
       % Number of zones, the start and end times of each zone, and the total time of ZoneData.
+      % A summary of the joined profile (the table of getTimedProfile): the number of time
+      % points, and the maximum and average speeds. The arrays themselves are not shown as text.
       num_zones = numel(App.ZoneData);
       t_start = arrayfun(@(zone) zone.Table1.TDerived(1), App.ZoneData);
       t_end = arrayfun(@(zone) zone.Table1.TDerived(end), App.ZoneData);
+      timed_profile = mus1.sim.SpeedProfile.spliceZones(App.ZoneData.Table1);
+      distance = timed_profile.XRefined(end) - timed_profile.XRefined(1);
+      duration = timed_profile.TDerived(end) - timed_profile.TDerived(1);
 
       App.NumberOfZonesUI.ValueText = string(num_zones);
       App.ZoneStartTimesUI.ValueText = mus1.CodeUtil.stringify(round(t_start, App.display_decimals));
       App.ZoneEndTimesUI.ValueText = mus1.CodeUtil.stringify(round(t_end, App.display_decimals));
       App.TotalTimeUI.ValueText = mus1.CodeUtil.stringify(round(t_end(end), App.display_decimals));
+      App.NumberOfTimePointsUI.ValueText = string(height(timed_profile));
+      App.MaxSpeedUI.ValueText = mus1.CodeUtil.stringify(round(max(timed_profile.VRefined), App.display_decimals));
+      App.AverageSpeedUI.ValueText = mus1.CodeUtil.stringify(round(distance / duration, App.display_decimals));
     end  % function
 
   end  % methods

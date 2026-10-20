@@ -124,6 +124,39 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
       verifyEqual(testcase, t_start(2) - t_end(1), 2, AbsTol=1e-12)
       verifyEqual(testcase, app.StatusUI.Text, "OK")
 
+      % Summary of the joined profile. The positions run from 0 to 8, and the stop of 2 is
+      % part of the total time, so the average speed is 8 / total time.
+      timed_profile = mus1.sim.SpeedProfile.spliceZones(app.ZoneData.Table1);
+      verifyEqual(testcase, app.NumberOfTimePointsUI.MainDoubleValue, height(timed_profile))
+      verifyEqual(testcase, app.MaxSpeedUI.MainDoubleValue, max(timed_profile.VRefined), AbsTol=1e-4)
+      verifyEqual(testcase, app.AverageSpeedUI.MainDoubleValue, 8 / t_end(end), AbsTol=1e-4)
+
+    end  % function
+
+    function test_derivedParametersWithManyPoints(testcase)
+      %%
+      % A small MaxStep gives thousands of time points. Only the summary is shown, so the
+      % texts stay short.
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain(MaxStep="1e-3");
+      timed_profile = mus1.sim.SpeedProfile.spliceZones(app.ZoneData.Table1);
+
+      verifyEqual(testcase, app.StatusUI.Text, "OK")
+      verifyGreaterThan(testcase, height(timed_profile), 1000)
+      verifyEqual(testcase, app.NumberOfTimePointsUI.MainDoubleValue, height(timed_profile))
+      summary_uis = [app.NumberOfTimePointsUI, app.MaxSpeedUI, app.AverageSpeedUI];
+      verifyLessThan(testcase, max(strlength([summary_uis.ValueText])), 20)
+
+    end  % function
+
+    function test_derivedParametersHeading(testcase)
+      %%
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain;
+      label_uis = findall(app.Window.MainFigure, "-isa", "mus1.AppUtil.Component.Label");
+      label_texts = string({label_uis.Text});
+
+      verifyEqual(testcase, nnz(label_texts == "\textbf{Derived parameters}"), 1)
+      verifyFalse(testcase, any(label_texts == "\textbf{Derived values}"))
+
     end  % function
 
     function test_errorAtLaunch_appStaysOpen(testcase)
@@ -141,6 +174,21 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
     end  % function
 
     %% UI test
+
+    function uitest_derivedParametersFollowUpdate(testcase)
+      %%
+      % The summary of the joined profile follows a new result.
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain;
+      num_points = app.NumberOfTimePointsUI.MainDoubleValue;
+
+      type(testcase, app.MaxStepUI.ValueTextUI.MainEditField, "1/8")
+
+      timed_profile = mus1.sim.SpeedProfile.spliceZones(app.ZoneData.Table1);
+      verifyGreaterThan(testcase, app.NumberOfTimePointsUI.MainDoubleValue, num_points)
+      verifyEqual(testcase, app.NumberOfTimePointsUI.MainDoubleValue, height(timed_profile))
+      verifyEqual(testcase, app.MaxSpeedUI.MainDoubleValue, max(timed_profile.VRefined), AbsTol=1e-4)
+
+    end  % function
 
     function uitest_zoneTimingSwitchesTimingField(testcase)
       %%
