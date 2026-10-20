@@ -492,19 +492,18 @@ classdef SpeedProfileAppMain < handle
       % Lenient, unlike the Abstract Motor Efficiency App: instead of an error, issue a warning
       % (so that scripts can detect it) and show the message in the status area.
       if file_name ~= ""
-        if not(isfile(file_name))
+        file_path = findParameterFile(file_name);
+        if file_path == ""
           report_launch_problem(App, "InvalidAppParameterFileName", ...
             mus1.CodeUtil.i18n("Parameter file not found:") + " " + file_name)
 
           return
 
         end  % if
-        % The full path, also for a relative file name.
-        file_info = dir(file_name);
         try
           % Selecting the file evaluates it in the base workspace (the component's callback,
           % which returns to the current folder also if the file throws).
-          App.StructParameterUI.ParameterFileFullPath = fullfile(file_info.folder, file_info.name);
+          App.StructParameterUI.ParameterFileFullPath = file_path;
         catch exception
           report_launch_problem(App, "AppParameterFileFailed", ...
             mus1.CodeUtil.i18n("Evaluation of the parameter file failed:") + " " + file_name + newline + exception.message)
@@ -708,3 +707,32 @@ classdef SpeedProfileAppMain < handle
   end  % methods
 end  % classdef
 
+% -----------------------------------------------------------------------------
+% Local functions
+
+function file_path = findParameterFile(file_name)
+% Full path of a parameter file, or "" if it is not found.
+% - A name relative to the current folder, or a full path: as is (the current folder first).
+% - A name without a folder that is not in the current folder: the file on the MATLAB path that
+%   MATLAB would run (which). A name with a folder is not searched on the path.
+if isfile(file_name)
+  file_info = dir(file_name);
+  file_path = string(fullfile(file_info.folder, file_info.name));
+
+  return
+
+end  % if
+
+file_path = "";
+if fileparts(file_name) ~= ""
+
+  return
+
+end  % if
+
+found_path = string(which(file_name));
+% which also returns, e.g., "built-in (...)" or a class folder; accept only a script file.
+if isscalar(found_path) && isfile(found_path) && endsWith(found_path, [".m", ".mlx"])
+  file_path = found_path;
+end  % if
+end  % function

@@ -651,6 +651,48 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
 
     end  % function
 
+    function test_launchFileOnPath(testcase)
+      %%
+      % A file name without a folder which is not in the current folder is found on the MATLAB
+      % path, with or without the extension. A name with a folder is not searched on the path.
+      folder = string(applyFixture(testcase, matlab.unittest.fixtures.TemporaryFolderFixture).Folder);
+      applyFixture(testcase, matlab.unittest.fixtures.CurrentFolderFixture(folder));
+
+      for file_name = ["SpeedProfile_SampleParams1.m", "SpeedProfile_SampleParams1"]
+        app = mus1.sim.SpeedProfile.SpeedProfileAppMain(AppParameterFileName=file_name, AppParameterStructName="SpeedParams");
+        verifyEqual(testcase, app.StructParameterUI.ParameterFileFullPath, sampleParamsFile())
+        verifyEqual(testcase, app.MaxStepUI.ValueText, "SpeedParams.MaxStep")
+        verifyEqual(testcase, app.StatusUI.ValueString, ["Loaded from SpeedParams."; "OK"])
+        verifyEqual(testcase, string(pwd), folder)
+      end  % for
+
+      app = verifyWarning(testcase, @() mus1.sim.SpeedProfile.SpeedProfileAppMain( ...
+        AppParameterFileName=fullfile("sub", "SpeedProfile_SampleParams1.m"), AppParameterStructName="SpeedParams"), ...
+        "SpeedProfileAppMain:InvalidAppParameterFileName");
+      verifyEqual(testcase, app.MaxStepUI.ValueText, "1/4")
+
+      % A name on the path which is not a script file (a built-in function) is not a parameter file.
+      verifyWarning(testcase, @() mus1.sim.SpeedProfile.SpeedProfileAppMain(AppParameterFileName="sin"), ...
+        "SpeedProfileAppMain:InvalidAppParameterFileName");
+
+    end  % function
+
+    function test_launchFileInCurrentFolderWins(testcase)
+      %%
+      % A file in the current folder wins over a file with the same name on the path, as in MATLAB.
+      folder = string(applyFixture(testcase, matlab.unittest.fixtures.TemporaryFolderFixture).Folder);
+      writelines("SpeedParams = struct(MaxStep=1/8);", fullfile(folder, "SpeedProfile_SampleParams1.m"))
+      applyFixture(testcase, matlab.unittest.fixtures.CurrentFolderFixture(folder));
+
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain(AppParameterFileName="SpeedProfile_SampleParams1.m", AppParameterStructName="SpeedParams");
+
+      verifyEqual(testcase, app.StructParameterUI.ParameterFileFullPath, fullfile(folder, "SpeedProfile_SampleParams1.m"))
+      verifyClass(testcase, evalin("base", "SpeedParams"), "struct")
+      verifyEqual(testcase, app.ZoneTimingUI.Value, "StopDuration")
+      verifySubstring(testcase, statusText(app), "Not found: HorizontalPosition")
+
+    end  % function
+
     function test_launchWithStructOnly(testcase)
       %%
       % A struct which already exists in the base workspace. It wins over the field texts.
