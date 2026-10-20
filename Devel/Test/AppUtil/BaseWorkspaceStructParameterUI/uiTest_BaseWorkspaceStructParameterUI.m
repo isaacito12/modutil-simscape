@@ -88,6 +88,37 @@ classdef uiTest_BaseWorkspaceStructParameterUI < matlab.uitest.TestCase
 
     end  % function
 
+    %% Parameter file
+
+    function ParameterFile_evaluated_folderRestored(testcase)
+      % The file is evaluated in the base workspace in its folder, and the current folder is restored.
+      folder = string(applyFixture(testcase, matlab.unittest.fixtures.TemporaryFolderFixture).Folder);
+      writelines("FileFolderParams = struct(Folder=string(pwd));", fullfile(folder, "folderParams.m"))
+      addTeardown(testcase, @() evalin("base", "clear FileFolderParams"))
+      app = DemoApp_BaseWorkspaceStructParameterUI_1_simplest;
+      current_folder = pwd;
+
+      app.BaseWorkspaceStructParameterUI_1.ParameterFileFullPath = fullfile(folder, "folderParams.m");
+
+      verifyEqual(testcase, evalin("base", "FileFolderParams.Folder"), folder)
+      verifyEqual(testcase, pwd, current_folder)
+    end  % function
+
+    function ParameterFile_throws_folderRestored(testcase)
+      % A file which throws: its error goes to the caller unchanged, and the current folder is restored.
+      folder = string(applyFixture(testcase, matlab.unittest.fixtures.TemporaryFolderFixture).Folder);
+      writelines("error(""test:broken"", ""The parameter file is broken."")", fullfile(folder, "brokenParams.m"))
+      app = DemoApp_BaseWorkspaceStructParameterUI_1_simplest;
+      current_folder = pwd;
+
+      verifyError(testcase, @setFile, "test:broken")
+      verifyEqual(testcase, pwd, current_folder)
+
+      function setFile
+        app.BaseWorkspaceStructParameterUI_1.ParameterFileFullPath = fullfile(folder, "brokenParams.m");
+      end  % nested function
+    end  % function
+
     function Gesture_2_1(testcase)
       if mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping (the test is not running within the specified local path.)")

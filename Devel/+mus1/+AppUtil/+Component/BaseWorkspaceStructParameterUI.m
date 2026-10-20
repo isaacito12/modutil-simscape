@@ -196,10 +196,13 @@ classdef BaseWorkspaceStructParameterUI < mus1.AppUtil.Component.ComponentBase
       if isfolder(component.WorkingFolder)
         % Change the folder, evaluate, and return to the original folder.
         % (Following the run command's behavior.)
+        % onCleanup returns to the original folder also if the file throws. The error of the
+        % file is not caught: it goes to the caller unchanged.
         previous_folder = pwd;
+        restore_folder = onCleanup(@() cd(previous_folder));
         cd(component.WorkingFolder)
         evalin("base", base_file_name + ";")
-        cd(previous_folder)
+        clear restore_folder
       end  % if
 
       component.ParameterFileDropDownUI.MainDropDown.Enable = "on";

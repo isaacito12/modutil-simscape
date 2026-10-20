@@ -501,14 +501,11 @@ classdef SpeedProfileAppMain < handle
         end  % if
         % The full path, also for a relative file name.
         file_info = dir(file_name);
-        % The component's callback changes to the folder of the file while evaluating it, and
-        % does not change back if the file throws.
-        previous_folder = pwd;
         try
-          % Selecting the file evaluates it in the base workspace (the component's callback).
+          % Selecting the file evaluates it in the base workspace (the component's callback,
+          % which returns to the current folder also if the file throws).
           App.StructParameterUI.ParameterFileFullPath = fullfile(file_info.folder, file_info.name);
         catch exception
-          cd(previous_folder)
           report_launch_problem(App, "AppParameterFileFailed", ...
             mus1.CodeUtil.i18n("Evaluation of the parameter file failed:") + " " + file_name + newline + exception.message)
 
