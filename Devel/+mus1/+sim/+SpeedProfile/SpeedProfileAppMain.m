@@ -49,6 +49,12 @@ classdef SpeedProfileAppMain < handle
     TimeAxesUI mus1.AppUtil.Graphics.Axes
 
     StructParameterUI mus1.AppUtil.Component.BaseWorkspaceStructParameterUI
+    SelectorUI mus1.AppUtil.Component.BlockSelectorUI
+  end  % properties
+
+  properties (Access=private)
+    % Result of the last update_plot: true if it updated, false if the parameters were invalid.
+    last_update_ok (1,1) logical = false
   end  % properties
 
   properties (Constant, Access=private)
@@ -97,7 +103,7 @@ classdef SpeedProfileAppMain < handle
 
       App.Window = mus1.AppUtil.AppWindow(main_figure, SourceFile=which(meta_data.Name));
       App.Window.Name = mus1.CodeUtil.i18n("Speed Profile App");
-      App.Window.Height = 650;
+      App.Window.Height = 680;
       App.Window.Width = 1000;
 
       % -----------------------------------------------------------------------
@@ -366,6 +372,20 @@ classdef SpeedProfileAppMain < handle
       App.StructParameterUI = mus1.AppUtil.Component.BaseWorkspaceStructParameterUI(main_column_grid);
       App.StructParameterUI.GetParametersFromBaseWorkspaceCallback = @() loadParametersFromBaseWorkspace(App);
 
+      % -----------------------------------------------------------------------
+      main_column_grid = addVerticalGridLayout(main_vertical_container);
+      mus1.AppUtil.Component.HorizontalLine(main_column_grid);
+
+      % -----------------------------------------------------------------------
+      % Write v(t) to a Simscape PS Lookup Table (1D) block or a Simulink 1-D Lookup Table block,
+      % as the Trace Generator App. Only "Set": v(x) cannot be derived back from a block.
+      main_column_grid = addVerticalGridLayout(main_vertical_container);
+      App.SelectorUI = mus1.AppUtil.Component.BlockSelectorUI(main_column_grid);
+      App.SelectorUI.TargetSimscapeBlockNames = "PS Lookup Table (1D)";
+      App.SelectorUI.FindBlockCallback = @mus1.ModelUtil.findLookupTable1DBlocks;
+      App.SelectorUI.SetOnly = true;
+      App.SelectorUI.SetParametersToBlockCallback = @() set_block_parameters(App);
+
     end  % function
 
     function loadParametersFromBaseWorkspace(App, NameValuePair)
@@ -546,6 +566,71 @@ classdef SpeedProfileAppMain < handle
       App.StatusUI.ValueString = [splitlines(msg); App.StatusUI.ValueString];
     end  % function
 
+    function set_block_parameters(App)
+      %%
+      % "Set" button: write the result, x = t and f = v(t), to the selected block.
+      % - First update, as the Update button, so that the block gets what the plots show. If the
+      %   parameters are invalid, nothing is written.
+      % - The numbers are written as text (15 significant digits), so that the model does not
+      %   depend on the base workspace. The units of the block are not changed.
+      % - Smooth interpolation and nearest extrapolation (v stays 0 outside the profile).
+      % Lenient: never throws; the result is reported in the status area.
+      block_path = App.SelectorUI.BlockPath;
+      if block_path == ""
+
+        return
+
+      end  % if
+
+      not_set_text = mus1.CodeUtil.i18n("Not set to the block:") + " " + block_path;
+      update_plot(App)
+      if not(App.last_update_ok)
+        App.StatusUI.ValueString = [not_set_text; App.StatusUI.ValueString];
+
+        return
+
+      end  % if
+
+      timed_profile = mus1.sim.SpeedProfile.spliceZones(App.ZoneData.Table1);
+      t_texts = compose("%.15g", timed_profile.TDerived');
+      v_texts = compose("%.15g", timed_profile.VRefined');
+      % The blocks require strictly ascending breakpoints; check them after the rounding.
+      if not(issorted(str2double(t_texts), "strictascend"))
+        App.StatusUI.ValueString = [not_set_text; mus1.CodeUtil.i18n("The times are not strictly ascending.")];
+
+        return
+
+      end  % if
+      t_text = "[" + join(t_texts, " ") + "]";
+      v_text = "[" + join(v_texts, " ") + "]";
+
+      try
+        if get_param(block_path, "BlockType") == "Lookup_n-D"
+          % Simulink 1-D Lookup Table block. Setting "Akima spline" changes the extrapolation to
+          % "Linear"; "Clip" corresponds to "nearest".
+          set_param(block_path, "BreakpointsForDimension1", t_text, "Table", v_text, ...
+            "InterpMethod", "Akima spline")
+          set_param(block_path, "ExtrapMethod", "Clip")
+        elseif get_param(block_path, "MaskType") == "PS Lookup Table (1D)"
+          set_param(block_path, "x", t_text, "f", v_text, ...
+            "interp_method", "simscape.enum.interpolation.smooth", ...
+            "extrap_method", "simscape.enum.extrapolation.nearest")
+        else
+          App.StatusUI.ValueString = [not_set_text; mus1.CodeUtil.i18n("Not a lookup table block.")];
+
+          return
+
+        end  % if
+      catch exception
+        App.StatusUI.ValueString = [not_set_text; splitlines(string(exception.message))];
+
+        return
+
+      end  % try, catch
+
+      App.StatusUI.ValueString = [mus1.CodeUtil.i18n("Set to the block:") + " " + block_path; App.StatusUI.ValueString];
+    end  % function
+
     function auto_update_plot(App)
       %%
       if App.UpdateButtonUI.CheckBoxUI.Value
@@ -557,6 +642,7 @@ classdef SpeedProfileAppMain < handle
 
     function update_plot(App, NameValuePair)
       %%
+      % last_update_ok is false if the parameters are invalid (the last valid result is kept).
       arguments (Input)
         App
         NameValuePair.StandAloneFigure (1,1) logical = false
@@ -564,6 +650,7 @@ classdef SpeedProfileAppMain < handle
         NameValuePair.StatusPrefix (:,1) string = string.empty(0, 1)
       end  % arguments
       status_prefix = NameValuePair.StatusPrefix;
+      App.last_update_ok = false;
 
       % On an error, show it in the status area and keep the last valid result:
       % the plots and the derived values are not changed.
@@ -587,6 +674,7 @@ classdef SpeedProfileAppMain < handle
       App.ZoneData = zone_data;
       update_derived_parameters(App)
       App.StatusUI.ValueString = [status_prefix; mus1.CodeUtil.i18n("OK")];
+      App.last_update_ok = true;
 
       if NameValuePair.StandAloneFigure
         mus1.sim.SpeedProfile.plotTimedProfile(DataSource="zonedata", ZoneData=App.ZoneData);

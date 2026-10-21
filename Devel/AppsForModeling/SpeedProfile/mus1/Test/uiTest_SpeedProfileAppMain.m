@@ -768,6 +768,113 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
 
     end  % function
 
+    %% Write v(t) to a lookup table block ("Set")
+    % The sample model is changed in memory only and never saved (bdclose all in the teardown).
+
+    function test_blockSelectorLayout(testcase)
+      %%
+      % The block selector lists both lookup table blocks of the sample model, and shows only Set.
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain;
+
+      app.SelectorUI.ModelFileFullPath = sampleModelFile();
+
+      verifyEqual(testcase, sort(app.SelectorUI.BlockPathDropDownUI.Items), ...
+        ["", "SpeedProfileApp_SampleModel / 1-D Lookup Table", "SpeedProfileApp_SampleModel / PS Lookup Table (1D)"]')
+      verifyTrue(testcase, app.SelectorUI.SetOnly)
+      verifyEqual(testcase, app.SelectorUI.BlockRow.ColumnWidth{4}, 0)
+
+    end  % function
+
+    function uitest_setToPSLookupTable(testcase)
+      %%
+      % Set writes x = t and f = v(t) with smooth interpolation and nearest extrapolation.
+      % The units of the block are not changed.
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain;
+      block = "SpeedProfileApp_SampleModel/PS Lookup Table (1D)";
+      selectBlock(app, block)
+
+      press(testcase, app.SelectorUI.SetParametersToBlockUI.MainButton)
+
+      timed_profile = mus1.sim.SpeedProfile.spliceZones(app.ZoneData.Table1);
+      verifyEqual(testcase, numbersOf(get_param(block, "x")), timed_profile.TDerived', RelTol=1e-14)
+      verifyEqual(testcase, numbersOf(get_param(block, "f")), timed_profile.VRefined', RelTol=1e-14, AbsTol=1e-14)
+      verifyEqual(testcase, string(get_param(block, "interp_method")), "simscape.enum.interpolation.smooth")
+      verifyEqual(testcase, string(get_param(block, "extrap_method")), "simscape.enum.extrapolation.nearest")
+      verifyEqual(testcase, string(get_param(block, "x_unit")), "s")
+      verifyEqual(testcase, string(get_param(block, "f_unit")), "km/hr")
+      verifyEqual(testcase, app.StatusUI.ValueString, ["Set to the block: " + block; "OK"])
+
+    end  % function
+
+    function uitest_setToSimulinkLookupTable(testcase)
+      %%
+      % Set writes the breakpoints and the table with Akima spline interpolation and Clip
+      % extrapolation (the equivalent of smooth and nearest).
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain(StopDuration="2");
+      block = "SpeedProfileApp_SampleModel/1-D Lookup Table";
+      selectBlock(app, block)
+
+      press(testcase, app.SelectorUI.SetParametersToBlockUI.MainButton)
+
+      timed_profile = mus1.sim.SpeedProfile.spliceZones(app.ZoneData.Table1);
+      verifyEqual(testcase, numbersOf(get_param(block, "BreakpointsForDimension1")), timed_profile.TDerived', RelTol=1e-14)
+      verifyEqual(testcase, numbersOf(get_param(block, "Table")), timed_profile.VRefined', RelTol=1e-14, AbsTol=1e-14)
+      verifyEqual(testcase, string(get_param(block, "InterpMethod")), "Akima spline")
+      verifyEqual(testcase, string(get_param(block, "ExtrapMethod")), "Clip")
+      verifyEqual(testcase, app.StatusUI.ValueString, ["Set to the block: " + block; "OK"])
+
+    end  % function
+
+    function uitest_setRefusedOnInvalidFields(testcase)
+      %%
+      % With invalid parameters, Set does not change the block and says so.
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain;
+      block = "SpeedProfileApp_SampleModel/PS Lookup Table (1D)";
+      selectBlock(app, block)
+      x_before = string(get_param(block, "x"));
+
+      type(testcase, app.SpeedProfileUI.ValueTextUI.MainEditField, "[0 2 -1 0 3 3 0]")
+      press(testcase, app.SelectorUI.SetParametersToBlockUI.MainButton)
+
+      verifyEqual(testcase, string(get_param(block, "x")), x_before)
+      verifyEqual(testcase, app.StatusUI.ValueString(1), "Not set to the block: " + block)
+      verifyEqual(testcase, string(get_param("SpeedProfileApp_SampleModel", "Dirty")), "off")
+
+    end  % function
+
+    function uitest_setUpdatesFirst(testcase)
+      %%
+      % With auto update off, Set first updates, so that the block gets what the plots show.
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain;
+      block = "SpeedProfileApp_SampleModel/PS Lookup Table (1D)";
+      selectBlock(app, block)
+      press(testcase, app.UpdateButtonUI.CheckBoxUI.MainCheckBox)
+
+      type(testcase, app.StopDurationUI.ValueTextUI.MainEditField, "3")
+      press(testcase, app.SelectorUI.SetParametersToBlockUI.MainButton)
+
+      t = numbersOf(get_param(block, "x"));
+      verifyEqual(testcase, t(end), app.TotalTimeUI.MainDoubleValue, AbsTol=1e-4)
+      verifyNumElements(testcase, findobj(app.TimeAxesUI.MainAxes, Tag="Stop"), 1)
+
+    end  % function
+
+    function test_setWithManyPoints(testcase)
+      %%
+      % Thousands of points: the times stay strictly ascending after the rounding to text.
+      app = mus1.sim.SpeedProfile.SpeedProfileAppMain(MaxStep="1e-3", StopDuration="1e-9");
+      block = "SpeedProfileApp_SampleModel/1-D Lookup Table";
+      selectBlock(app, block)
+
+      app.SelectorUI.SetParametersToBlockCallback()
+
+      t = numbersOf(get_param(block, "BreakpointsForDimension1"));
+      verifyGreaterThan(testcase, numel(t), 1000)
+      verifyTrue(testcase, issorted(t, "strictascend"))
+      verifyEqual(testcase, app.StatusUI.ValueString(1), "Set to the block: " + block)
+
+    end  % function
+
   end  % methods
 end  % classdef
 
@@ -783,6 +890,23 @@ if expected_checked
 else
   verifyEqual(testcase, string(name) + ext, "mus-icon-checkbox-unchecked.svg")
 end  % if
+end  % function
+
+function file = sampleModelFile()
+% Full path of the sample model with the two lookup table blocks.
+file = string(mus1.FileUtil.getFileFullPath("SpeedProfileApp_SampleModel.mdl"));
+end  % function
+
+function selectBlock(app, block_path)
+% Select the sample model and a block in the block selector, as the user does.
+app.SelectorUI.ModelFileFullPath = sampleModelFile();
+app.SelectorUI.BlockPath = block_path;
+drawnow
+end  % function
+
+function numbers = numbersOf(text)
+% Numbers of a vector text such as "[0 0.5 1]", without evaluating the text.
+numbers = sscanf(erase(string(text), ["[" "]"]), "%f")';
 end  % function
 
 function file = sampleParamsFile()
