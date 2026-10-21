@@ -875,6 +875,58 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
 
     end  % function
 
+    function uitest_launchWithBlockPath(testcase)
+      %%
+      % BlockPath selects the model (found on the path) and the block; Set writes to it.
+      % Launching does not change the block.
+      block = "SpeedProfileApp_SampleModel/1-D Lookup Table";
+      app = verifyWarningFree(testcase, @() mus1.sim.SpeedProfile.SpeedProfileAppMain(BlockPath=block));
+
+      verifyEqual(testcase, app.SelectorUI.ModelFileFullPath, sampleModelFile())
+      verifyEqual(testcase, app.SelectorUI.BlockPath, block)
+      verifyEqual(testcase, app.StatusUI.ValueString, "OK")
+      verifyEqual(testcase, string(get_param("SpeedProfileApp_SampleModel", "Dirty")), "off")
+
+      press(testcase, app.SelectorUI.SetParametersToBlockUI.MainButton)
+
+      timed_profile = mus1.sim.SpeedProfile.spliceZones(app.ZoneData.Table1);
+      verifyEqual(testcase, numbersOf(get_param(block, "BreakpointsForDimension1")), timed_profile.TDerived', RelTol=1e-14)
+      verifyEqual(testcase, app.StatusUI.ValueString, ["Set to the block: " + block; "OK"])
+
+    end  % function
+
+    function test_launchLenientBlockPath(testcase)
+      %%
+      % A block path which cannot be selected: a warning and a message in the status area;
+      % the app opens and no block is selected.
+      cases = [ ...
+        "NoSuchModel/PS Lookup Table (1D)", "SpeedProfileAppMain:ModelNotFound", "Model not found: NoSuchModel"; ...
+        "sin/x", "SpeedProfileAppMain:ModelNotFound", "Model not found: sin"; ...
+        "SpeedProfileApp_SampleModel", "SpeedProfileAppMain:InvalidBlockPath", "Invalid block path: SpeedProfileApp_SampleModel"; ...
+        "SpeedProfileApp_SampleModel/Scope", "SpeedProfileAppMain:InvalidBlockPath", "Block not selected: SpeedProfileApp_SampleModel/Scope"];
+
+      for k = 1:height(cases)
+        app = verifyWarning(testcase, @() mus1.sim.SpeedProfile.SpeedProfileAppMain(BlockPath=cases(k, 1)), cases(k, 2));
+        verifyTrue(testcase, isvalid(app.Window.MainFigure))
+        verifyEqual(testcase, app.StatusUI.ValueString(1), cases(k, 3))
+        verifyEqual(testcase, app.StatusUI.ValueString(end), "OK")
+        verifyEqual(testcase, app.SelectorUI.BlockPath, "")
+      end  % for
+
+    end  % function
+
+    function test_launchWithParametersAndBlockPath(testcase)
+      %%
+      % With a parameter file, the struct is loaded and the block is selected.
+      block = "SpeedProfileApp_SampleModel/PS Lookup Table (1D)";
+      app = verifyWarningFree(testcase, @() mus1.sim.SpeedProfile.SpeedProfileAppMain( ...
+        AppParameterFileName=sampleParamsFile(), AppParameterStructName="SpeedParams", BlockPath=block));
+
+      verifyEqual(testcase, app.MaxStepUI.ValueText, "SpeedParams.MaxStep")
+      verifyEqual(testcase, app.SelectorUI.BlockPath, block)
+
+    end  % function
+
   end  % methods
 end  % classdef
 

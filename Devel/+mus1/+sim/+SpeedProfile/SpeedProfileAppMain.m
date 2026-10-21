@@ -9,6 +9,10 @@ classdef SpeedProfileAppMain < handle
   %   evaluates the parameter file in the base workspace and loads the struct, as the "Get"
   %   button. The app always opens: a problem gives a warning and a message in the status area.
   %
+  %   App = mus1.sim.SpeedProfile.SpeedProfileAppMain(BlockPath="myModel/PS Lookup Table (1D)")
+  %   selects the model (on the MATLAB path) and the lookup table block for the "Set" button,
+  %   which writes t and v(t) to the block. Leniently as above.
+  %
   %   See also mus1.sim.SpeedProfile.getTimedProfile, mus1.sim.SpeedProfile.plotTimedProfile
 
   % Copyright 2026 The MathWorks, Inc.
@@ -90,6 +94,9 @@ classdef SpeedProfileAppMain < handle
         % Parameter file (evaluated in the base workspace) and struct (or object) to load.
         NameValuePair.AppParameterFileName (1,1) string = ""
         NameValuePair.AppParameterStructName (1,1) string = ""
+
+        % Lookup table block to select in the block selector, e.g. "myModel/PS Lookup Table (1D)".
+        NameValuePair.BlockPath (1,1) string = ""
       end  % arguments
 
       % Do not declare the output arguments for a class constructor.
@@ -127,6 +134,7 @@ classdef SpeedProfileAppMain < handle
 
       % The struct is loaded last, so it wins over the field-text arguments above.
       load_app_parameters(App, NameValuePair.AppParameterFileName, NameValuePair.AppParameterStructName)
+      select_launch_block(App, NameValuePair.BlockPath)
 
       movegui(main_figure, "center")
       main_figure.Visible = "on";
@@ -560,6 +568,50 @@ classdef SpeedProfileAppMain < handle
       loadParametersFromBaseWorkspace(App, StructName=struct_name)
     end  % function
 
+    function select_launch_block(App, block_path)
+      %%
+      % At launch: select the model of the block (found on the MATLAB path) and the block in the
+      % block selector. Nothing is written to the block. Lenient, as load_app_parameters: a
+      % problem gives a warning and a message in the status area instead of an error.
+      if block_path == ""
+
+        return
+
+      end  % if
+
+      model_name = extractBefore(block_path, "/");
+      if ismissing(model_name) || model_name == ""
+        report_launch_problem(App, "InvalidBlockPath", ...
+          mus1.CodeUtil.i18n("Invalid block path:") + " " + block_path)
+
+        return
+
+      end  % if
+
+      model_file = findModelFile(model_name);
+      if model_file == ""
+        report_launch_problem(App, "ModelNotFound", ...
+          mus1.CodeUtil.i18n("Model not found:") + " " + model_name)
+
+        return
+
+      end  % if
+
+      try
+        App.SelectorUI.ModelFileFullPath = model_file;
+        App.SelectorUI.BlockPath = block_path;
+      catch exception
+        % Do not leave another block of the model selected, which Set would write to.
+        block_path_ui = App.SelectorUI.BlockPathDropDownUI;
+        if any(block_path_ui.Items == "")
+          block_path_ui.Value = "";
+        end  % if
+        report_launch_problem(App, "InvalidBlockPath", ...
+          mus1.CodeUtil.i18n("Block not selected:") + " " + block_path + newline + exception.message)
+
+      end  % try, catch
+    end  % function
+
     function report_launch_problem(App, id, msg)
       %%
       warning(App.errorID + id, "%s", msg)
@@ -822,5 +874,16 @@ found_path = string(which(file_name));
 % which also returns, e.g., "built-in (...)" or a class folder; accept only a script file.
 if isscalar(found_path) && isfile(found_path) && endsWith(found_path, [".m", ".mlx"])
   file_path = found_path;
+end  % if
+end  % function
+
+function file_path = findModelFile(model_name)
+% Full path of the model file that MATLAB would load for a model name, or "" if it is not found.
+found_path = string(which(model_name));
+% which also returns, e.g., a function file of the same name; accept only a model file.
+if isscalar(found_path) && isfile(found_path) && endsWith(found_path, [".slx", ".mdl"])
+  file_path = found_path;
+else
+  file_path = "";
 end  % if
 end  % function

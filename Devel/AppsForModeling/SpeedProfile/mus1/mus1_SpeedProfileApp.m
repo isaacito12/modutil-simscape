@@ -14,6 +14,8 @@ arguments (Input)
 
   NameValuePair.AppParameterFileName (1,1) string = ""
   NameValuePair.AppParameterStructName (1,1) string = ""
+
+  NameValuePair.BlockPath (1,1) string = ""
 end  % arguments
 
 arguments (Output)
@@ -31,7 +33,9 @@ app_main = mus1.sim.SpeedProfile.SpeedProfileAppMain( ...
   ZoneStartTime = NameValuePair.ZoneStartTime, ...
   ...
   AppParameterFileName = NameValuePair.AppParameterFileName, ...
-  AppParameterStructName = NameValuePair.AppParameterStructName );
+  AppParameterStructName = NameValuePair.AppParameterStructName, ...
+  ...
+  BlockPath = NameValuePair.BlockPath );
 
 app_main.Window.HeaderUI.AppSourceName = mfilename;
 

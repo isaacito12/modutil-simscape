@@ -79,6 +79,17 @@ classdef unittest_SpeedProfileApp < matlab.unittest.TestCase
 
     end  % function
 
+    function test_wrapper_passesBlockPath(testcase)
+      %%
+      % The wrapper passes the block path to the block selector.
+      block = "SpeedProfileApp_SampleModel/PS Lookup Table (1D)";
+
+      app = mus1_SpeedProfileApp(BlockPath=block);
+
+      verifyEqual(testcase, app.SelectorUI.BlockPath, block)
+
+    end  % function
+
     function test_wrapper_setsAppSourceName(testcase)
       %%
       % The window header shows the name of the wrapper.
