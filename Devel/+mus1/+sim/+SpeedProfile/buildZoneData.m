@@ -47,7 +47,7 @@ arguments (Input)
   NameValuePair.StopDuration (1,:) double {mustBeNonnegative}
 
   % Time at which each zone starts. Must not be earlier than the end of the previous zone.
-  % Required if ZoneTiming is "ZoneStartTime", and not allowed otherwise.
+  % Required if ZoneTiming is "ZoneStartTime", and ignored otherwise.
   NameValuePair.ZoneStartTime (1,:) double {mustBeNonnegative}
 end  % arguments
 
@@ -110,15 +110,8 @@ num_xpoints = cellfun(@(x) ceil((x(end) - x(1)) / NameValuePair.MaxStep - 1e-9) 
 
 zone_timing = NameValuePair.ZoneTiming;
 
+% The option of the other timing mode is ignored, so that a caller can pass both options.
 if zone_timing == "StopDuration"
-  if isfield(NameValuePair, "ZoneStartTime")
-    id = errorID + "MismatchedTimingOption";
-    msg = mus1.CodeUtil.i18n("ZoneStartTime can be specified only if ZoneTiming is ""ZoneStartTime"".");
-
-    throw(MException(id, msg))
-
-  end  % if
-
   if not(isfield(NameValuePair, "StopDuration"))
     stop_duration = zeros(1, num_zones - 1);
   elseif isscalar(NameValuePair.StopDuration)
@@ -136,14 +129,6 @@ if zone_timing == "StopDuration"
 
 else
   % zone_timing == "ZoneStartTime"
-
-  if isfield(NameValuePair, "StopDuration")
-    id = errorID + "MismatchedTimingOption";
-    msg = mus1.CodeUtil.i18n("StopDuration can be specified only if ZoneTiming is ""StopDuration"".");
-
-    throw(MException(id, msg))
-
-  end  % if
 
   if not(isfield(NameValuePair, "ZoneStartTime"))
     id = errorID + "MissingZoneStartTime";

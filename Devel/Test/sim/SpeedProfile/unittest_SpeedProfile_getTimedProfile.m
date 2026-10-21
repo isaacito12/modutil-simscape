@@ -152,6 +152,21 @@ classdef unittest_SpeedProfile_getTimedProfile < matlab.unittest.TestCase
 
     end  % function
 
+    function test_bothTimingOptions_onlySelectedUsed(testcase)
+      %%
+      % A caller can pass both StopDuration and ZoneStartTime; ZoneTiming selects which is used.
+
+      by_stop = getTwoZoneProfile(StopDuration = 5);
+      by_start = getTwoZoneProfile(ZoneTiming = "ZoneStartTime", ZoneStartTime = [0 20]);
+
+      verifyEqual(testcase, ...
+        getTwoZoneProfile(ZoneTiming = "StopDuration", StopDuration = 5, ZoneStartTime = [0 20]), by_stop)
+      verifyEqual(testcase, ...
+        getTwoZoneProfile(ZoneTiming = "ZoneStartTime", StopDuration = 5, ZoneStartTime = [0 20]), by_start)
+      verifyNotEqual(testcase, by_stop, by_start)
+
+    end  % function
+
     function test_splittingInvariance(testcase)
       %%
       % Key test for the confusing plot (cl-1-analysis.md, finding 1): the zone-2 rows of the

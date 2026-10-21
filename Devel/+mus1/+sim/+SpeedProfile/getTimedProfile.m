@@ -19,9 +19,11 @@ function Result = getTimedProfile(NameValuePair)
 %       not specified, the zones are back to back.
 %     "ZoneStartTime": ZoneStartTime is the time at which each zone starts. It must not be
 %       earlier than the end of the previous zone.
-%     Specifying the option of the other mode is an error. A stop appears as three rows at the
-%     same position, all with v = 0: the end of the zone, a row halfway in time, and the start
-%     of the next zone. With three equal speeds in a row, makima interpolation of v(t) stays at
+%     The option of the other mode is ignored, so both options can always be passed (its
+%     sign is still checked). ZoneStartTime alone does not select its mode: set ZoneTiming
+%     to "ZoneStartTime" as well.
+%     A stop appears as three rows at the same position, all with v = 0: the end of the
+%     zone, a row halfway in time, and the start of the next zone. With three equal speeds in a row, makima interpolation of v(t) stays at
 %     0 during the whole stop; with two, it would dip below 0. For back-to-back zones, the
 %     duplicate row is removed, and there is no stop. If a joint speed is not 0, the two rows
 %     are kept without a middle row.
@@ -87,7 +89,7 @@ arguments (Input)
   NameValuePair.StopDuration (1,:) double {mustBeNonnegative}
 
   % Time at which each zone starts. Must not be earlier than the end of the previous zone.
-  % Required if ZoneTiming is "ZoneStartTime", and not allowed otherwise.
+  % Required if ZoneTiming is "ZoneStartTime", and ignored otherwise.
   NameValuePair.ZoneStartTime (1,:) double {mustBeNonnegative}
 end  % arguments
 
@@ -95,7 +97,7 @@ arguments (Output)
   Result
 end  % arguments
 
-% Pass only the specified StopDuration/ZoneStartTime through, so that buildZoneData can check them.
+% Pass only the specified StopDuration/ZoneStartTime through, so that buildZoneData can detect whether they are specified.
 name_value_cell = namedargs2cell(NameValuePair);
 zoned_data = mus1.sim.SpeedProfile.buildZoneData(name_value_cell{:});
 
