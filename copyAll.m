@@ -18,6 +18,7 @@ copyComponent_BasicApps(DryRun=dry_run_tf)
 
 copyComponent_AppsForModeling_SignalDesign(DryRun=dry_run_tf)
 copyComponent_AppsForModeling_TraceGenerator(DryRun=dry_run_tf)
+copyComponent_AppsForModeling_SpeedProfile(DryRun=dry_run_tf)
 
 copyComponent_AppsForPhysicalSystems_AbstractMotorEfficiency(DryRun=dry_run_tf)
 copyComponent_AppsForPhysicalSystems_RotationalFrictionTorque(DryRun=dry_run_tf)
