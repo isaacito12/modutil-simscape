@@ -1,8 +1,9 @@
 function result = rawbuildElevationProfile(x_vec, grade_pct_vec, interp_method, left_z, dx)
 % Build a table of refined elevation profile from road grade profile base data.
 %
-% The Road Grade Profile Simscape component (RoadGradeProfile.ssc) indirectly calls
-% this function in the private variables section.
+% The refined points are equally spaced, at most dx apart, and include both ends of
+% the profile. The elevation is the exact integral of the grade (see rawintegrateGrade),
+% so it does not depend on dx and agrees with the Road Grade Profile block.
 
 % Copyright 2026 The MathWorks, Inc.
 
@@ -62,30 +63,20 @@ if isnan(dx)
   dx = (x_vec(end) - x_vec(1)) / 100;
 end  % if
 
-% Refined horizontal distance
-refined_x_vec = x_vec(1) : dx : x_vec(end);
+% Refined horizontal distance: equally spaced, at most dx apart, and always including both ends.
+% The small tolerance keeps round-off from adding a point, e.g. 100/0.1 = 1000.0000000000001.
+num_points = ceil((x_vec(end) - x_vec(1)) / dx - 1e-9) + 1;
+refined_x_vec = linspace(x_vec(1), x_vec(end), num_points);
 
+% The refined points are inside the profile, so no extrapolation is needed.
 if interp_method == "smooth"
-
-  % A scalar value at the last argument of interp1 sets the extrapolation to "Nearest".
-  refined_grade_pct_vec = interp1(x_vec, grade_pct_vec, refined_x_vec, "makima", grade_pct_vec(end));
-
+  refined_grade_pct_vec = interp1(x_vec, grade_pct_vec, refined_x_vec, "makima");
 else
-  % "linear"
-
-  % A scalar value at the last argument of interp1 sets the extrapolation to "Nearest".
-  refined_grade_pct_vec = interp1(x_vec, grade_pct_vec, refined_x_vec, "linear", grade_pct_vec(end));
-
+  refined_grade_pct_vec = interp1(x_vec, grade_pct_vec, refined_x_vec, "linear");
 end  % if
 
-vertical_change_vec = dx * refined_grade_pct_vec / 100;
-
-vertical_accum = cumsum(vertical_change_vec);
-% The first element must be subtracted.
-vertical_accum = vertical_accum - vertical_accum(1);
-
-% Refined elevation
-z = left_z + vertical_accum;
+% Refined elevation, from the exact integral of the grade (independent of dx).
+z = mus1.sim.ElevationProfile.rawintegrateGrade(x_vec, grade_pct_vec, interp_method, left_z, refined_x_vec);
 
 result = table(refined_x_vec', z', refined_grade_pct_vec', VariableNames=["x", "z", "grade"]);
 

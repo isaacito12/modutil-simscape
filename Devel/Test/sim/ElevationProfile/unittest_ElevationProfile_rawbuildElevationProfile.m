@@ -1,0 +1,82 @@
+classdef unittest_ElevationProfile_rawbuildElevationProfile < matlab.unittest.TestCase
+  % Class-based unit test
+
+  % Author Class-Based Unit Tests in MATLAB
+  % https://www.mathworks.com/help/matlab/matlab_prog/author-class-based-unit-tests-in-matlab.html
+  %
+  % matlab.unittest.TestCase Class
+  % https://www.mathworks.com/help/matlab/ref/matlab.unittest.testcase-class.html
+
+  % Copyright 2026 The MathWorks, Inc.
+
+  methods (Test)
+
+    function test_gridIncludesEnd(testcase)
+      %%
+      % 0..100.05 with dx 0.1: the last point is the profile end, and the spacing is at most dx.
+      result = mus1.sim.ElevationProfile.rawbuildElevationProfile([0 50 100.05], [10 10 10], "linear", 0, 0.1);
+      verifyEqual(testcase, result.x(1), 0)
+      verifyEqual(testcase, result.x(end), 100.05)
+      verifyLessThanOrEqual(testcase, max(diff(result.x)), 0.1)
+      verifyEqual(testcase, result.z(end), 10.005, AbsTol=1e-12)
+    end  % function
+
+    function test_gridExactMultiple(testcase)
+      %%
+      % 0..100 with dx 1: 101 points, no extra point from round-off.
+      result = mus1.sim.ElevationProfile.rawbuildElevationProfile([0 50 100], [0 0 0], "linear", 0, 1);
+      verifyEqual(testcase, height(result), 101)
+      verifyEqual(testcase, result.x(end), 100)
+    end  % function
+
+    function test_stepLargerThanRange(testcase)
+      %%
+      % dx larger than the range: both ends only.
+      result = mus1.sim.ElevationProfile.rawbuildElevationProfile([0 1 2], [10 10 10], "linear", 0, 5);
+      verifyEqual(testcase, result.x, [0; 2])
+      verifyEqual(testcase, result.z, [0; 0.2], AbsTol=1e-12)
+    end  % function
+
+    function test_defaultStep(testcase)
+      %%
+      % dx = nan (default): 1/100 of the range, so 101 points.
+      result = mus1.sim.ElevationProfile.rawbuildElevationProfile([0 50 100], [0 0 0], "linear", 0);
+      verifyEqual(testcase, height(result), 101)
+    end  % function
+
+    function test_elevationExact_coarseStep(testcase)
+      %%
+      % Grade [0 10 10] % at [0 50 100], linear: z(100) = 7.5, also with a coarse step.
+      % Before, the right Riemann sum gave 8 with dx = 10.
+      for dx = [10 1 0.1]
+        result = mus1.sim.ElevationProfile.rawbuildElevationProfile([0 50 100], [0 10 10], "linear", 0, dx);
+        verifyEqual(testcase, result.z(end), 7.5, AbsTol=1e-12)
+      end  % for
+    end  % function
+
+    function test_elevationIndependentOfStep(testcase)
+      %%
+      % The elevation at a common point does not depend on dx.
+      x_vec = [0 50 100 200]; grade = [0 4 -1 2];
+      coarse = mus1.sim.ElevationProfile.rawbuildElevationProfile(x_vec, grade, "smooth", 5, 50);
+      fine = mus1.sim.ElevationProfile.rawbuildElevationProfile(x_vec, grade, "smooth", 5, 0.5);
+      verifyEqual(testcase, coarse.z, interp1(fine.x, fine.z, coarse.x), AbsTol=1e-12)
+    end  % function
+
+    function test_gradeColumn(testcase)
+      %%
+      % The grade column is the interpolated grade at the refined points.
+      x_vec = [0 50 100 200]; grade = [0 4 -1 2];
+      result = mus1.sim.ElevationProfile.rawbuildElevationProfile(x_vec, grade, "smooth", 0, 7);
+      verifyEqual(testcase, result.grade, interp1(x_vec, grade, result.x, "makima"), AbsTol=1e-12)
+    end  % function
+
+    function errorcase_tooFewPoints(testcase)
+      %%
+      verifyError(testcase, ...
+        @() mus1.sim.ElevationProfile.rawbuildElevationProfile([0 1], [0 0], "linear", 0, 0.1), ...
+        "rawbuildElevationFromRoadGrade:InvalidHorizontalDistance")
+    end  % function
+
+  end  % methods
+end  % classdef
