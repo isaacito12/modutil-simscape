@@ -72,6 +72,22 @@ classdef unittest_ElevationProfile_rawfindInitialElevation < matlab.unittest.Tes
       verifyEqual(testcase, interp1(profile_data.x, profile_data.z, 50), z0, AbsTol=1e-12)
     end  % function
 
+    function test_handComputed(testcase)
+      %%
+      % Defaults: -1 % from x = -100 with left elevation 1, so z(0) = 1 - 0.01*100 = 0.
+      verifyEqual(testcase, mus1.sim.ElevationProfile.rawfindInitialElevation(), 0, AbsTol=1e-12)
+
+      % 2 % from x = 0, so z(50) = 1.
+      z0 = mus1.sim.ElevationProfile.rawfindInitialElevation([0 50 100], [2 2 2], testcase.Linear, 0, 50);
+      verifyEqual(testcase, z0, 1, AbsTol=1e-12)
+
+      % Smooth transitions between plateaus of 0 % and 1 %: the makima transition from
+      % x = 100 to 200 is symmetric, so it adds 0.5 m, and 200 to 250 adds 0.5 m.
+      z0 = mus1.sim.ElevationProfile.rawfindInitialElevation( ...
+        [0 50 100, 200 250 300, 400 450 500], [0 0 0, 1 1 1, 0 0 0], testcase.Smooth, 3, 250);
+      verifyEqual(testcase, z0, 4, AbsTol=1e-12)
+    end  % function
+
     function test_secondOutput_defaultStep(testcase)
       %%
       % Without dx, the refined profile uses the default of rawbuildElevationProfile

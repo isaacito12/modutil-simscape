@@ -71,6 +71,41 @@ classdef unittest_ElevationProfile_rawbuildElevationProfile < matlab.unittest.Te
       verifyEqual(testcase, result.grade, interp1(x_vec, grade, result.x, "makima"), AbsTol=1e-12)
     end  % function
 
+    function test_handComputed_defaults(testcase)
+      %%
+      % Defaults: -1 % from x = -100 to 100 with left elevation 1, so z(100) = 1 - 0.01*200 = -1.
+      result = mus1.sim.ElevationProfile.rawbuildElevationProfile();
+      verifyEqual(testcase, height(result), 101)
+      verifyEqual(testcase, result.x(end), 100, AbsTol=1e-12)
+      verifyEqual(testcase, result.z(end), -1, AbsTol=1e-12)
+      verifyEqual(testcase, result.grade(end), -1, AbsTol=1e-12)
+    end  % function
+
+    function test_handComputed_constantGrade(testcase)
+      %%
+      % Constant grade: a straight line from the left elevation.
+      result = mus1.sim.ElevationProfile.rawbuildElevationProfile([0 50 100], [1 1 1], "linear", 1, 2);
+      verifyEqual(testcase, height(result), 51)
+      verifyEqual(testcase, result.z(end), 1 + 0.01*100, AbsTol=1e-12)
+
+      result = mus1.sim.ElevationProfile.rawbuildElevationProfile([-100 0 100], -1.5*[1 1 1], "linear", 1.5, 10);
+      verifyEqual(testcase, height(result), 21)
+      verifyEqual(testcase, result.z(end), 1.5 - 0.015*200, AbsTol=1e-12)
+    end  % function
+
+    function test_handComputed_rampsAndPlateaus(testcase)
+      %%
+      % Linear ramps between plateaus of 10 % and -5 %:
+      % up 0.05*10 + 0.1*20 + 0.05*10 = 3 m, down 0.025*10 + 0.05*20 + 0.025*10 = 1.5 m.
+      x_vec = [0 10 20, 30 40 50, 60 70 80, 90 100 110, 120 130 140];
+      grade = [0 0 0, 10 10 10, 0 0 0, -5 -5 -5, 0 0 0];
+      result = mus1.sim.ElevationProfile.rawbuildElevationProfile(x_vec, grade, "linear", 0, 0.2);
+      verifyEqual(testcase, height(result), 701)
+      verifyEqual(testcase, result.x(end), 140, AbsTol=1e-12)
+      verifyEqual(testcase, result.z(end), 1.5, AbsTol=1e-12)
+      verifyEqual(testcase, result.grade(end), 0, AbsTol=1e-12)
+    end  % function
+
     function test_interpMethod_acceptedForms(testcase)
       %%
       % The method is simscape.enum.interpolation; its int32 value and its member name

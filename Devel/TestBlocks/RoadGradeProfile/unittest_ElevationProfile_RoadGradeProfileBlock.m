@@ -113,7 +113,7 @@ classdef unittest_ElevationProfile_RoadGradeProfileBlock < matlab.unittest.TestC
     function PassingTest_HarnessModel_3(~)
       model_name = "HarnessModel_CustomRoadGradeProfile";
       load_system(model_name)
-      plotRoadGradeProfileBlock(model_name + "/Road")  % !test-target
+      mus1.sim.ElevationProfile.plotRoadGradeProfileBlock(model_name + "/Road")  % !test-target
     end  % function
 
     function PassingTest_HarnessModel_4(~)
@@ -123,15 +123,12 @@ classdef unittest_ElevationProfile_RoadGradeProfileBlock < matlab.unittest.TestC
       eval(callback_text)
     end  % function
 
-    % -------------------------------------------------------------------------
-    % Simulation cases
-
-    function PassingTest_SimulationCase_1(~)
-      evalin("base", "Elevation_RoadGrade_1_Constant")
-    end  % function
-
-    function PassingTest_SimulationCase_2(~)
-      evalin("base", "Elevation_RoadGrade_2")
+    function PassingTest_HarnessModel_5(~)
+      % Plot with the parameters of the second parameter script (US units).
+      evalin("base", "setParams_HarnessModel_CustomRoadGradeProfile_2")
+      model_name = "HarnessModel_CustomRoadGradeProfile";
+      fig = mus1.sim.ElevationProfile.plotRoadGradeProfileBlock(model_name + "/Road");  % !test-target
+      fig.Name = "Test";
     end  % function
 
     % =========================================================================
@@ -310,6 +307,37 @@ classdef unittest_ElevationProfile_RoadGradeProfileBlock < matlab.unittest.TestC
       % Relative tolerance needs to be relaxed.
       verifyEqual(testcase, actual, expected, RelTol=0.05)
 
+    end  % function
+
+    function Validation_HarnessModel_ProfileTable_1(testcase)
+      %%
+      % The profile table of the harness model's block, with the reset parameters.
+
+      % This script loads the target model and resets the block parameters.
+      evalin("base", "resetParams_HarnessModel_RoadGradeProfile")
+
+      result = mus1.sim.ElevationProfile.buildProfileTableFromBlock( ...
+        "HarnessModel_CustomRoadGradeProfile/Road");  % !test-target
+
+      verifyEqual(testcase, value(result.HorizontalDistance(end), "m"), 1, AbsTol=1e-6)
+      verifyEqual(testcase, value(result.Elevation(end), "m"), 0, AbsTol=1e-6)
+      verifyEqual(testcase, result.GradePercent(end), 0, AbsTol=1e-6)
+    end  % function
+
+    function Validation_HarnessModel_ProfileTable_2(testcase)
+      %%
+      % The profile table uses the units of the block parameters (mi, ft):
+      % -10 % over 2 mi gives -0.2 mi = -1056 ft at the end.
+      evalin("base", "setParams_HarnessModel_CustomRoadGradeProfile_2")
+
+      result = mus1.sim.ElevationProfile.buildProfileTableFromBlock( ...
+        "HarnessModel_CustomRoadGradeProfile/Road");  % !test-target
+
+      verifyEqual(testcase, string(unit(result.HorizontalDistance)), "mi")
+      verifyEqual(testcase, string(unit(result.Elevation)), "ft")
+      verifyEqual(testcase, value(result.HorizontalDistance([1 end])), [-1; 1], AbsTol=1e-12)
+      verifyEqual(testcase, value(result.Elevation(end)), -1056, AbsTol=1e-9)
+      verifyEqual(testcase, result.GradePercent, -10*ones(height(result), 1), AbsTol=1e-12)
     end  % function
 
   end  % methods
