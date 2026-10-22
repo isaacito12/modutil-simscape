@@ -117,7 +117,21 @@ classdef unittest_ElevationProfile_rawbuildElevationProfile < matlab.unittest.Te
       %%
       verifyError(testcase, ...
         @() mus1.sim.ElevationProfile.rawbuildElevationProfile([0 1], [0 0], "linear", 0, 0.1), ...
-        "rawbuildElevationFromRoadGrade:InvalidHorizontalDistance")
+        "rawbuildElevationProfile:InvalidHorizontalDistance")
+    end  % function
+
+    function errorcase_tooFewGradePoints(testcase)
+      %%
+      verifyError(testcase, ...
+        @() mus1.sim.ElevationProfile.rawbuildElevationProfile([0 1 2], [0 0], "linear", 0, 0.1), ...
+        "rawbuildElevationProfile:InvalidRoadGradePercent")
+    end  % function
+
+    function errorcase_lengthMismatch(testcase)
+      %%
+      verifyError(testcase, ...
+        @() mus1.sim.ElevationProfile.rawbuildElevationProfile([0 1 2], [0 0 0 0], "linear", 0, 0.1), ...
+        "rawbuildElevationProfile:VectorLengthMismatch")
     end  % function
 
   end  % methods

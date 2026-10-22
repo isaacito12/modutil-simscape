@@ -34,7 +34,7 @@ arguments (Output)
   result (:,3) table
 end  % arguments
 
-errorID = "rawbuildElevationFromRoadGrade:";
+errorID = "rawbuildElevationProfile:";
 
 if numel(x_vec) <= 2
   id = errorID + "InvalidHorizontalDistance";
