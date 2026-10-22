@@ -24,8 +24,8 @@ arguments (Input)
   % Elevation at the left most horizontal position
   left_z (1,1) double = 1
 
-  % Interpolation interval
-  % Default is nan, and the default interval value is used.
+  % Interpolation interval: positive and finite, or nan.
+  % nan (default) is 1/100 of the profile range, so the profile has 101 points.
   dx (1,1) double = nan
 
 end  % arguments
@@ -61,6 +61,12 @@ end  % if
 
 if isnan(dx)
   dx = (x_vec(end) - x_vec(1)) / 100;
+elseif not(dx > 0 && isfinite(dx))
+  id = errorID + "InvalidInterpolationInterval";
+  msg = mus1.CodeUtil.i18n("Interpolation interval must be positive and finite, or nan.");
+
+  throw(MException(id, msg))
+
 end  % if
 
 % Refined horizontal distance: equally spaced, at most dx apart, and always including both ends.

@@ -72,6 +72,33 @@ classdef unittest_ElevationProfile_rawfindInitialElevation < matlab.unittest.Tes
       verifyEqual(testcase, interp1(profile_data.x, profile_data.z, 50), z0, AbsTol=1e-12)
     end  % function
 
+    function test_secondOutput_defaultStep(testcase)
+      %%
+      % Without dx, the refined profile uses the default of rawbuildElevationProfile
+      % (1/100 of the range, 101 points), also for a long profile. Before, the default
+      % was 0.1 (100,001 points for 10 km).
+      for x_vec = {[0 50 100], [0 5000 10000]}
+        [~, profile_data] = mus1.sim.ElevationProfile.rawfindInitialElevation( ...
+          x_vec{1}, [0 10 10], testcase.Smooth, 1, 50);
+        verifyEqual(testcase, height(profile_data), 101)
+        verifyEqual(testcase, profile_data, ...
+          mus1.sim.ElevationProfile.rawbuildElevationProfile(x_vec{1}, [0 10 10], testcase.Smooth, 1))
+      end  % for
+    end  % function
+
+    function test_invalidStep_onlyForSecondOutput(testcase)
+      %%
+      % dx is used only for the second output, so it is checked only then.
+      args = {[0 50 100], [0 10 10], testcase.Linear, 1, 50, 0};
+      z0 = mus1.sim.ElevationProfile.rawfindInitialElevation(args{:});
+      verifyEqual(testcase, z0, 1 + 2.5, AbsTol=1e-12)
+      verifyError(testcase, @() outputBoth(args), "rawbuildElevationProfile:InvalidInterpolationInterval")
+
+      function outputBoth(args)
+        [~, ~] = mus1.sim.ElevationProfile.rawfindInitialElevation(args{:});
+      end  % function
+    end  % function
+
     function test_interpMethod_simscapeInt32(testcase)
       %%
       % The Simscape component passes the int32 value of simscape.enum.interpolation,

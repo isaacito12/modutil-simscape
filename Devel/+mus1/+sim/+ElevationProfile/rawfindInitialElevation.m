@@ -38,8 +38,9 @@ arguments (Input)
   inipos (1,1) double = 0
 
   % Interpolation interval of the refined profile (second output only).
-  % It does not affect the elevation.
-  dx (1,1) double = 0.1
+  % It does not affect the elevation. The default nan is the default of
+  % rawbuildElevationProfile: 1/100 of the profile range.
+  dx (1,1) double = nan
 
 end  % arguments
 

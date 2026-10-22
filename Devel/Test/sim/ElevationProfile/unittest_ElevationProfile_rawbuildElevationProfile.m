@@ -120,6 +120,17 @@ classdef unittest_ElevationProfile_rawbuildElevationProfile < matlab.unittest.Te
         "rawbuildElevationProfile:InvalidHorizontalDistance")
     end  % function
 
+    function errorcase_invalidInterpolationInterval(testcase)
+      %%
+      % dx must be positive and finite, or nan. Before, 0 failed in linspace, and a negative
+      % or infinite dx gave a table without the profile ends.
+      for dx = [0 -1 inf -inf]
+        verifyError(testcase, ...
+          @() mus1.sim.ElevationProfile.rawbuildElevationProfile([0 50 100], [0 0 0], "linear", 0, dx), ...
+          "rawbuildElevationProfile:InvalidInterpolationInterval")
+      end  % for
+    end  % function
+
     function errorcase_tooFewGradePoints(testcase)
       %%
       verifyError(testcase, ...
