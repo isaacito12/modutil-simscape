@@ -25,7 +25,7 @@ if BlockPath == ""
 
 end  % if
 
-% !todo: check strict ascend
+% rawbuildElevationProfile checks the profile (strictly ascending x, lengths).
 % Avoid using the "value@param_name" format with get_param to get the evaluated value
 % because it causes the model update, which can be slow.
 base_x_vec_value = mus1.ModelUtil.getDoubleValueFromBlockParameter(BlockPath, "x_vector");
@@ -41,9 +41,6 @@ interp_method = simscape.enum.interpolation( ...
 left_z_value = mus1.ModelUtil.getDoubleValueFromBlockParameter(BlockPath, "left_elevation");
 left_z_unit = get_param(BlockPath, "left_elevation_unit");
 left_z_ssc = simscape.Value(left_z_value, left_z_unit);
-
-inipos_value = mus1.ModelUtil.getDoubleValueFromBlockParameter(BlockPath, "initial_position");
-inipos_unit = get_param(BlockPath, "initial_position_unit");
 
 if isnan(NameValuePair.InterpolationInterval)
   dx = nan;
@@ -75,8 +72,6 @@ custom_props = [
   "InterpolationMethod"
   "LeftElevation_value"
   "LeftElevation_unit"
-  "InitialHorizontalPosition_value"
-  "InitialHorizontalPosition_unit"
   "InterpolationInterval"
   ];
 
@@ -87,8 +82,6 @@ ResultTable.Properties.CustomProperties.RoadGradePercent = base_grade_pct_vec;
 ResultTable.Properties.CustomProperties.InterpolationMethod = interp_method;
 ResultTable.Properties.CustomProperties.LeftElevation_value = left_z_value;
 ResultTable.Properties.CustomProperties.LeftElevation_unit = left_z_unit;
-ResultTable.Properties.CustomProperties.InitialHorizontalPosition_value = inipos_value;
-ResultTable.Properties.CustomProperties.InitialHorizontalPosition_unit = inipos_unit;
 ResultTable.Properties.CustomProperties.InterpolationInterval = dx;
 
 end  % function

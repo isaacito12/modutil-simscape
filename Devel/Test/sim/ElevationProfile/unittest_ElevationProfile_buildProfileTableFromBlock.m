@@ -102,6 +102,25 @@ classdef unittest_ElevationProfile_buildProfileTableFromBlock < matlab.unittest.
       verifyProfileTable(testcase, result, simscape.enum.interpolation.smooth)
     end  % function
 
+    function test_initialPositionNotEvaluated(testcase)
+      %%
+      % The table does not depend on the initial position, so it is not evaluated: a value
+      % that the base workspace cannot evaluate (e.g. a model workspace variable) is fine.
+      set_param(testcase.BlockPath, "initial_position", "ut_undefined_initial_position")
+      result = mus1.sim.ElevationProfile.buildProfileTableFromBlock(testcase.BlockPath);
+      verifyProfileTable(testcase, result, simscape.enum.interpolation.smooth)
+      verifyFalse(testcase, any(startsWith(fieldnames(result.Properties.CustomProperties), "InitialHorizontalPosition")))
+    end  % function
+
+    function errorcase_notStrictlyAscending(testcase)
+      %%
+      % rawbuildElevationProfile checks the horizontal positions.
+      set_param(testcase.BlockPath, "x_vector", "[0 100 50 200]")
+      verifyError(testcase, ...
+        @() mus1.sim.ElevationProfile.buildProfileTableFromBlock(testcase.BlockPath), ...
+        "mustBeStrictAscend:InvalidData")
+    end  % function
+
     function errorcase_emptyBlockPath(testcase)
       %%
       verifyError(testcase, ...
