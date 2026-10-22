@@ -7,9 +7,9 @@ component RoadGradeProfile
   %
   % Horizontal speed Vh at x is obtained from Vc via Vh = Vc*cos(theta) where
   % theta is the road incline angle at x and is computed from road grade gamma by
-  % theta = atan(gamma).
+  % theta = atan(gamma/100).
   %
-  % Elevation z at x is computed from Vc by z = Vc*sin(theta).
+  % Elevation z at x is obtained by integrating der(z) = Vc*sin(theta).
 
   % Copyright 2026 The MathWorks, Inc.
 
@@ -42,11 +42,11 @@ component RoadGradeProfile
     Vc = { 0 "m/s" }  % Spd
   end
   outputs
-    elevation  % E
+    elevation = { 0 "m" }  % E
 
-    horizontal_position  % X
+    horizontal_position = { 0 "m" }  % X
 
-    horizontal_speed  % Vh
+    horizontal_speed = { 0 "m/s" }  % Vh
 
     % Road grade (percent) at horizontal position x
     grade_pct_x  % PG
@@ -88,7 +88,7 @@ component RoadGradeProfile
     horizontal_position == x
 
     grade_pct_x == tablelookup(x_vector, grade_vector, x, ...
-      interpolation = (if profile_interp_method==simscape.enum.interpolation.smooth, smooth else linear end), ...
+      interpolation = profile_interp_method, ...
       extrapolation = nearest)  % Road grade at horizontal position x
   end  % equations
 end  % component
