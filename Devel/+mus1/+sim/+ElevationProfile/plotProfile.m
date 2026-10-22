@@ -1,13 +1,21 @@
-function fig = plotProfile(NameValuePair)
+function h = plotProfile(NameValuePair)
 % Make plots of elevation profile and road grade profile.
 %
-% This function optionally plots the original road grade data if
-% the following conditions are met.
+% Without ParentAxes, this function creates a figure with a tiled layout of the plots
+% selected by Show, and returns the figure.
 %
-% 1) PlotCoarseData option is set to true.
+% With ParentAxes, this function plots into the specified axes and returns it.
+% The axes holds one plot, so Show must be "elevation" or "grade". The axes content
+% is replaced unless hold is on for the axes, and the hold state is kept.
+% Other objects in the parent of the axes are not changed.
 %
-% 2) The custom properties of the ProfileTable were created by
-%    the buildElevationProfileFromRoadGradeProfileBlock function.
+% This function optionally plots the original road grade data (base data) in the road
+% grade plot if the following conditions are met.
+%
+% 1) PlotBaseData option is set to true.
+%
+% 2) DataSource is "direct", or DataSource is "table" and the custom properties of
+%    the ProfileTable were created by the buildProfileTableFromBlock function.
 
 % Copyright 2026 The MathWorks, Inc.
 
@@ -43,15 +51,28 @@ arguments (Input)
   % ---------------------------------------------------------------------------
   % Options for DataSource="table"
 
+  % The columns are the same as those of the table from buildProfileTableFromBlock.
   NameValuePair.ProfileTable (:,3) table ...
-    = table(simscape.Value([-1; 0; 1], "m"), [0; 0; 0], simscape.Value([0; 0; 0], "m"), ...
-    VariableNames = ["HorizontalDistance", "GradePercent", "Elevation"])
+    = table(simscape.Value([-1; 0; 1], "m"), simscape.Value([0; 0; 0], "m"), [0; 0; 0], ...
+    VariableNames = ["HorizontalDistance", "Elevation", "GradePercent"])
 
 end  % arguments
 
 arguments (Output)
-  fig {mustBeScalarOrEmpty, mustBeA(fig, ["matlab.ui.Figure", "matlab.graphics.layout.TiledChartLayout"])}
+  h {mustBeScalarOrEmpty, mustBeA(h, ["matlab.ui.Figure", "matlab.graphics.axis.Axes"])}
 end  % arguments
+
+errorID = "plotProfile:";
+
+has_parent_axes = isfield(NameValuePair, "ParentAxes") && not(isempty(NameValuePair.ParentAxes));
+
+if has_parent_axes && NameValuePair.Show == "elevation-and-grade"
+  id = errorID + "ParentAxesNeedsOnePlot";
+  msg = mus1.CodeUtil.i18n("With ParentAxes, Show must be ""elevation"" or ""grade"".");
+
+  throw(MException(id, msg))
+
+end  % if
 
 plot_base_data = NameValuePair.PlotBaseData;
 
@@ -112,22 +133,28 @@ else
 
 end  % if
 
-if isfield(NameValuePair, "ParentAxes")
+if has_parent_axes
   % NameValuePair.ParentAxes is guaranteed to be of type matlab.graphics.axis.Axes.
-  t_ax = NameValuePair.ParentAxes;
-  t_layout = tiledlayout(t_ax.Parent, "vertical", TileSpacing="tight");
-else
-  fig = figure(WindowStyle="normal");
-  fig.Position(3:4) = [600 400];  % width height
-  if not(isMATLABReleaseOlderThan("R2025a"))
-    fig.Theme = NameValuePair.Theme;
-    fig.ThemeMode = NameValuePair.ThemeMode;
+  % No tiled layout: it would delete the axes and the other axes in its parent.
+  h = NameValuePair.ParentAxes;
+  t_layout = [];
+
+  was_hold = ishold(h);
+  if not(was_hold)
+    cla(h)
   end  % if
-  t_layout = tiledlayout(fig, "vertical", TileSpacing="tight");
+else
+  h = figure(WindowStyle="normal");
+  h.Position(3:4) = [600 400];  % width height
+  if not(isMATLABReleaseOlderThan("R2025a"))
+    h.Theme = NameValuePair.Theme;
+    h.ThemeMode = NameValuePair.ThemeMode;
+  end  % if
+  t_layout = tiledlayout(h, "vertical", TileSpacing="tight");
 end  % if
 
 if NameValuePair.Show == "elevation-and-grade" || NameValuePair.Show == "elevation"
-  t_ax = nexttile(t_layout);
+  t_ax = nextAxes(t_layout, h);
   title(t_ax, "Elevation", Interpreter="none")
   hold(t_ax, "on")
   grid(t_ax, "on")
@@ -139,7 +166,7 @@ if NameValuePair.Show == "elevation-and-grade" || NameValuePair.Show == "elevati
 end  % if
 
 if NameValuePair.Show == "elevation-and-grade" || NameValuePair.Show == "grade"
-  t_ax = nexttile(t_layout);
+  t_ax = nextAxes(t_layout, h);
   title(t_ax, "Road grade", Interpreter="none")
   hold(t_ax, "on")
   grid(t_ax, "on")
@@ -150,7 +177,7 @@ if NameValuePair.Show == "elevation-and-grade" || NameValuePair.Show == "grade"
     sc.Marker = "x";
     sc.LineWidth = 1.4;
   end  % if
-  ylabel(t_ax, "%", Interpreter="tex")  
+  ylabel(t_ax, "%", Interpreter="tex")
 end  % if
 
 if refined_x_vec_unit == ""
@@ -159,7 +186,21 @@ else
   xlabel(t_ax, "Horizontal position, x (" + refined_x_vec_unit + ")", Interpreter="tex")
 end  % if
 
+if has_parent_axes && not(was_hold)
+  hold(h, "off")
+end  % if
+
 if nargout == 0
-  clear fig
+  clear h
+end  % if
+end  % function
+
+
+function t_ax = nextAxes(t_layout, parent_axes)
+% The next tile of the layout, or the parent axes if there is no layout.
+if isempty(t_layout)
+  t_ax = parent_axes;
+else
+  t_ax = nexttile(t_layout);
 end  % if
 end  % function
