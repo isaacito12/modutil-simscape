@@ -72,5 +72,45 @@ classdef unittest_ElevationProfile_rawfindInitialElevation < matlab.unittest.Tes
       verifyEqual(testcase, interp1(profile_data.x, profile_data.z, 50), z0, AbsTol=1e-12)
     end  % function
 
+    function test_interpMethod_simscapeInt32(testcase)
+      %%
+      % The Simscape component passes the int32 value of simscape.enum.interpolation,
+      % with 5 arguments. It gives the same result as the enumeration and the member name,
+      % for both outputs.
+      x_vec = [0 50 100 200]; grade = [0 4 -1 2];
+      for method = ["linear", "smooth"]
+        method_enum = simscape.enum.interpolation.(method);
+        [z0_expected, table_expected] = mus1.sim.ElevationProfile.rawfindInitialElevation( ...
+          x_vec, grade, method_enum, 5, 137, 5);
+        verifyEqual(testcase, ...
+          mus1.sim.ElevationProfile.rawfindInitialElevation(x_vec, grade, int32(method_enum), 5, 137), z0_expected)
+        for method_form = {int32(method_enum), method}
+          [z0, profile_data] = mus1.sim.ElevationProfile.rawfindInitialElevation( ...
+            x_vec, grade, method_form{1}, 5, 137, 5);
+          verifyEqual(testcase, z0, z0_expected)
+          verifyEqual(testcase, profile_data, table_expected)
+        end  % for
+      end  % for
+    end  % function
+
+    function test_interpMethod_methodsDiffer(testcase)
+      %%
+      % The method is used: linear and smooth give different z0 on a profile without plateaus.
+      x_vec = [0 50 100 200]; grade = [0 4 -1 2];
+      z0_linear = mus1.sim.ElevationProfile.rawfindInitialElevation(x_vec, grade, testcase.Linear, 0, 137);
+      z0_smooth = mus1.sim.ElevationProfile.rawfindInitialElevation(x_vec, grade, testcase.Smooth, 0, 137);
+      verifyGreaterThan(testcase, abs(z0_smooth - z0_linear), 1e-3)
+    end  % function
+
+    function errorcase_invalidInterpMethod(testcase)
+      %%
+      % Before, any value other than 1 was taken as smooth.
+      for method_form = {int32(0), int32(3), "cubic"}
+        verifyError(testcase, ...
+          @() mus1.sim.ElevationProfile.rawfindInitialElevation([0 50 100], [0 0 0], method_form{1}, 0, 50), ...
+          "MATLAB:validation:UnableToConvert")
+      end  % for
+    end  % function
+
   end  % methods
 end  % classdef

@@ -71,6 +71,48 @@ classdef unittest_ElevationProfile_rawbuildElevationProfile < matlab.unittest.Te
       verifyEqual(testcase, result.grade, interp1(x_vec, grade, result.x, "makima"), AbsTol=1e-12)
     end  % function
 
+    function test_interpMethod_acceptedForms(testcase)
+      %%
+      % The method is simscape.enum.interpolation; its int32 value and its member name
+      % convert to it and give the same table. The grade column follows the method.
+      x_vec = [0 50 100 200]; grade = [0 4 -1 2];
+      for method = ["linear", "smooth"]
+        method_enum = simscape.enum.interpolation.(method);
+        expected = mus1.sim.ElevationProfile.rawbuildElevationProfile(x_vec, grade, method_enum, 5, 7);
+        for method_form = {int32(method_enum), method}
+          result = mus1.sim.ElevationProfile.rawbuildElevationProfile(x_vec, grade, method_form{1}, 5, 7);
+          verifyEqual(testcase, result, expected)
+        end  % for
+        if method == "smooth"
+          interp_name = "makima";
+        else
+          interp_name = "linear";
+        end  % if
+        verifyEqual(testcase, expected.grade, interp1(x_vec, grade, expected.x, interp_name), AbsTol=1e-12)
+        verifyEqual(testcase, expected.z, ...
+          mus1.sim.ElevationProfile.rawintegrateGrade(x_vec, grade, method_enum, 5, expected.x), AbsTol=1e-12)
+      end  % for
+    end  % function
+
+    function test_interpMethod_default(testcase)
+      %%
+      % The default method is linear.
+      x_vec = [0 50 100 200]; grade = [0 4 -1 2];
+      result_default = mus1.sim.ElevationProfile.rawbuildElevationProfile(x_vec, grade);
+      result_linear = mus1.sim.ElevationProfile.rawbuildElevationProfile(x_vec, grade, ...
+        simscape.enum.interpolation.linear);
+      verifyEqual(testcase, result_default, result_linear)
+    end  % function
+
+    function errorcase_invalidInterpMethod(testcase)
+      %%
+      for method_form = {int32(3), "cubic"}
+        verifyError(testcase, ...
+          @() mus1.sim.ElevationProfile.rawbuildElevationProfile([0 50 100], [0 0 0], method_form{1}, 0, 1), ...
+          "MATLAB:validation:UnableToConvert")
+      end  % for
+    end  % function
+
     function errorcase_tooFewPoints(testcase)
       %%
       verifyError(testcase, ...

@@ -23,8 +23,8 @@ arguments (Input)
   % Road grade percent
   grade_pct_vec (1,:) double = [-1 -1 -1]
 
-  % Interpolation method
-  interp_method (1,1) string {mustBeMember(interp_method, ["linear", "smooth"])} = "linear"
+  % Interpolation method (see rawfindInitialElevation for the accepted values)
+  interp_method (1,1) simscape.enum.interpolation = simscape.enum.interpolation.linear
 
   % Elevation at the left most horizontal position
   left_z (1,1) double = 1
@@ -38,7 +38,7 @@ arguments (Output)
   z double
 end  % arguments
 
-if interp_method == "smooth"
+if interp_method == simscape.enum.interpolation.smooth
   pp = makima(x_vec, grade_pct_vec);
 else
   % Linear pieces: slope and value at the left break.

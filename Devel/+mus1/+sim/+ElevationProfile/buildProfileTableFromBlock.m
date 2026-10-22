@@ -34,12 +34,9 @@ base_x_vec_ssc = simscape.Value(base_x_vec_value, base_x_vec_unit);
 
 base_grade_pct_vec = mus1.ModelUtil.getDoubleValueFromBlockParameter(BlockPath, "grade_vector");
 
-interp_method = get_param(BlockPath, "profile_interp_method");
-if interp_method == "simscape.enum.interpolation.linear"
-  interp_type = "linear";
-else
-  interp_type = "smooth";
-end  % if
+% The dialog value is an expression, e.g. "simscape.enum.interpolation.smooth", 2, or a variable.
+interp_method = simscape.enum.interpolation( ...
+  mus1.ModelUtil.getDoubleValueFromBlockParameter(BlockPath, "profile_interp_method"));
 
 left_z_value = mus1.ModelUtil.getDoubleValueFromBlockParameter(BlockPath, "left_elevation");
 left_z_unit = get_param(BlockPath, "left_elevation_unit");
@@ -59,7 +56,7 @@ end
 refined_data_m = mus1.sim.ElevationProfile.rawbuildElevationProfile( ...
   value(base_x_vec_ssc, "m"), ...
   base_grade_pct_vec, ...
-  interp_type, ...
+  interp_method, ...
   value(left_z_ssc, "m"), ...
   dx );
 

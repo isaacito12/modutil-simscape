@@ -22,12 +22,14 @@ arguments (Input)
   % Road grade percent
   grade_pct_vec (1,:) double = [ -1 -1 -1 ]
 
-  % Interpolation method
+  % Interpolation method, as simscape.enum.interpolation. The Simscape component passes
+  % its int32 value, which converts to the enumeration:
   %   int32(simscape.enum.interpolation.linear) == 1
   %   int32(simscape.enum.interpolation.smooth) == 2
+  % The member names "linear" and "smooth" convert too.
   % These are defined in the simscape.enum namespace:
   %   matlabroot > toolbox > physmod > simscape > library > m > +simscape > +enum > interpolation.m
-  interp_method (1,1) int32 {mustBeInteger} = simscape.enum.interpolation.linear
+  interp_method (1,1) simscape.enum.interpolation = simscape.enum.interpolation.linear
 
   % Elevation at the left most horizontal position
   left_z (1,1) double = 1
@@ -46,18 +48,12 @@ arguments (Output)
   profile_data (:,3) table
 end  % arguments
 
-if interp_method == int32(1)  % linear
-  interp_type = "linear";
-else
-  interp_type = "smooth";
-end  % if
-
 % The exact integral of the grade, also outside the profile (nearest grade, as in the block).
-elevation = mus1.sim.ElevationProfile.rawintegrateGrade(x_vec, grade_pct_vec, interp_type, left_z, inipos);
+elevation = mus1.sim.ElevationProfile.rawintegrateGrade(x_vec, grade_pct_vec, interp_method, left_z, inipos);
 
 % The refined profile is built only if requested (dx is used only for it).
 if nargout > 1
-  profile_data = mus1.sim.ElevationProfile.rawbuildElevationProfile(x_vec, grade_pct_vec, interp_type, left_z, dx);
+  profile_data = mus1.sim.ElevationProfile.rawbuildElevationProfile(x_vec, grade_pct_vec, interp_method, left_z, dx);
 end  % if
 
 end  % function

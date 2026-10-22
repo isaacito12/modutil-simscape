@@ -70,6 +70,54 @@ classdef unittest_ElevationProfile_rawintegrateGrade < matlab.unittest.TestCase
       verifySize(testcase, z, [3 1])
     end  % function
 
+    function test_interpMethod_acceptedForms(testcase)
+      %%
+      % The method is simscape.enum.interpolation. Its int32 value (as passed by the
+      % Simscape component) and its member name convert to it and give the same result.
+      xq = [-20 0 37 333.3 900 950];
+      for method = ["linear", "smooth"]
+        method_enum = simscape.enum.interpolation.(method);
+        expected = mus1.sim.ElevationProfile.rawintegrateGrade(testcase.XVec, testcase.GradeVec, method_enum, 2, xq);
+        for method_form = {int32(method_enum), double(method_enum), method, char(method)}
+          z = mus1.sim.ElevationProfile.rawintegrateGrade(testcase.XVec, testcase.GradeVec, method_form{1}, 2, xq);
+          verifyEqual(testcase, z, expected)
+        end  % for
+      end  % for
+    end  % function
+
+    function test_interpMethod_methodsDiffer(testcase)
+      %%
+      % The method is not ignored: the profile has no plateaus, so linear and smooth differ.
+      xq = 333.3;
+      z_linear = mus1.sim.ElevationProfile.rawintegrateGrade(testcase.XVec, testcase.GradeVec, int32(1), 0, xq);
+      z_smooth = mus1.sim.ElevationProfile.rawintegrateGrade(testcase.XVec, testcase.GradeVec, int32(2), 0, xq);
+      verifyEqual(testcase, z_linear, fineIntegral(testcase, "linear", xq), AbsTol=1e-9)
+      verifyEqual(testcase, z_smooth, fineIntegral(testcase, "smooth", xq), AbsTol=1e-9)
+      verifyGreaterThan(testcase, abs(z_smooth - z_linear), 1e-3)
+    end  % function
+
+    function test_interpMethod_default(testcase)
+      %%
+      % The default method is linear.
+      z_default = mus1.sim.ElevationProfile.rawintegrateGrade(testcase.XVec, testcase.GradeVec);
+      z_linear = mus1.sim.ElevationProfile.rawintegrateGrade(testcase.XVec, testcase.GradeVec, ...
+        simscape.enum.interpolation.linear);
+      verifyEqual(testcase, z_default, z_linear)
+    end  % function
+
+    function errorcase_invalidInterpMethod(testcase)
+      %%
+      % Values that are not a member of simscape.enum.interpolation are errors.
+      for method_form = {int32(0), int32(3), 3, "cubic"}
+        verifyError(testcase, ...
+          @() mus1.sim.ElevationProfile.rawintegrateGrade(testcase.XVec, testcase.GradeVec, method_form{1}, 0, 1), ...
+          "MATLAB:validation:UnableToConvert")
+      end  % for
+      verifyError(testcase, ...
+        @() mus1.sim.ElevationProfile.rawintegrateGrade(testcase.XVec, testcase.GradeVec, int32([1 2]), 0, 1), ...
+        "MATLAB:validation:IncompatibleSize")
+    end  % function
+
   end  % methods
 
   methods (Access = private)

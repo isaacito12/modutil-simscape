@@ -18,8 +18,8 @@ arguments (Input)
   % Road grade percent. Unrefined base data.
   grade_pct_vec (1,:) double = [ -1 -1 -1 ]
 
-  % Interpolation method
-  interp_method (1,1) string {mustBeMember(interp_method, ["linear", "smooth"])} = "linear"
+  % Interpolation method (see rawfindInitialElevation for the accepted values)
+  interp_method (1,1) simscape.enum.interpolation = simscape.enum.interpolation.linear
 
   % Elevation at the left most horizontal position
   left_z (1,1) double = 1
@@ -69,7 +69,7 @@ num_points = ceil((x_vec(end) - x_vec(1)) / dx - 1e-9) + 1;
 refined_x_vec = linspace(x_vec(1), x_vec(end), num_points);
 
 % The refined points are inside the profile, so no extrapolation is needed.
-if interp_method == "smooth"
+if interp_method == simscape.enum.interpolation.smooth
   refined_grade_pct_vec = interp1(x_vec, grade_pct_vec, refined_x_vec, "makima");
 else
   refined_grade_pct_vec = interp1(x_vec, grade_pct_vec, refined_x_vec, "linear");
