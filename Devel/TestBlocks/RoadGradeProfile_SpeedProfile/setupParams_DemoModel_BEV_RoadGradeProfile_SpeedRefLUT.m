@@ -2,14 +2,6 @@
 
 % Copyright 2026 The MathWorks, Inc.
 
-GradeAndSpeedProfiles.HorizontalPosition    = simscape.Value([0 50 200 340 360 380 390.1], "m");
-GradeAndSpeedProfiles.GradePercentProfile   =                [0 0  0   0   0   0   0    ];
-GradeAndSpeedProfiles.SpeedReferenceProfile = simscape.Value([1 30 30  30  20  10  0    ], "km/hr");
-GradeAndSpeedProfiles.LeftPosition = simscape.Value(0, "m");
-initial.GradeAndSpeedProfiles_HorizontalPosition = simscape.Value(0, "m");
-
-% -----------------------------------------------------------------------------
-
 Vehicle.Mass = simscape.Value(2000, "kg");
 Vehicle.TireRollingRadius = simscape.Value(0.34, "m");
 Vehicle.TireRollingCoefficient = 0.013;
