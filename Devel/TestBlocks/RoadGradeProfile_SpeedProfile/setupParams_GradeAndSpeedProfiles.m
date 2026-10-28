@@ -16,7 +16,7 @@ Vehicle.TireRollingCoefficient = 0.013;
 Vehicle.AirDragCoefficient = 0.34;
 Vehicle.FrontalArea = simscape.Value(2.5, "m^2");
 Vehicle.GravitationalAcceleration = simscape.Value(9.81, "m/s^2");
-initial.Vehicle_Speed = simscape.Value(1, "km/hr");
+initial.Vehicle_Speed = simscape.Value(0, "km/hr");
 
 Reducer.GearRatio = 9.1;
 
