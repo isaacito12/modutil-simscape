@@ -21,27 +21,31 @@ classdef unittest_RoadGradeProfile_SpeedProfile < matlab.unittest.TestCase
 
     % Tolerances, with margin over the values measured in R2026b (in parentheses).
 
-    % Speed tracking, max |V - V_ref| (0.004 m/s).
+    % Speed tracking, max |V - V_ref| (0.0037 m/s in all scenarios).
     SpeedTrackingTol = 0.01  % m/s
 
     % Horizontal position and elevation against the exact values, with RelTol = 1e-6 in the
-    % validation scripts (6e-4 m and 2e-4 m).
+    % validation scripts (scenarios 1 and 2: 6e-4 m and 2e-4 m; scenario 3: 0.0028 m and 0.0017 m).
     PositionTol = 0.01  % m
     ElevationTol = 0.01  % m
 
     % At the app's points, the integral of the speed reference (the lookup table's makima
-    % interpolation of the app's v(t)) against the app's position x(t) (0.0044 m in both
-    % scenarios). Before the cap points were equally spaced in time, it was 7.15 m at the end of
-    % scenario 1, because near rest the points were far apart in time.
-    ReferencePositionTol = 0.02  % m
+    % interpolation of the app's v(t)) against the app's position x(t) (0.0044 m in scenarios 1
+    % and 2, 0.0131 m in scenario 3). Before the cap points were equally spaced in time, it was
+    % 7.15 m at the end of scenario 1, because near rest the points were far apart in time.
+    ReferencePositionTol = 0.05  % m
 
     % At the app's points, the distance along the road against the app's position, relative to
-    % the road length (0.25 m of 42 km in both scenarios, from the speed tracking).
+    % the road length (0.25 m to 0.28 m of 42 km, from the speed tracking).
     AppPositionRelTol = 1e-5
 
     % At rest during a stop (0.0022 m/s; the position changes by 0.044 m).
     RestSpeedTol = 0.01  % m/s
     RestPositionTol = 0.1  % m
+
+    % No roll-back during a stop on a slope: the speed is not below -RollBackSpeedTol
+    % (min 1.2e-4 m/s, i.e., always forward).
+    RollBackSpeedTol = 1e-3  % m/s
   end  % properties
 
   methods (TestMethodSetup)
@@ -96,6 +100,10 @@ classdef unittest_RoadGradeProfile_SpeedProfile < matlab.unittest.TestCase
       evalin("base", "setParams_RoadGradeProfile_SpeedProfile_2")
     end  % function
 
+    function PassingTest_Script_4(~)
+      evalin("base", "setParams_RoadGradeProfile_SpeedProfile_3")
+    end  % function
+
     % -------------------------------------------------------------------------
 
     function PassingTest_Model_1(testcase)
@@ -140,13 +148,46 @@ classdef unittest_RoadGradeProfile_SpeedProfile < matlab.unittest.TestCase
       verifyCommonResult(testcase, result, timed_profile)
 
       % One stop, at 21 km, for 60 s.
+      verifyStop(testcase, result, timed_profile, 21000);
+
+    end  % function
+
+    function Validation_3(testcase)
+      %%
+      % Two zones, with a stop on the 2 % upslope. The model has no brakes: during the stop, the
+      % speed controller holds the vehicle with the motor torque.
+      target_name = "Validation_RoadGradeProfile_SpeedProfile_3_live";  % !test-target
+      runValidationScript(testcase, target_name)
+
+      result = evalin("base", "result");
+      timed_profile = evalin("base", "timed_profile");
+      verifyCommonResult(testcase, result, timed_profile)
+
+      % One stop, at 11 km, for 60 s.
+      in_stop = verifyStop(testcase, result, timed_profile, 11000);
+
+      % The road climbs 2 % at the stop.
+      grade_pct = evalin("base", "grade_pct");
+      verifyEqual(testcase, grade_pct(in_stop), 2*ones(nnz(in_stop), 1), AbsTol=1e-9)
+
+      % No roll-back: the speed does not become negative during the stop (min 1.2e-4 m/s).
+      verifyGreaterThanOrEqual(testcase, min(result.("Vehicle speed")(in_stop)), -testcase.RollBackSpeedTol)
+
+    end  % function
+
+  end  % methods
+
+  methods (Access = private)
+
+    function in_stop = verifyStop(testcase, result, timed_profile, stop_position)
+      %%
+      % One stop of 60 s at stop_position: the vehicle is at rest, at the stop position.
       stop_windows = evalin("base", "stop_windows");
       stop_positions = evalin("base", "stop_positions");
       verifySize(testcase, stop_windows, [1 2])
-      verifyEqual(testcase, stop_positions, 21000)
+      verifyEqual(testcase, stop_positions, stop_position)
       verifyEqual(testcase, diff(stop_windows), 60, AbsTol=1e-9)
 
-      % At rest during the stop, at the stop position.
       t = seconds(result.Time);
       in_stop = (stop_windows(1) <= t) & (t <= stop_windows(2));
       verifyGreaterThan(testcase, nnz(in_stop), 10)
@@ -158,10 +199,6 @@ classdef unittest_RoadGradeProfile_SpeedProfile < matlab.unittest.TestCase
         AbsTol=testcase.AppPositionRelTol*road_length)
 
     end  % function
-
-  end  % methods
-
-  methods (Access = private)
 
     function runValidationScript(testcase, target_name)
       %%
