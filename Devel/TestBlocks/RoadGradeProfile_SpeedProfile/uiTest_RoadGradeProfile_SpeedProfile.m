@@ -110,7 +110,8 @@ classdef uiTest_RoadGradeProfile_SpeedProfile < matlab.uitest.TestCase
       t = speed.Time;
       V = value(simscape.Value(speed.Data, speed.DataInfo.Units.Name), "m/s");
       road_length = road.HorizontalPosition(end) - road.HorizontalPosition(1);
-      verifyEqual(testcase, trapz(t, V), road_length, RelTol=1e-3)
+      % With the model's default RelTol (1e-3), the distance is 1.67 m (4.0e-5) more than the road.
+      verifyEqual(testcase, trapz(t, V), road_length, RelTol=1e-4)
       verifyLessThanOrEqual(testcase, abs(V(end)), 0.01)
 
     end  % function
