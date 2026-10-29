@@ -72,9 +72,9 @@ V = result.("Vehicle speed");
 x = result.("Horizontal position");
 grade_pct = interp1(Road.HorizontalPosition, Road.GradePercent, x, "makima");
 result.("Expected horizontal position") = cumtrapz(t, V .* cos(atan(grade_pct/100)));
-%[text] The app's position x(t) is the distance along the road that the speed profile specifies. Compare it with the distance that the vehicle travels along the road.
+%[text] The app's position x(t) is the distance along the road that the speed profile specifies. Compare it with the distance that the vehicle travels along the road. Between the app's points, x(t) is interpolated with pchip, because it is smooth and increasing; the unit test compares at the app's points.
 result.("Distance along road") = cumtrapz(t, V);
-result.("App position") = interp1(timed_profile.TDerived, timed_profile.XRefined, min(t, end_time));
+result.("App position") = interp1(timed_profile.TDerived, timed_profile.XRefined, min(t, end_time), "pchip");
 %[text] The elevation at the simulated horizontal position, from the exact integral of the road grade.
 result.("Expected elevation") = mus1.sim.ElevationProfile.rawintegrateGrade( ...
   Road.HorizontalPosition, Road.GradePercent, Road.InterpolationMethod, Road.LeftElevation, x')';

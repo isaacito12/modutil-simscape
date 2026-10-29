@@ -29,11 +29,15 @@ classdef unittest_RoadGradeProfile_SpeedProfile < matlab.unittest.TestCase
     PositionTol = 0.01  % m
     ElevationTol = 0.01  % m
 
-    % Distance along the road against the app's position x(t), relative to the road length
-    % (19.6 m and 30.1 m of 42 km). Most of it is not a tracking error: near rest, the
-    % interpolation of v(t) by the lookup table does not integrate exactly to the app's x(t);
-    % the difference becomes smaller with a smaller MaxStep.
-    AppPositionRelTol = 1e-3
+    % At the app's points, the integral of the speed reference (the lookup table's makima
+    % interpolation of the app's v(t)) against the app's position x(t) (0.0044 m in both
+    % scenarios). Before the cap points were equally spaced in time, it was 7.15 m at the end of
+    % scenario 1, because near rest the points were far apart in time.
+    ReferencePositionTol = 0.02  % m
+
+    % At the app's points, the distance along the road against the app's position, relative to
+    % the road length (0.25 m of 42 km in both scenarios, from the speed tracking).
+    AppPositionRelTol = 1e-5
 
     % At rest during a stop (0.0022 m/s; the position changes by 0.044 m).
     RestSpeedTol = 0.01  % m/s
@@ -201,8 +205,13 @@ classdef unittest_RoadGradeProfile_SpeedProfile < matlab.unittest.TestCase
       verifyEqual(testcase, result.("Elevation"), result.("Expected elevation"), ...
         AbsTol=testcase.ElevationTol)
 
-      % The distance along the road follows the app's position x(t).
-      verifyEqual(testcase, result.("Distance along road"), result.("App position"), ...
+      % At the app's points: the speed reference integrates to the app's position x(t), and the
+      % distance along the road follows it.
+      t_app = timed_profile.TDerived;
+      reference_distance = cumtrapz(t, result.("Vehicle speed reference"));
+      verifyEqual(testcase, interp1(t, reference_distance, t_app), timed_profile.XRefined, ...
+        AbsTol=testcase.ReferencePositionTol)
+      verifyEqual(testcase, interp1(t, result.("Distance along road"), t_app), timed_profile.XRefined, ...
         AbsTol=testcase.AppPositionRelTol*road_length)
 
       % At rest after the end of the profile, at the end of the road.
