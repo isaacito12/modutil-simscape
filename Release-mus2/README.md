@@ -52,6 +52,20 @@ and a random number generator.
 
 <img src="ModelingUtilityForSimscape/media/screenshot-TraceGeneratorAppMain-light-1.png"
  alt="Trace generator app" width="720"/><!-- w=900px -->
+
+### `mus2_SpeedProfileApp`
+
+Use `mus2_SpeedProfileApp` to convert a speed profile over position, v(x),
+to a speed profile over time, v(t), for example as the speed reference of a vehicle model.
+Where the speed is zero, the profile is split into zones, and the vehicle stops between them.
+
+The app can transfer the profile over time to a PS Lookup Table (1D) block
+or a Simulink 1-D Lookup Table block.
+The sample parameters are in `SpeedProfile_SampleParams1.m`,
+and `SpeedProfileApp_SampleModel` has both kinds of lookup table blocks.
+
+<img src="ModelingUtilityForSimscape/media/screenshot-SpeedProfileAppMain-light-1.png"
+ alt="Speed profile app" width="800"/><!-- w=1500px -->
  
 ## **ModelUtil** - Lookup table visualization
 

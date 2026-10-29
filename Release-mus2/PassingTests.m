@@ -158,6 +158,31 @@ classdef PassingTests < matlab.uitest.TestCase
       verifyTrue(testcase, isscalar(target_file))
     end  % function
 
+    function PassingTest_SpeedProfileApp_1(testcase)
+      verifyWarningFree(testcase, @mus2_SpeedProfileApp)
+    end  % function
+
+    function PassingTest_SpeedProfileApp_Description_html(testcase)
+      % Check that there is only one target file.
+      target_file = mus2.SearchUtil.searchFiles("SpeedProfileApp_Description_mus2.html");
+      verifyTrue(testcase, isscalar(target_file))
+    end  % function
+
+    function PassingTest_SpeedProfileApp_SampleModel_1(~)
+      load_system("SpeedProfileApp_SampleModel")
+    end  % function
+
+    function PassingTest_SpeedProfile_SampleParams1_1(testcase)
+      % Check that the expected parameter "SpeedParams" is loaded in the base workspace.
+      evalin("base", "clear SpeedParams")  % Pre-clean up the base workspace.
+      evalin("base", "SpeedProfile_SampleParams1")
+      vars = evalin("base", "whos");
+      varnames = string({vars.name});
+      verifyTrue(testcase, ismember("SpeedParams", varnames))
+      verifyClass(testcase, evalin("base", "SpeedParams"), "mus2.sim.SpeedProfile.SpeedProfileAppParameters")
+      evalin("base", "clear SpeedParams")  % Post-clean up the base workspace.
+    end  % function
+
     function PassingTest_TextSearchApp_1(testcase)
       verifyWarningFree(testcase, @mus2_TextSearchApp)
     end  % function
