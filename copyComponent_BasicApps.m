@@ -37,12 +37,12 @@ safe_copyfile(fullfile(source_top, "FileList", "mus2", "media", "screenshot-File
 % FileSearch
 safe_copyfile(fullfile(source_top, "FileSearch", "mus2", "mus2_FileSearchApp.m"), dst, NameValuePair.DryRun)
 safe_copyfile(fullfile(source_top, "FileSearch", "mus2", "media", "screenshot-FileSearchAppMain-light-1.png"), dst_media, NameValuePair.DryRun)
-safe_copyfile(fullfile(source_top, "FileSearch", "mus2", "media", "screenshot-FileSearchResultApp-light.png"), dst_media, NameValuePair.DryRun)
+safe_copyfile(fullfile(source_top, "FileSearch", "mus2", "media", "screenshot-FileSearchResultAppMain-light-1.png"), dst_media, NameValuePair.DryRun)
 
 % FolderSearch
 safe_copyfile(fullfile(source_top, "FolderSearch", "mus2", "mus2_FolderSearchApp.m"), dst, NameValuePair.DryRun)
 safe_copyfile(fullfile(source_top, "FolderSearch", "mus2", "media", "screenshot-FolderSearchAppMain-light-1.png"), dst_media, NameValuePair.DryRun)
-safe_copyfile(fullfile(source_top, "FolderSearch", "mus2", "media", "screenshot-FolderSearchResultApp-light.png"), dst_media, NameValuePair.DryRun)
+safe_copyfile(fullfile(source_top, "FolderSearch", "mus2", "media", "screenshot-FolderSearchResultAppMain-light-1.png"), dst_media, NameValuePair.DryRun)
 
 % TextSearch
 safe_copyfile(fullfile(source_top, "TextSearch", "mus2", "mus2_TextSearchApp.m"), dst, NameValuePair.DryRun)

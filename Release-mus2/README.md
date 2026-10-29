@@ -96,7 +96,7 @@ and replace text in files and models.
 <img src="ModelingUtilityForSimscape/media/screenshot-FileSearchAppMain-light-1.png"
  alt="File search app" width="500"/><!-- w=600px -->
 
-<img src="ModelingUtilityForSimscape/media/screenshot-FileSearchResultApp-light.png"
+<img src="ModelingUtilityForSimscape/media/screenshot-FileSearchResultAppMain-light-1.png"
  alt="File search result app" width="660"/><!-- w=800px -->
 
 
@@ -104,7 +104,7 @@ and replace text in files and models.
 <img src="ModelingUtilityForSimscape/media/screenshot-FolderSearchAppMain-light-1.png"
  alt="Folder search app" width="500"/><!-- w=600px -->
 
-<img src="ModelingUtilityForSimscape/media/screenshot-FolderSearchResultApp-light.png"
+<img src="ModelingUtilityForSimscape/media/screenshot-FolderSearchResultAppMain-light-1.png"
  alt="Folder search result app" width="660"/><!-- w=800px -->
 
 

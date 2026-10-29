@@ -83,7 +83,7 @@ classdef uiUptodateTest_FolderSearchResultAppMain < matlab.uitest.TestCase
       end  % if
 
       if needs_update
-        app = mus2.SearchUtil.FolderSearchResultAppMain;  % !screenshot-target
+        app = openWithSearchResult(destination_folder);  % !screenshot-target
         app.Window.MainFigure.Theme = "dark";
         drawnow
         exportapp(app.Window.MainFigure, destination_fullpath)
@@ -129,7 +129,7 @@ classdef uiUptodateTest_FolderSearchResultAppMain < matlab.uitest.TestCase
       end  % if
 
       if needs_update
-        app = mus2.SearchUtil.FolderSearchResultAppMain;  % !screenshot-target
+        app = openWithSearchResult(destination_folder);  % !screenshot-target
         app.Window.MainFigure.Theme = "light";
         drawnow
         exportapp(app.Window.MainFigure, destination_fullpath)
@@ -146,3 +146,12 @@ classdef uiUptodateTest_FolderSearchResultAppMain < matlab.uitest.TestCase
 
   end  % methods
 end  % classdef
+
+function app = openWithSearchResult(MediaFolder)
+% Open the result window with the result of a folder search, as the search app does, so that the
+% screenshot shows found folders. The search runs in the BasicApps folder, which has one "media"
+% in each of its four apps.
+top_folder = fileparts(fileparts(fileparts(MediaFolder)));
+search_result = mus2.SearchUtil.searchFolders("media", TopFolder=top_folder);
+app = mus2.SearchUtil.FolderSearchResultAppMain(SearchResult=search_result, SearchFolderName="media", TopFolder=top_folder);
+end  % function
