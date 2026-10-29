@@ -31,7 +31,7 @@ safe_mkdir(dst_media, NameValuePair.DryRun)
 % -----------------------------------------------------------------------------
 % Copy releasing files.
 
-safe_copyfile(fullfile(source_folder, "mus2", "media", "screenshot-TraceGeneratorApp-light.png"), dst_media, NameValuePair.DryRun)
+safe_copyfile(fullfile(source_folder, "mus2", "media", "screenshot-TraceGeneratorAppMain-light-1.png"), dst_media, NameValuePair.DryRun)
 
 safe_copyfile(fullfile(source_folder, "mus2", "mus2_TraceGeneratorApp.m"), dst, NameValuePair.DryRun)
 safe_copyfile(fullfile(source_folder, "mus2", "TraceGeneratorApp_Description_mus2.html"), dst, NameValuePair.DryRun)

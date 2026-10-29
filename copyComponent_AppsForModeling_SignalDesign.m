@@ -31,7 +31,7 @@ safe_mkdir(dst_media, NameValuePair.DryRun)
 % -----------------------------------------------------------------------------
 % Copy releasing files.
 
-safe_copyfile(fullfile(source_folder, "mus2", "media", "screenshot-SignalDesignApp-light.png"), dst_media, NameValuePair.DryRun)
+safe_copyfile(fullfile(source_folder, "mus2", "media", "screenshot-SignalDesignAppMain-light-1.png"), dst_media, NameValuePair.DryRun)
 
 safe_copyfile(fullfile(source_folder, "mus2", "mus2_SignalDesignApp.m"), dst, NameValuePair.DryRun)
 safe_copyfile(fullfile(source_folder, "mus2", "SignalDesignApp_Description_mus2.html"), dst, NameValuePair.DryRun)

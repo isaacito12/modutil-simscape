@@ -31,7 +31,7 @@ safe_mkdir(destination_media_folder, NameValuePair.DryRun)
 % -----------------------------------------------------------------------------
 % Copy releasing files.
 
-file_to_copy = fullfile(source_folder, "mus2", "media", "screenshot-LookupTable1DBlockPlotApp-light.png");
+file_to_copy = fullfile(source_folder, "mus2", "media", "screenshot-LookupTable1DBlockPlotApp-light-1.png");
 safe_copyfile(file_to_copy, destination_media_folder, NameValuePair.DryRun)
 
 % ---

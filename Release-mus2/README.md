@@ -16,12 +16,12 @@ in a desired location in your computer and add the folder to the MATLAB path.
 
 ### Vehicle 1d force app
 
-<img src="ModelingUtilityForSimscape/media/screenshot-Vehicle1DForceApp-light.png"
+<img src="ModelingUtilityForSimscape/media/screenshot-Vehicle1DForceApp-light-1.png"
  alt="Vehicle 1d force app" width="800"/>
 
 ### Abstract motor efficiency app
 
-<img src="ModelingUtilityForSimscape/media/screenshot-AbstractMotorEfficiencyApp-light.png"
+<img src="ModelingUtilityForSimscape/media/screenshot-AbstractMotorEfficiencyApp-light-1.png"
  alt="Abstract motor efficiency app" width="800"/>
 
 ### Rotational friction torque app
@@ -29,7 +29,7 @@ in a desired location in your computer and add the folder to the MATLAB path.
 Use `mus2_RotationalFrictionTorqueApp` to understand the friction model
 and its parameters used in the Rotational Friction block in Simscape.
 
-<img src="ModelingUtilityForSimscape/media/screenshot-RotationalFrictionTorqueApp-light.png"
+<img src="ModelingUtilityForSimscape/media/screenshot-RotationalFrictionTorqueApp-light-1.png"
  alt="Rotational friction torque app" width="800"/>
 
 ## **SignalUtil** - Design signals for simulation
@@ -42,7 +42,7 @@ The app can transfer the signal parameters to Lookup Table blocks
 in Simscape or in Simulink.
 The app can also get signal parameters from existing Lookup Table blocks.
 
-<img src="ModelingUtilityForSimscape/media/screenshot-SignalDesignApp-light.png"
+<img src="ModelingUtilityForSimscape/media/screenshot-SignalDesignAppMain-light-1.png"
  alt="Signal design app" width="700"/><!-- w=860px -->
 
 ### `mus2_TraceGeneratorApp`
@@ -50,7 +50,7 @@ The app can also get signal parameters from existing Lookup Table blocks.
 Use `mus2_TraceGeneratorApp` to generate signal traces from high-level signal properties
 and a random number generator.
 
-<img src="ModelingUtilityForSimscape/media/screenshot-TraceGeneratorApp-light.png"
+<img src="ModelingUtilityForSimscape/media/screenshot-TraceGeneratorAppMain-light-1.png"
  alt="Trace generator app" width="720"/><!-- w=900px -->
  
 ## **ModelUtil** - Lookup table visualization
@@ -59,7 +59,7 @@ Use `mus2_LookupTable1DBlockPlotApp` to find and visualize
 Simscape PS Lookup Table (1D) blocks and Simulink 1-D Lookup Table blocks
 in models.
 
-<img src="ModelingUtilityForSimscape/media/screenshot-LookupTable1DBlockPlotApp-light.png"
+<img src="ModelingUtilityForSimscape/media/screenshot-LookupTable1DBlockPlotApp-light-1.png"
  alt="Lookup table 1d block plot app" width="700"/><!-- w=800px -->
 
 ## **SearchUtil** - Text search and replace
@@ -71,15 +71,15 @@ and replace text in files and models.
 
 
 
-<img src="ModelingUtilityForSimscape/media/screenshot-TextSearchApp-light.png"
+<img src="ModelingUtilityForSimscape/media/screenshot-TextSearchAppMain-light-1.png"
  alt="Text search app" width="500"/><!-- w=600px -->
 
-<img src="ModelingUtilityForSimscape/media/screenshot-TextSearchResultApp-light.png"
+<img src="ModelingUtilityForSimscape/media/screenshot-TextSearchResultAppMain-light-1.png"
  alt="Text search result app" width="600"/><!-- w=800px -->
 
 
 
-<img src="ModelingUtilityForSimscape/media/screenshot-FileSearchApp-light.png"
+<img src="ModelingUtilityForSimscape/media/screenshot-FileSearchAppMain-light-1.png"
  alt="File search app" width="500"/><!-- w=600px -->
 
 <img src="ModelingUtilityForSimscape/media/screenshot-FileSearchResultApp-light.png"
@@ -87,7 +87,7 @@ and replace text in files and models.
 
 
 
-<img src="ModelingUtilityForSimscape/media/screenshot-FolderSearchApp-light.png"
+<img src="ModelingUtilityForSimscape/media/screenshot-FolderSearchAppMain-light-1.png"
  alt="Folder search app" width="500"/><!-- w=600px -->
 
 <img src="ModelingUtilityForSimscape/media/screenshot-FolderSearchResultApp-light.png"
