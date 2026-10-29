@@ -36,7 +36,7 @@ classdef unittest_DoubleValue < matlab.unittest.TestCase
     % Check that models, scripts, functions, and classes run right out of the box.
 
     function PassingTest_1(~)
-      mus1.CodeUtil.DoubleValue;
+      mus2.CodeUtil.DoubleValue;
     end  % function
 
     function PassingTest_2(~)
@@ -55,7 +55,7 @@ classdef unittest_DoubleValue < matlab.unittest.TestCase
 
     function Test_Default_1(testcase)
       % Just create an object.
-      x = mus1.CodeUtil.DoubleValue;
+      x = mus2.CodeUtil.DoubleValue;
       verifyEqual(testcase, x.ValueText, "")
       verifyEqual(testcase, x.MainDoubleValue, nan)
     end  % function
@@ -65,7 +65,7 @@ classdef unittest_DoubleValue < matlab.unittest.TestCase
     function Test_ValueText_1_1(testcase)
       % Test ValueText.
       val = 2;
-      x = mus1.CodeUtil.DoubleValue(ValueText=val);
+      x = mus2.CodeUtil.DoubleValue(ValueText=val);
       verifyEqual(testcase, x.MainDoubleValue, val)
     end  % function
 
@@ -73,7 +73,7 @@ classdef unittest_DoubleValue < matlab.unittest.TestCase
       % Test wrong ValueText.
       verifyError(testcase, @test_target, "DoubleValue:processValueText:InvalidValueText")
       function test_target()
-        x = mus1.CodeUtil.DoubleValue;
+        x = mus2.CodeUtil.DoubleValue;
         % Illegal use of reserved keyword "try".
         x.ValueText = "try";  % !test-target
       end  % nested function
@@ -83,7 +83,7 @@ classdef unittest_DoubleValue < matlab.unittest.TestCase
       % Test wrong ValueText.
       verifyError(testcase, @test_target, "DoubleValue:processValueText:InvalidValueText")
       function test_target()
-        x = mus1.CodeUtil.DoubleValue;
+        x = mus2.CodeUtil.DoubleValue;
         % Unrecognized function or variable 'dummy_variable_for_testing'.
         x.ValueText = "dummy_variable_for_testing";  % !test-target
       end  % nested function
@@ -93,7 +93,7 @@ classdef unittest_DoubleValue < matlab.unittest.TestCase
       % Test wrong ValueText.
       verifyError(testcase, @test_target, "DoubleValue:processValueText:InvalidValueText")
       function test_target()
-        x = mus1.CodeUtil.DoubleValue;
+        x = mus2.CodeUtil.DoubleValue;
         % Error: This statement is incomplete.
         x.ValueText = "1-";  % !test-target
       end  % nested function
@@ -101,7 +101,7 @@ classdef unittest_DoubleValue < matlab.unittest.TestCase
 
     function Test_ValueText_1_5(testcase)
       % Test ValueText.
-      x = mus1.CodeUtil.DoubleValue;
+      x = mus2.CodeUtil.DoubleValue;
       x.ValueText = "123";
       verifyEqual(testcase, x.ValueText, "123")
       verifyEqual(testcase, x.MainDoubleValue, 123)
@@ -109,7 +109,7 @@ classdef unittest_DoubleValue < matlab.unittest.TestCase
 
     function Test_ValueText_1_6(testcase)
       % Test ValueText.
-      x = mus1.CodeUtil.DoubleValue;
+      x = mus2.CodeUtil.DoubleValue;
       x.ValueText = "-12";  % !test-target
       verifyEqual(testcase, x.ValueText, "-12")
       verifyEqual(testcase, x.MainDoubleValue, -12)
@@ -117,7 +117,7 @@ classdef unittest_DoubleValue < matlab.unittest.TestCase
 
     function Test_ValueText_2(testcase)
       % Test ValueText with an event listener.
-      x = mus1.CodeUtil.DoubleValue;
+      x = mus2.CodeUtil.DoubleValue;
 
       k = 1;
 
@@ -141,7 +141,7 @@ classdef unittest_DoubleValue < matlab.unittest.TestCase
 
     function Test_ValueText_3_1(testcase)
       % Test ValueText with a double value.
-      x = mus1.CodeUtil.DoubleValue;
+      x = mus2.CodeUtil.DoubleValue;
       x.ValueText = "2";  % !test-target
       verifyEqual(testcase, x.ValueText, "2")
       verifyEqual(testcase, x.MainDoubleValue, 2)
@@ -153,7 +153,7 @@ classdef unittest_DoubleValue < matlab.unittest.TestCase
     function Test_workspace_1(testcase)
       % The ValueText refers to a base workspace variable.
       % The workspace variable is a double value.
-      x = mus1.CodeUtil.DoubleValue;
+      x = mus2.CodeUtil.DoubleValue;
       assignin("base", "v", 5)
       x.ValueText = "v";
       y = x.MainDoubleValue;  % !test-target
@@ -165,9 +165,9 @@ classdef unittest_DoubleValue < matlab.unittest.TestCase
       % c is derived from a and b.
       % a and b refer to variables in the base workspace.
 
-      dv_a = mus1.CodeUtil.DoubleValue;
-      dv_b = mus1.CodeUtil.DoubleValue;
-      dv_c = mus1.CodeUtil.DoubleValue;
+      dv_a = mus2.CodeUtil.DoubleValue;
+      dv_b = mus2.CodeUtil.DoubleValue;
+      dv_c = mus2.CodeUtil.DoubleValue;
 
       addlistener(dv_a, "ValueText", "PostSet", @(src,evt) update_c_value(dv_a,dv_b,dv_c));
       addlistener(dv_b, "ValueText", "PostSet", @(src,evt) update_c_value(dv_a,dv_b,dv_c));

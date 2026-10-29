@@ -11,10 +11,10 @@ main_figure = uifigure(Visible="off");
 main_figure.Position(3) = 300;  % width
 main_figure.Position(4) = 200;  % height
 
-v_container = mus1.AppUtil.VerticalContainer(main_figure);
+v_container = mus2.AppUtil.VerticalContainer(main_figure);
 v_layout = addVerticalGridLayout(v_container);
 
-image_ui_1 = mus1.AppUtil.Graphics.Image(v_layout);  % !demo-target
+image_ui_1 = mus2.AppUtil.Graphics.Image(v_layout);  % !demo-target
 
 image_ui_1.ImageSource = which("mus-icon-circle-arrow-5-to-15.svg");
 

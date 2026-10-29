@@ -23,11 +23,11 @@ set_param(block_path, initial_position = "-1")
 set_param(block_path, initial_position_unit = "m")
 %[text] Read the block parameters and visualize. Visually inspect that the result is consistent with the above parameter settings. (Validation of values should be performed in the unit test.)
 % !inspection-target
-refined_profile_tale = mus1.sim.ElevationProfile.buildProfileTableFromBlock( ...
+refined_profile_tale = mus2.sim.ElevationProfile.buildProfileTableFromBlock( ...
   block_path, ...
   InterpolationInterval = simscape.Value(0.5, "m") );
 
-mus1.sim.ElevationProfile.plotProfile( ... %[output:group:40cf5b56] %[output:52fd697d]
+mus2.sim.ElevationProfile.plotProfile( ... %[output:group:40cf5b56] %[output:52fd697d]
   DataSource = "table", ... %[output:52fd697d]
   ProfileTable = refined_profile_tale ) %[output:group:40cf5b56] %[output:52fd697d]
 %[text] *Copyright 2026 The MathWorks, Inc.*

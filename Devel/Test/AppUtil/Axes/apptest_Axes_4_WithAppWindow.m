@@ -8,14 +8,14 @@ end  % arguments
 
 main_figure = uifigure(Visible="off");
 
-app_window = mus1.AppUtil.AppWindow(main_figure);
+app_window = mus2.AppUtil.AppWindow(main_figure);
 app_window.Name = "Test";
 app_window.Width = 300;
 app_window.Height = 400;
 
 main_vertical_container = app_window.MainVerticalContainer;
 
-axes_ui = mus1.AppUtil.Graphics.Axes(addVerticalGridLayout(main_vertical_container));  % !test-target
+axes_ui = mus2.AppUtil.Graphics.Axes(addVerticalGridLayout(main_vertical_container));  % !test-target
 
 % Make axes UI taller than the app window.
 % Vertical scrollbar must appear when the app window appears.

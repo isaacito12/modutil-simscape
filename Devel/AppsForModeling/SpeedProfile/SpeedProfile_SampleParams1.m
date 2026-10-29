@@ -8,7 +8,7 @@
 % This script creates a variable of SpeedProfileAppParameters, which provides predefined
 % fields for the app parameters and tab-completion for edit.
 % The app can also read these fields with the "Get" button all at once.
-SpeedParams = mus1.sim.SpeedProfile.SpeedProfileAppParameters;
+SpeedParams = mus2.sim.SpeedProfile.SpeedProfileAppParameters;
 
 % -----------------------------------------------------------------------------
 % Speed over position, v(x)

@@ -40,14 +40,14 @@ classdef unittest_searchFiles < matlab.unittest.TestCase
     function Test_error_1(testcase)
       verifyError(testcase, @() test_target, "MATLAB:minrhs")
       function test_target
-        mus1.SearchUtil.searchFiles
+        mus2.SearchUtil.searchFiles
       end  % nested function
     end  % function
 
     function Test_error_2(testcase)
       verifyError(testcase, @() test_target, "searchFiles:EmptyFilenameNotAllowed")
       function test_target
-        mus1.SearchUtil.searchFiles("")
+        mus2.SearchUtil.searchFiles("")
       end  % nested function
     end  % function
 
@@ -56,14 +56,14 @@ classdef unittest_searchFiles < matlab.unittest.TestCase
     function PassingTest_1(testcase)
       % Find this test file itself.
       target_file = "unittest_searchFiles.m";
-      actual = mus1.SearchUtil.searchFiles(target_file);
+      actual = mus2.SearchUtil.searchFiles(target_file);
       verifyTrue(testcase, isscalar(actual))
     end  % function
 
     function PassingTest_2(testcase)
       % The returned value must be empty if the specified file was not found.
       target_file = "test_test_test";
-      result = mus1.SearchUtil.searchFiles(target_file);
+      result = mus2.SearchUtil.searchFiles(target_file);
       verifyTrue(testcase, isempty(result))
     end  % function
 
@@ -71,7 +71,7 @@ classdef unittest_searchFiles < matlab.unittest.TestCase
       % Find using a pattern. Depending on the top folder (current folder),
       % "unittest_*" can result in one or more files.
       target_file = "unittest_*";
-      actual = mus1.SearchUtil.searchFiles(target_file);
+      actual = mus2.SearchUtil.searchFiles(target_file);
       verifyTrue(testcase, not(isempty(actual)))
     end  % function
 
@@ -79,7 +79,7 @@ classdef unittest_searchFiles < matlab.unittest.TestCase
       % Test the TopFolder option.
       target_file = "*.m";
       top_folder = fullfile(matlabroot, "toolbox", "matlab", "buildtool", "core", "+matlab", "+buildtool", "+io");
-      actual = mus1.SearchUtil.searchFiles(target_file, TopFolder=top_folder);
+      actual = mus2.SearchUtil.searchFiles(target_file, TopFolder=top_folder);
       verifyTrue(testcase, not(isempty(actual)))
     end  % function
 

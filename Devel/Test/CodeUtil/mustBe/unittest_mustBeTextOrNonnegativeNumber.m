@@ -15,21 +15,21 @@ classdef unittest_mustBeTextOrNonnegativeNumber < matlab.unittest.TestCase
   methods (Test)
 
     function PassingTest_1(~)
-      mus1.CodeUtil.mustBeTextOrNonnegativeNumber("test")
+      mus2.CodeUtil.mustBeTextOrNonnegativeNumber("test")
     end  % function
 
     function PassingTest_2(~)
-      mus1.CodeUtil.mustBeTextOrNonnegativeNumber(0)
+      mus2.CodeUtil.mustBeTextOrNonnegativeNumber(0)
     end  % function
 
     function PassingTest_3(~)
-      mus1.CodeUtil.mustBeTextOrNonnegativeNumber(1.2)
+      mus2.CodeUtil.mustBeTextOrNonnegativeNumber(1.2)
     end  % function
 
     function Test_error_1(testcase)
       verifyError(testcase, @() test_target, "mustBeTextOrNonnegativeNumber:NotTextNorNonnegativeNumber")
       function test_target
-        mus1.CodeUtil.mustBeTextOrNonnegativeNumber(-1)
+        mus2.CodeUtil.mustBeTextOrNonnegativeNumber(-1)
       end  % nested function
     end  % function
 

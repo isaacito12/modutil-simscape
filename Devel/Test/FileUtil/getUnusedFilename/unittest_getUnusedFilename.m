@@ -38,21 +38,21 @@ classdef unittest_getUnusedFilename < matlab.unittest.TestCase
     % function Test_error_1(testcase)
     %   verifyError(testcase, @() test_target, "MATLAB:minrhs")
     %   function test_target
-    %     mus1.FileUtil.getFolderFullPath
+    %     mus2.FileUtil.getFolderFullPath
     %   end  % nested function
     % end  % function
 
     function PassingTest_1(~)
-      mus1.FileUtil.getUnusedFilename;
+      mus2.FileUtil.getUnusedFilename;
     end  % function
 
     function Test_1(testcase)
-      filename = mus1.FileUtil.getUnusedFilename;
+      filename = mus2.FileUtil.getUnusedFilename;
       verifyEqual(testcase, filename, "untitled.m")
     end  % function
 
     function Test_2(testcase)
-      filename = mus1.FileUtil.getUnusedFilename("untitled.json");
+      filename = mus2.FileUtil.getUnusedFilename("untitled.json");
       verifyEqual(testcase, filename, "untitled.json")
     end  % function
 
@@ -63,7 +63,7 @@ classdef unittest_getUnusedFilename < matlab.unittest.TestCase
       verifyTrue(testcase, not(isfile(filename)))
       writelines("Safe to delete this file.", filename)
 
-      new_filename = mus1.FileUtil.getUnusedFilename(filename);  % !test-target
+      new_filename = mus2.FileUtil.getUnusedFilename(filename);  % !test-target
 
       delete(filename)
       verifyTrue(testcase, new_filename == "temporary_sample_file_for_test1.m")
@@ -84,7 +84,7 @@ classdef unittest_getUnusedFilename < matlab.unittest.TestCase
       verifyTrue(testcase, not(isfile(filename2)))
       writelines("Safe to delete this file.", filename2)
 
-      new_filename = mus1.FileUtil.getUnusedFilename(filename0, MaxCount=2);  % !test-target
+      new_filename = mus2.FileUtil.getUnusedFilename(filename0, MaxCount=2);  % !test-target
 
       delete(filename0)
       delete(filename1)

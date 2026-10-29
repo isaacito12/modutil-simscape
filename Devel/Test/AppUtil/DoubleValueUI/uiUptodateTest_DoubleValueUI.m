@@ -51,21 +51,21 @@ classdef uiUptodateTest_DoubleValueUI < matlab.uitest.TestCase
 
     function app_screenshot_1_dark(testcase)
       %%
-      if mus1.TestUtil.isR2024bOrOlder || mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isR2024bOrOlder || mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  % if
       % R2025a or newer
-      source_fullpath = mus1.FileUtil.getFileFullPath("DemoApp_DoubleValueUI_2");
+      source_fullpath = mus2.FileUtil.getFileFullPath("DemoApp_DoubleValueUI_2");
 
       destination_folder = fileparts(source_fullpath);
 
       destination_fullpath = fullfile(destination_folder, "screenshot-DemoApp_DoubleValueUI_2-dark-1.png");
 
       if isfile(destination_fullpath)
-        needs_update = mus1.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
+        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
       else
         needs_update = true;
       end  % if
@@ -79,31 +79,31 @@ classdef uiUptodateTest_DoubleValueUI < matlab.uitest.TestCase
         disp("The screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus1.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
+      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
       verifyTrue(testcase, destination_is_newer)
     end  % function
 
     function app_screenshot_1_light(testcase)
       %%
-      if mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  %if
 
-      source_fullpath = mus1.FileUtil.getFileFullPath("DemoApp_DoubleValueUI_2");
+      source_fullpath = mus2.FileUtil.getFileFullPath("DemoApp_DoubleValueUI_2");
 
       destination_folder = fileparts(source_fullpath);
 
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         destination_fullpath = fullfile(destination_folder, "screenshot-DemoApp_DoubleValueUI_2-24b-1.png");
       else
         destination_fullpath = fullfile(destination_folder, "screenshot-DemoApp_DoubleValueUI_2-light-1.png");
       end  % if
 
       if isfile(destination_fullpath)
-        needs_update = mus1.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
+        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
       else
         needs_update = true;
       end  % if
@@ -117,7 +117,7 @@ classdef uiUptodateTest_DoubleValueUI < matlab.uitest.TestCase
         disp("The screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus1.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
+      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
       verifyTrue(testcase, destination_is_newer)
     end  % function
 
@@ -125,21 +125,21 @@ classdef uiUptodateTest_DoubleValueUI < matlab.uitest.TestCase
 
     function app_screenshot_1_alert_dark(testcase)
       %%
-      if mus1.TestUtil.isR2024bOrOlder || mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isR2024bOrOlder || mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  % if
       % R2025a or newer
-      source_fullpath = mus1.FileUtil.getFileFullPath("DemoApp_DoubleValueUI_2");
+      source_fullpath = mus2.FileUtil.getFileFullPath("DemoApp_DoubleValueUI_2");
 
       destination_folder = fileparts(source_fullpath);
 
       destination_fullpath = fullfile(destination_folder, "screenshot-DemoApp_DoubleValueUI_2-alert-dark-1.png");
 
       if isfile(destination_fullpath)
-        needs_update = mus1.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
+        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
       else
         needs_update = true;
       end  % if
@@ -159,31 +159,31 @@ classdef uiUptodateTest_DoubleValueUI < matlab.uitest.TestCase
         disp("The screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus1.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
+      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
       verifyTrue(testcase, destination_is_newer)
     end  % function
 
     function app_screenshot_1_alert_light(testcase)
       %%
-      if mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  %if
 
-      source_fullpath = mus1.FileUtil.getFileFullPath("DemoApp_DoubleValueUI_2");
+      source_fullpath = mus2.FileUtil.getFileFullPath("DemoApp_DoubleValueUI_2");
 
       destination_folder = fileparts(source_fullpath);
 
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         destination_fullpath = fullfile(destination_folder, "screenshot-DemoApp_DoubleValueUI_2-alert-24b-1.png");
       else
         destination_fullpath = fullfile(destination_folder, "screenshot-DemoApp_DoubleValueUI_2-alert-light-1.png");
       end  % if
 
       if isfile(destination_fullpath)
-        needs_update = mus1.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
+        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
       else
         needs_update = true;
       end  % if
@@ -203,7 +203,7 @@ classdef uiUptodateTest_DoubleValueUI < matlab.uitest.TestCase
         disp("The screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus1.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
+      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
       verifyTrue(testcase, destination_is_newer)
     end  % function
 
@@ -211,21 +211,21 @@ classdef uiUptodateTest_DoubleValueUI < matlab.uitest.TestCase
 
     function app_screenshot_3_checkbox_dark(testcase)
       %%
-      if mus1.TestUtil.isR2024bOrOlder || mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isR2024bOrOlder || mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  % if
       % R2025a or newer
-      source_fullpath = mus1.FileUtil.getFileFullPath("DemoApp_DoubleValueUI_3_checkbox");
+      source_fullpath = mus2.FileUtil.getFileFullPath("DemoApp_DoubleValueUI_3_checkbox");
 
       destination_folder = fileparts(source_fullpath);
 
       destination_fullpath = fullfile(destination_folder, "screenshot-DemoApp_DoubleValueUI_3_checkbox-dark-1.png");
 
       if isfile(destination_fullpath)
-        needs_update = mus1.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
+        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
       else
         needs_update = true;
       end  % if
@@ -245,31 +245,31 @@ classdef uiUptodateTest_DoubleValueUI < matlab.uitest.TestCase
         disp("The screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus1.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
+      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
       verifyTrue(testcase, destination_is_newer)
     end  % function
 
     function app_screenshot_3_checkbox_light(testcase)
       %%
-      if mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  %if
 
-      source_fullpath = mus1.FileUtil.getFileFullPath("DemoApp_DoubleValueUI_3_checkbox");
+      source_fullpath = mus2.FileUtil.getFileFullPath("DemoApp_DoubleValueUI_3_checkbox");
 
       destination_folder = fileparts(source_fullpath);
 
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         destination_fullpath = fullfile(destination_folder, "screenshot-DemoApp_DoubleValueUI_3_checkbox-24b-1.png");
       else
         destination_fullpath = fullfile(destination_folder, "screenshot-DemoApp_DoubleValueUI_3_checkbox-light-1.png");
       end  % if
 
       if isfile(destination_fullpath)
-        needs_update = mus1.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
+        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
       else
         needs_update = true;
       end  % if
@@ -289,7 +289,7 @@ classdef uiUptodateTest_DoubleValueUI < matlab.uitest.TestCase
         disp("The screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus1.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
+      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
       verifyTrue(testcase, destination_is_newer)
     end  % function
 

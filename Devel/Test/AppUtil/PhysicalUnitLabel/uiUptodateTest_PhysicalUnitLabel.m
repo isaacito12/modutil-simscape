@@ -58,14 +58,14 @@ classdef uiUptodateTest_PhysicalUnitLabel < matlab.uitest.TestCase
 
     function app_screenshot_1_1_dark(testcase)
       %%
-      if mus1.TestUtil.isR2024bOrOlder || mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isR2024bOrOlder || mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  % if
       % R2025a or newer
-      source_fullpath = mus1.FileUtil.getFileFullPath("DemoApp_PhysicalUnitLabel_1_simplest");
+      source_fullpath = mus2.FileUtil.getFileFullPath("DemoApp_PhysicalUnitLabel_1_simplest");
 
       destination_folder = fileparts(source_fullpath);
       [~, ~] = mkdir(destination_folder);  % Assign return values to suppress warning.
@@ -73,7 +73,7 @@ classdef uiUptodateTest_PhysicalUnitLabel < matlab.uitest.TestCase
       destination_fullpath = fullfile(destination_folder, "screenshot-DemoApp_PhysicalUnitLabel_1_simplest-dark-1.png");
 
       if isfile(destination_fullpath)
-        needs_update = mus1.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
+        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
       else
         needs_update = true;
       end  % if
@@ -87,33 +87,33 @@ classdef uiUptodateTest_PhysicalUnitLabel < matlab.uitest.TestCase
         disp("The screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus1.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
+      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
       verifyTrue(testcase, destination_is_newer)
     end  % function
 
     function app_screenshot_1_2_light(testcase)
       %%
-      if mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  %if
 
-      source_fullpath = mus1.FileUtil.getFileFullPath("DemoApp_PhysicalUnitLabel_1_simplest");
+      source_fullpath = mus2.FileUtil.getFileFullPath("DemoApp_PhysicalUnitLabel_1_simplest");
 
       % Save the screenshot image file outside of the namespace.
       destination_folder = fileparts(source_fullpath);
       [~, ~] = mkdir(destination_folder);  % Assign return values to suppress warning.
 
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         destination_fullpath = fullfile(destination_folder, "screenshot-DemoApp_PhysicalUnitLabel_1_simplest-24b-1.png");
       else
         destination_fullpath = fullfile(destination_folder, "screenshot-DemoApp_PhysicalUnitLabel_1_simplest-light-1.png");
       end  % if
 
       if isfile(destination_fullpath)
-        needs_update = mus1.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
+        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
       else
         needs_update = true;
       end  % if
@@ -127,7 +127,7 @@ classdef uiUptodateTest_PhysicalUnitLabel < matlab.uitest.TestCase
         disp("The screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus1.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
+      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
       verifyTrue(testcase, destination_is_newer)
     end  % function
 

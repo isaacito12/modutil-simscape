@@ -27,7 +27,7 @@ main_layout.Scrollable = "on";
 
 % -----------------------------------------------------------------------------
 
-polar_axes_ui = mus1.AppUtil.Graphics.PolarAxes(main_layout);  % !test-target
+polar_axes_ui = mus2.AppUtil.Graphics.PolarAxes(main_layout);  % !test-target
 
 % Make the panel taller than the app window.
 % A vertical scrollbar must appear in the window.

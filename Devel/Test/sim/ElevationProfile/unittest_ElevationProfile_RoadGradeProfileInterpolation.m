@@ -1,7 +1,7 @@
 classdef unittest_ElevationProfile_RoadGradeProfileInterpolation < matlab.unittest.TestCase
   % Class-based unit test
   %
-  % Regression test: the MATLAB functions of mus1.sim.ElevationProfile reproduce the grade
+  % Regression test: the MATLAB functions of mus2.sim.ElevationProfile reproduce the grade
   % interpolation of the Road Grade Profile block (tablelookup in RoadGradeProfile.ssc):
   % "smooth" is makima, "linear" is linear, and outside the profile the grade is the
   % nearest end value. rawintegrateGrade relies on it for the initial elevation and the
@@ -131,7 +131,7 @@ classdef unittest_ElevationProfile_RoadGradeProfileInterpolation < matlab.unitte
       for method = ["smooth", "linear"]
         [x, ~, z] = simulateGrade(testcase, method);
         verifyEqual(testcase, z, ...
-          mus1.sim.ElevationProfile.rawintegrateGrade(testcase.XVec, testcase.GradeVec, method, 0, x), ...
+          mus2.sim.ElevationProfile.rawintegrateGrade(testcase.XVec, testcase.GradeVec, method, 0, x), ...
           AbsTol=1e-4)
       end  % for
     end  % function

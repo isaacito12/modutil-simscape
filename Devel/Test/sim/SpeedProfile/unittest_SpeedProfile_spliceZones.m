@@ -56,7 +56,7 @@ classdef unittest_SpeedProfile_spliceZones < matlab.unittest.TestCase
       zone_1 = makeZoneTable([0 1 2], [0 1 0], [0 1 2]);
       zone_2 = makeZoneTable([0 1 2], [0 1 0], [2+1e-15 3 4]);
 
-      result = mus1.sim.SpeedProfile.spliceZones(zone_1, zone_2);
+      result = mus2.sim.SpeedProfile.spliceZones(zone_1, zone_2);
 
       verifyEqual(testcase, height(result), 5)
       verifyEqual(testcase, result.XRefined, [0 1 2 3 4]', AbsTol=1e-12)
@@ -73,7 +73,7 @@ classdef unittest_SpeedProfile_spliceZones < matlab.unittest.TestCase
       zone_1 = makeZoneTable([0 1 2], [0 1 0], [0 1 2]);
       zone_2 = makeZoneTable([0 1 2], [0 1 0], [2.001 3 4]);
 
-      result = mus1.sim.SpeedProfile.spliceZones(zone_1, zone_2);
+      result = mus2.sim.SpeedProfile.spliceZones(zone_1, zone_2);
 
       verifyEqual(testcase, height(result), 7)
       verifyEqual(testcase, result.XRefined, [0 1 2 2 2 3 4]', AbsTol=1e-12)
@@ -91,7 +91,7 @@ classdef unittest_SpeedProfile_spliceZones < matlab.unittest.TestCase
         zone_1 = makeZoneTable([0 1 2], [0 1 v_joint], [0 1 2]);
         zone_2 = makeZoneTable([0 1 2], [v_joint 1 0], [3 4 5]);
 
-        result = mus1.sim.SpeedProfile.spliceZones(zone_1, zone_2);
+        result = mus2.sim.SpeedProfile.spliceZones(zone_1, zone_2);
 
         verifyEqual(testcase, height(result), 7)
         verifyEqual(testcase, result{4, :}, [2 0 2.5], AbsTol=1e-12)
@@ -108,7 +108,7 @@ classdef unittest_SpeedProfile_spliceZones < matlab.unittest.TestCase
       zone_1 = makeZoneTable([0 1 2], [0 1 1], [0 1 2]);
       zone_2 = makeZoneTable([0 1 2], [1 1 0], [3 4 5]);
 
-      result = mus1.sim.SpeedProfile.spliceZones(zone_1, zone_2);
+      result = mus2.sim.SpeedProfile.spliceZones(zone_1, zone_2);
 
       verifyEqual(testcase, height(result), 6)
       verifyEqual(testcase, result.TDerived, [0 1 2 3 4 5]', AbsTol=1e-12)

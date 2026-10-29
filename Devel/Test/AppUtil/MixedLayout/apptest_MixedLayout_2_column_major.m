@@ -15,61 +15,61 @@ main_figure = uifigure(Visible="off");
 main_figure.Position(3) = 600;  % width
 main_figure.Position(4) = 320;  % height
 
-main_horizontal_container = mus1.AppUtil.HorizontalContainer(main_figure);  % !test-target
+main_horizontal_container = mus2.AppUtil.HorizontalContainer(main_figure);  % !test-target
 
 % -----------------------------------------------------------------------------
-vertical_container = mus1.AppUtil.VerticalContainer(addHorizontalGridLayout(main_horizontal_container, Width=left_text_width));  % !test-target
+vertical_container = mus2.AppUtil.VerticalContainer(addHorizontalGridLayout(main_horizontal_container, Width=left_text_width));  % !test-target
 
-label_ui = mus1.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
+label_ui = mus2.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
 label_ui.MainFigure = main_figure;
 label_ui.Text = "Test 1";
 label_ui.HighlightBackground = "on";
 
-label_ui = mus1.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
+label_ui = mus2.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
 label_ui.MainFigure = main_figure;
 label_ui.Text = "Test 2";
 label_ui.HighlightBackground = "off";
 
-label_ui = mus1.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
+label_ui = mus2.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
 label_ui.MainFigure = main_figure;
 label_ui.Text = "Test 3";
 label_ui.HighlightBackground = "on";
 
 % -----------------------------------------------------------------------------
-vertical_container = mus1.AppUtil.VerticalContainer(addHorizontalGridLayout(main_horizontal_container));  % !test-target
+vertical_container = mus2.AppUtil.VerticalContainer(addHorizontalGridLayout(main_horizontal_container));  % !test-target
 
-label_ui = mus1.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
+label_ui = mus2.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
 label_ui.MainFigure = main_figure;
 label_ui.HorizontalAlignment = "center";
 label_ui.Text = "Test 4";
 label_ui.HighlightBackground = "off";
 
-label_ui = mus1.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
+label_ui = mus2.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
 label_ui.MainFigure = main_figure;
 label_ui.HorizontalAlignment = "left";
 label_ui.Text = "Test 5";
 label_ui.HighlightBackground = "on";
 
-label_ui = mus1.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
+label_ui = mus2.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
 label_ui.MainFigure = main_figure;
 label_ui.HorizontalAlignment = "right";
 label_ui.Text = "Test 6";
 label_ui.HighlightBackground = "off";
 
 % -----------------------------------------------------------------------------
-vertical_container = mus1.AppUtil.VerticalContainer(addHorizontalGridLayout(main_horizontal_container, Width=right_text_width));  % !test-target
+vertical_container = mus2.AppUtil.VerticalContainer(addHorizontalGridLayout(main_horizontal_container, Width=right_text_width));  % !test-target
 
-label_ui = mus1.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
+label_ui = mus2.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
 label_ui.MainFigure = main_figure;
 label_ui.Text = "Test 7";
 label_ui.HighlightBackground = "on";
 
-label_ui = mus1.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
+label_ui = mus2.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
 label_ui.MainFigure = main_figure;
 label_ui.Text = "Test 8";
 label_ui.HighlightBackground = "off";
 
-label_ui = mus1.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
+label_ui = mus2.AppUtil.Component.Label(addVerticalGridLayout(vertical_container));
 label_ui.MainFigure = main_figure;
 label_ui.Text = "Test 9";
 label_ui.HighlightBackground = "on";

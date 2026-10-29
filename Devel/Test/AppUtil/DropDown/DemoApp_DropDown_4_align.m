@@ -12,15 +12,15 @@ main_figure.Position(4) = 300;  % height
 
 app_window_width = main_figure.Position(3);
 
-main_v_container = mus1.AppUtil.VerticalContainer(main_figure);
+main_v_container = mus2.AppUtil.VerticalContainer(main_figure);
 
 % -----------------------------------------------------------------------------
 % !test-target
 
 v_layout = addVerticalGridLayout(main_v_container);
 
-dropdown_ui_1 = mus1.AppUtil.Component.DropDown(v_layout);
-dropdown_ui_1.ComponentHeight = mus1.AppUtil.Constant.Height{"oneline++"} * 3;
+dropdown_ui_1 = mus2.AppUtil.Component.DropDown(v_layout);
+dropdown_ui_1.ComponentHeight = mus2.AppUtil.Constant.Height{"oneline++"} * 3;
 dropdown_ui_1.DropDownWidth = floor(app_window_width / 2);
 dropdown_ui_1.HorizontalAlignment = "left";
 dropdown_ui_1.VerticalAlignment = "top";
@@ -29,8 +29,8 @@ dropdown_ui_1.HighlightBackground = "on";
 
 v_layout = addVerticalGridLayout(main_v_container);
 
-dropdown_ui_2 = mus1.AppUtil.Component.DropDown(v_layout);
-dropdown_ui_2.ComponentHeight = mus1.AppUtil.Constant.Height{"oneline++"} * 3;
+dropdown_ui_2 = mus2.AppUtil.Component.DropDown(v_layout);
+dropdown_ui_2.ComponentHeight = mus2.AppUtil.Constant.Height{"oneline++"} * 3;
 dropdown_ui_2.DropDownWidth = floor(app_window_width / 2);
 dropdown_ui_2.HorizontalAlignment = "center";
 dropdown_ui_2.VerticalAlignment = "center";
@@ -39,8 +39,8 @@ dropdown_ui_2.HighlightBackground = "off";
 
 v_layout = addVerticalGridLayout(main_v_container);
 
-dropdown_ui_3 = mus1.AppUtil.Component.DropDown(v_layout);
-dropdown_ui_3.ComponentHeight = mus1.AppUtil.Constant.Height{"oneline++"} * 3;
+dropdown_ui_3 = mus2.AppUtil.Component.DropDown(v_layout);
+dropdown_ui_3.ComponentHeight = mus2.AppUtil.Constant.Height{"oneline++"} * 3;
 dropdown_ui_3.DropDownWidth = floor(app_window_width / 2);
 dropdown_ui_3.HorizontalAlignment = "right";
 dropdown_ui_3.VerticalAlignment = "bottom";

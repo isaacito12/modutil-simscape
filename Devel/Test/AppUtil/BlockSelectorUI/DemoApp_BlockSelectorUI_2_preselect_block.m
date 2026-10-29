@@ -9,9 +9,9 @@ end  % arguments
 % Use getFileFullPath to validate that the specified file is found.
 % If not, an error is issued and the app does not open.
 if isMATLABReleaseOlderThan("R2025a")
-  modelfile_fullpath = mus1.FileUtil.getFileFullPath("BlockSelectorUI_SampleModel_test_1_fric_24b.mdl");
+  modelfile_fullpath = mus2.FileUtil.getFileFullPath("BlockSelectorUI_SampleModel_test_1_fric_24b.mdl");
 else
-  modelfile_fullpath = mus1.FileUtil.getFileFullPath("BlockSelectorUI_SampleModel_test_1_fric.mdl");
+  modelfile_fullpath = mus2.FileUtil.getFileFullPath("BlockSelectorUI_SampleModel_test_1_fric.mdl");
 end  % if
 
 % -----------------------------------------------------------------------------
@@ -29,7 +29,7 @@ main_layout.RowSpacing = 0;
 % -----------------------------------------------------------------------------
 % !test-target
 
-block_selector_ui = mus1.AppUtil.Component.BlockSelectorUI(main_layout);  % !test-target
+block_selector_ui = mus2.AppUtil.Component.BlockSelectorUI(main_layout);  % !test-target
 
 % To make BlockSelectorUI work properly, the following essential properties must be defined.
 block_selector_ui.MainFigure = main_figure;  % !test-target

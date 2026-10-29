@@ -15,24 +15,24 @@ classdef unittest_mustBeStringOrPositiveInteger < matlab.unittest.TestCase
   methods (Test)
 
     function Test_1(~)
-      mus1.CodeUtil.mustBeStringOrPositiveInteger("test")
+      mus2.CodeUtil.mustBeStringOrPositiveInteger("test")
     end  % function
 
     function Test_2(~)
-      mus1.CodeUtil.mustBeStringOrPositiveInteger(1)
+      mus2.CodeUtil.mustBeStringOrPositiveInteger(1)
     end  % function
 
     function Test_error_1(testcase)
       verifyError(testcase, @() test_target, "mustBeStringOrPositiveInteger:NotStringNorPositiveInteger")
       function test_target
-        mus1.CodeUtil.mustBeStringOrPositiveInteger(0)
+        mus2.CodeUtil.mustBeStringOrPositiveInteger(0)
       end  % nested function
     end  % function
 
     function Test_error_2(testcase)
       verifyError(testcase, @() test_target, "mustBeStringOrPositiveInteger:NotStringNorPositiveInteger")
       function test_target
-        mus1.CodeUtil.mustBeStringOrPositiveInteger(0.999)
+        mus2.CodeUtil.mustBeStringOrPositiveInteger(0.999)
       end  % nested function
     end  % function
 

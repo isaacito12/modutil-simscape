@@ -113,7 +113,7 @@ classdef unittest_ElevationProfile_RoadGradeProfileBlock < matlab.unittest.TestC
     function PassingTest_HarnessModel_3(~)
       model_name = "HarnessModel_CustomRoadGradeProfile";
       load_system(model_name)
-      mus1.sim.ElevationProfile.plotRoadGradeProfileBlock(model_name + "/Road")  % !test-target
+      mus2.sim.ElevationProfile.plotRoadGradeProfileBlock(model_name + "/Road")  % !test-target
     end  % function
 
     function PassingTest_HarnessModel_4(~)
@@ -127,7 +127,7 @@ classdef unittest_ElevationProfile_RoadGradeProfileBlock < matlab.unittest.TestC
       % Plot with the parameters of the second parameter script (US units).
       evalin("base", "setParams_HarnessModel_CustomRoadGradeProfile_2")
       model_name = "HarnessModel_CustomRoadGradeProfile";
-      fig = mus1.sim.ElevationProfile.plotRoadGradeProfileBlock(model_name + "/Road");  % !test-target
+      fig = mus2.sim.ElevationProfile.plotRoadGradeProfileBlock(model_name + "/Road");  % !test-target
       fig.Name = "Test";
     end  % function
 
@@ -138,7 +138,7 @@ classdef unittest_ElevationProfile_RoadGradeProfileBlock < matlab.unittest.TestC
     function Validation_1_1(testcase)
       %%
       target_name = "Validation_RoadGradeProfileBlock_1_1_live";  % !test-target
-      target_fullpath = mus1.FileUtil.getFileFullPath(target_name);
+      target_fullpath = mus2.FileUtil.getFileFullPath(target_name);
 
       % Make sure that the target file is in the same folder as this test file.
       verifyTrue(testcase, fileparts(target_fullpath) == pwd)
@@ -169,7 +169,7 @@ classdef unittest_ElevationProfile_RoadGradeProfileBlock < matlab.unittest.TestC
     function Validation_1_2(testcase)
       %%
       target_name = "Validation_RoadGradeProfileBlock_1_2_live";  % !test-target
-      target_fullpath = mus1.FileUtil.getFileFullPath(target_name);
+      target_fullpath = mus2.FileUtil.getFileFullPath(target_name);
 
       % Make sure that the target file is in the same folder as this test file.
       verifyTrue(testcase, fileparts(target_fullpath) == pwd)
@@ -204,7 +204,7 @@ classdef unittest_ElevationProfile_RoadGradeProfileBlock < matlab.unittest.TestC
     function Validation_1_3(testcase)
       %%
       target_name = "Validation_RoadGradeProfileBlock_1_3_live";  % !test-target
-      target_fullpath = mus1.FileUtil.getFileFullPath(target_name);
+      target_fullpath = mus2.FileUtil.getFileFullPath(target_name);
 
       % Make sure that the target file is in the same folder as this test file.
       verifyTrue(testcase, fileparts(target_fullpath) == pwd)
@@ -239,7 +239,7 @@ classdef unittest_ElevationProfile_RoadGradeProfileBlock < matlab.unittest.TestC
     function Validation_1_4(testcase)
       %%
       target_name = "Validation_RoadGradeProfileBlock_1_4_live";  % !test-target
-      target_fullpath = mus1.FileUtil.getFileFullPath(target_name);
+      target_fullpath = mus2.FileUtil.getFileFullPath(target_name);
 
       % Make sure that the target file is in the same folder as this test file.
       verifyTrue(testcase, fileparts(target_fullpath) == pwd)
@@ -275,7 +275,7 @@ classdef unittest_ElevationProfile_RoadGradeProfileBlock < matlab.unittest.TestC
     function Validation_2_1(testcase)
       %%
       target_name = "Validation_RoadGradeProfileBlock_2_1_live";  % !test-target
-      target_fullpath = mus1.FileUtil.getFileFullPath(target_name);
+      target_fullpath = mus2.FileUtil.getFileFullPath(target_name);
 
       % Make sure that the target file is in the same folder as this test file.
       verifyTrue(testcase, fileparts(target_fullpath) == pwd)
@@ -316,7 +316,7 @@ classdef unittest_ElevationProfile_RoadGradeProfileBlock < matlab.unittest.TestC
       % This script loads the target model and resets the block parameters.
       evalin("base", "resetParams_HarnessModel_RoadGradeProfile")
 
-      result = mus1.sim.ElevationProfile.buildProfileTableFromBlock( ...
+      result = mus2.sim.ElevationProfile.buildProfileTableFromBlock( ...
         "HarnessModel_CustomRoadGradeProfile/Road");  % !test-target
 
       verifyEqual(testcase, value(result.HorizontalDistance(end), "m"), 1, AbsTol=1e-6)
@@ -330,7 +330,7 @@ classdef unittest_ElevationProfile_RoadGradeProfileBlock < matlab.unittest.TestC
       % -10 % over 2 mi gives -0.2 mi = -1056 ft at the end.
       evalin("base", "setParams_HarnessModel_CustomRoadGradeProfile_2")
 
-      result = mus1.sim.ElevationProfile.buildProfileTableFromBlock( ...
+      result = mus2.sim.ElevationProfile.buildProfileTableFromBlock( ...
         "HarnessModel_CustomRoadGradeProfile/Road");  % !test-target
 
       verifyEqual(testcase, string(unit(result.HorizontalDistance)), "mi")

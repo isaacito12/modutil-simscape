@@ -157,7 +157,7 @@ classdef uiTest_BaseWorkspaceStructParameterUI < matlab.uitest.TestCase
     end  % function
 
     function Gesture_2_1(testcase)
-      if mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping (the test is not running within the specified local path.)")
 
         return
@@ -166,8 +166,8 @@ classdef uiTest_BaseWorkspaceStructParameterUI < matlab.uitest.TestCase
 
       app = DemoApp_BaseWorkspaceStructParameterUI_2;
 
-      paramfile1 = mus1.FileUtil.getFileFullPath("BaseWorkspaceStructParameterUI_SampleParams1.m");
-      paramfile2 = mus1.FileUtil.getFileFullPath("BaseWorkspaceStructParameterUI_SampleParams2.m");
+      paramfile1 = mus2.FileUtil.getFileFullPath("BaseWorkspaceStructParameterUI_SampleParams1.m");
+      paramfile2 = mus2.FileUtil.getFileFullPath("BaseWorkspaceStructParameterUI_SampleParams2.m");
 
       % Instead of clicking the "Select file..." button
       app.BaseWorkspaceStructParameterUI_1.ParameterFileFullPath = paramfile1;
@@ -193,7 +193,7 @@ classdef uiTest_BaseWorkspaceStructParameterUI < matlab.uitest.TestCase
     end  % function
 
     function Gesture_2_2(testcase)
-      if mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping (the test is not running within the specified local path.)")
 
         return
@@ -201,8 +201,8 @@ classdef uiTest_BaseWorkspaceStructParameterUI < matlab.uitest.TestCase
       end  %if
       app = DemoApp_BaseWorkspaceStructParameterUI_2;
 
-      paramfile1 = mus1.FileUtil.getFileFullPath("BaseWorkspaceStructParameterUI_SampleParams1.m");
-      paramfile2 = mus1.FileUtil.getFileFullPath("BaseWorkspaceStructParameterUI_SampleParams2.m");
+      paramfile1 = mus2.FileUtil.getFileFullPath("BaseWorkspaceStructParameterUI_SampleParams1.m");
+      paramfile2 = mus2.FileUtil.getFileFullPath("BaseWorkspaceStructParameterUI_SampleParams2.m");
 
       % Instead of clicking the "Select file..." button
       app.BaseWorkspaceStructParameterUI_1.ParameterFileFullPath = paramfile1;

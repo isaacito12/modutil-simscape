@@ -45,28 +45,28 @@ classdef unittest_findSimscapeBlocks < matlab.unittest.TestCase
     function Error_1(testcase)
       verifyError(testcase, @test_target, "findSimscapeBlocks:InvalidModelName")
       function test_target
-        mus1.ModelUtil.findSimscapeBlocks  % !test-target
+        mus2.ModelUtil.findSimscapeBlocks  % !test-target
       end  % nested function
     end  % function
 
     function Error_2(testcase)
       verifyError(testcase, @test_target, "Simulink:Commands:OpenSystemUnknownSystem")
       function test_target
-        mus1.ModelUtil.findSimscapeBlocks("dummy")  % !test-target
+        mus2.ModelUtil.findSimscapeBlocks("dummy")  % !test-target
       end  % nested function
     end  % function
 
     function Error_3(testcase)
       verifyError(testcase, @test_target, "findSimscapeBlocks:SimscapeBlockNotFound")
       function test_target
-        mus1.ModelUtil.findSimscapeBlocks("EmptyModel_findSimscapeBlocks_24b", "Mass")  % !test-target
+        mus2.ModelUtil.findSimscapeBlocks("EmptyModel_findSimscapeBlocks_24b", "Mass")  % !test-target
       end  % nested function
     end  % function
 
     function Error_4(testcase)
       verifyError(testcase, @test_target, "findSimscapeBlocks:TargetBlockNotFound")
       function test_target
-        mus1.ModelUtil.findSimscapeBlocks("DemoModel_findSimscapeBlocks_1_24b", "Inertia")  % !test-target
+        mus2.ModelUtil.findSimscapeBlocks("DemoModel_findSimscapeBlocks_1_24b", "Inertia")  % !test-target
       end  % nested function
     end  % function
 
@@ -75,7 +75,7 @@ classdef unittest_findSimscapeBlocks < matlab.unittest.TestCase
     function Test_1(testcase)
       model_name = "DemoModel_findSimscapeBlocks_1_24b";
 
-      actual_block_paths = mus1.ModelUtil.findSimscapeBlocks(model_name, "Mass");  % !test-target
+      actual_block_paths = mus2.ModelUtil.findSimscapeBlocks(model_name, "Mass");  % !test-target
 
       expected_block_paths = model_name + ["/Mass"; "/Mass1"; "/Subsystem/Mass2"];
       verifyEqual(testcase, actual_block_paths, expected_block_paths)
@@ -84,7 +84,7 @@ classdef unittest_findSimscapeBlocks < matlab.unittest.TestCase
     function Test_2(testcase)
       model_name = "DemoModel_findSimscapeBlocks_1_24b";
 
-      actual_block_paths = mus1.ModelUtil.findSimscapeBlocks(model_name, ["Mass", "Demo component"]);  % !test-target
+      actual_block_paths = mus2.ModelUtil.findSimscapeBlocks(model_name, ["Mass", "Demo component"]);  % !test-target
 
       expected_block_paths = model_name + [
         "/Mass"

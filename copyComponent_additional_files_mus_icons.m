@@ -22,7 +22,7 @@ repo_top_folder = repo.WorkingFolder;
 source_folder = fullfile(repo_top_folder, "Devel", "mus-icons");
 assert(isfolder(source_folder))
 
-destination_top_folder = fullfile(repo_top_folder, "Release-mus1", "ModelingUtilityForSimscape");
+destination_top_folder = fullfile(repo_top_folder, "Release-mus2", "ModelingUtilityForSimscape");
 safe_mkdir(destination_top_folder, NameValuePair.DryRun)
 
 % -----------------------------------------------------------------------------

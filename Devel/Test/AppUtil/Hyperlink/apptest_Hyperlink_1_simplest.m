@@ -21,7 +21,7 @@ app_layout.RowSpacing = 0;
 
 %%
 
-link_ui = mus1.AppUtil.Component.Hyperlink(app_layout);  % !test-target
+link_ui = mus2.AppUtil.Component.Hyperlink(app_layout);  % !test-target
 link_ui.MainFigure = main_figure;
 link_ui.Text = "Click Here";
 link_ui.HyperlinkClickedCallback = @() disp("Testing the hyperlink UI.");

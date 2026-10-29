@@ -18,7 +18,7 @@ Road.LeftElevation = 0;
 % -----------------------------------------------------------------------------
 % Speed over position, v(x) (Speed Profile App)
 
-SpeedParams = mus1.sim.SpeedProfile.SpeedProfileAppParameters;
+SpeedParams = mus2.sim.SpeedProfile.SpeedProfileAppParameters;
 
 % Slower uphill, faster downhill.
 SpeedParams.HorizontalPosition = Road.HorizontalPosition;

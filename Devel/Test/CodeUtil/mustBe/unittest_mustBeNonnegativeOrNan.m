@@ -33,24 +33,24 @@ classdef unittest_mustBeNonnegativeOrNan < matlab.unittest.TestCase
     % Before each function in this section runs, functions defined in the TestMethodSetup section run.
 
     function PassingTest_1(~)
-      mus1.CodeUtil.mustBeNonnegativeOrNan(0.1)  % !test-target
+      mus2.CodeUtil.mustBeNonnegativeOrNan(0.1)  % !test-target
     end  % function
 
     function PassingTest_2(~)
-      mus1.CodeUtil.mustBeNonnegativeOrNan(nan)  % !test-target
+      mus2.CodeUtil.mustBeNonnegativeOrNan(nan)  % !test-target
     end  % function
 
     function Error_1(testcase)
       verifyError(testcase, @() test_target, "mustBeNonnegativeOrNan:InvalidType")
       function test_target
-        mus1.CodeUtil.mustBeNonnegativeOrNan("dummy")  % !test-target
+        mus2.CodeUtil.mustBeNonnegativeOrNan("dummy")  % !test-target
       end  % nested function
     end  % function
 
     function Error_2(testcase)
       verifyError(testcase, @() test_target, "mustBeNonnegativeOrNan:InvalidValue")
       function test_target
-        mus1.CodeUtil.mustBeNonnegativeOrNan(-0.1)  % !test-target
+        mus2.CodeUtil.mustBeNonnegativeOrNan(-0.1)  % !test-target
       end  % nested function
     end  % function
 

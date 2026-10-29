@@ -37,12 +37,12 @@ classdef unittest_batchGenerateMarkdowns < matlab.unittest.TestCase
 
     function PassingTest_1(~)
       % if isMATLABReleaseOlderThan("R2025a")
-      %   mus1.FileUtil.displayTimeAndFileLocation("Skipping this test.");
+      %   mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.");
       % 
       %   return
       % 
       % end  % if
-      mus1.FileUtil.batchGenerateMarkdowns
+      mus2.FileUtil.batchGenerateMarkdowns
     end  % function
 
     %% Tests
@@ -51,7 +51,7 @@ classdef unittest_batchGenerateMarkdowns < matlab.unittest.TestCase
       % Specify multiple folders containing Live Scripts.
 
       % if isMATLABReleaseOlderThan("R2025a")
-      %   mus1.FileUtil.displayTimeAndFileLocation("Skipping this test.");
+      %   mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.");
       % 
       %   return
       % 
@@ -61,7 +61,7 @@ classdef unittest_batchGenerateMarkdowns < matlab.unittest.TestCase
         % This fails (FolderNotFound) in GitHub Actions for some reason.
         % For now, run this test locally.
         % !todo: Identify the root cause of the FolderNotFound error in the CI runner.
-        f = mus1.FileUtil.getFolderFullPath("batchGenerateMarkdowns");
+        f = mus2.FileUtil.getFolderFullPath("batchGenerateMarkdowns");
       catch exception
         msg = exception.message;
         disp("An exception from getFolderFullPath was caught: " + msg)
@@ -75,7 +75,7 @@ classdef unittest_batchGenerateMarkdowns < matlab.unittest.TestCase
       target1 = fullfile(f, "sample folder", "subfolder 1");
       target2 = fullfile(f, "sample folder", "subfolder 2");
 
-      num_conv = mus1.FileUtil.batchGenerateMarkdowns( ...
+      num_conv = mus2.FileUtil.batchGenerateMarkdowns( ...
         DryRun=true, LiveScriptFolderNames=[target1, target2], DisplayInfo=false);  % !test-target
 
       verifyTrue(testcase, num_conv == 0)

@@ -19,7 +19,7 @@ app_layout.RowSpacing = 0;
 
 %%
 
-enabled_button_ui = mus1.AppUtil.Component.EnabledButton(app_layout);  % !test-target
+enabled_button_ui = mus2.AppUtil.Component.EnabledButton(app_layout);  % !test-target
 enabled_button_ui.MainFigure = main_figure;
 
 enabled_button_ui.ButtonPushedCallback = @() disp("Enabled button: ButtonPushedCallback");

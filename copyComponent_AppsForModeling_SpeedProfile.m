@@ -22,7 +22,7 @@ repo_top_folder = repo.WorkingFolder;
 source_folder = fullfile(repo_top_folder, "Devel", "AppsForModeling", "SpeedProfile");
 assert(isfolder(source_folder))
 
-dst = fullfile(repo_top_folder, "Release-mus1", "ModelingUtilityForSimscape");
+dst = fullfile(repo_top_folder, "Release-mus2", "ModelingUtilityForSimscape");
 safe_mkdir(dst, NameValuePair.DryRun)
 
 dst_media = fullfile(dst, "media");
@@ -31,10 +31,10 @@ safe_mkdir(dst_media, NameValuePair.DryRun)
 % -----------------------------------------------------------------------------
 % Copy releasing files.
 
-safe_copyfile(fullfile(source_folder, "mus1", "media", "screenshot-SpeedProfileAppMain-light-1.png"), dst_media, NameValuePair.DryRun)
+safe_copyfile(fullfile(source_folder, "mus2", "media", "screenshot-SpeedProfileAppMain-light-1.png"), dst_media, NameValuePair.DryRun)
 
-safe_copyfile(fullfile(source_folder, "mus1", "mus1_SpeedProfileApp.m"), dst, NameValuePair.DryRun)
-safe_copyfile(fullfile(source_folder, "mus1", "SpeedProfileApp_Description_mus1.html"), dst, NameValuePair.DryRun)
+safe_copyfile(fullfile(source_folder, "mus2", "mus2_SpeedProfileApp.m"), dst, NameValuePair.DryRun)
+safe_copyfile(fullfile(source_folder, "mus2", "SpeedProfileApp_Description_mus2.html"), dst, NameValuePair.DryRun)
 safe_copyfile(fullfile(source_folder, "SpeedProfileApp_SampleModel.mdl"), dst, NameValuePair.DryRun)
 safe_copyfile(fullfile(source_folder, "SpeedProfile_SampleParams1.m"), dst, NameValuePair.DryRun)
 

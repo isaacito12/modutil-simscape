@@ -3,7 +3,7 @@ function runTestForCoverage_PhysicalValueWithUnitDropDown
 
 % Copyright 2026 The MathWorks, Inc.
 
-source_file_1 = fullfile(pwd, "..", "..", "+mus1.AppUtil", "+Component", "PhysicalValueWithUnitDropDown.m");
+source_file_1 = fullfile(pwd, "..", "..", "+mus2.AppUtil", "+Component", "PhysicalValueWithUnitDropDown.m");
 assert(isfile(source_file_1))
 
 test_file_1 = fullfile(pwd, "uiTest_PhysicalValueWithUnitDropDown.m");

@@ -38,18 +38,18 @@ classdef unittest_updateMarkdownForMathRendering < matlab.unittest.TestCase
     function error_1(testcase)
       verifyError(testcase, @test_target, "MATLAB:minrhs")
       function test_target
-        mus1.FileUtil.updateMarkdownForMathRendering()
+        mus2.FileUtil.updateMarkdownForMathRendering()
       end  % nested function
     end  % function
 
     function test_1(testcase)
-      original_file = mus1.FileUtil.getFileFullPath("updateMarkdownForMathRendering_SampleFile1.md");
+      original_file = mus2.FileUtil.getFileFullPath("updateMarkdownForMathRendering_SampleFile1.md");
 
       target_file = fullfile(pwd, "tmpfile1.md");
       copyfile(original_file, target_file)
       disp("Target file: " + target_file)
 
-      num_lines = mus1.FileUtil.updateMarkdownForMathRendering(target_file);  % !test-target
+      num_lines = mus2.FileUtil.updateMarkdownForMathRendering(target_file);  % !test-target
       verifyEqual(testcase, num_lines, 12)
 
       delete(target_file)

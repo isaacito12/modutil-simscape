@@ -43,12 +43,12 @@ classdef unittest_openWithLink < matlab.unittest.TestCase
     function Test_error_1(testcase)
       verifyError(testcase, @() test_target, "MATLAB:minrhs")
       function test_target
-        mus1.FileUtil.openWithLink
+        mus2.FileUtil.openWithLink
       end  % nested function
     end  % function
 
     function Test_error_2(testcase)
-      if mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping (the test is not running within the specified local path.)")
 
         return
@@ -57,12 +57,12 @@ classdef unittest_openWithLink < matlab.unittest.TestCase
 
       verifyError(testcase, @() test_target, "MATLAB:open:fileNotFound")
       function test_target
-        mus1.FileUtil.openWithLink("dummy_dummy")
+        mus2.FileUtil.openWithLink("dummy_dummy")
       end  % nested function
     end  % function
 
     function PassingTest_1(testcase)
-      if mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping (the test is not running within the specified local path.)")
 
         return
@@ -89,7 +89,7 @@ classdef unittest_openWithLink < matlab.unittest.TestCase
       end  % if
 
       % This must open the intended Live Script in the Editor.
-      mus1.FileUtil.openWithLink(targetfile_fullpath);  % !test-target !attention: locally works, but can fail in CI.
+      mus2.FileUtil.openWithLink(targetfile_fullpath);  % !test-target !attention: locally works, but can fail in CI.
 
       % Find the target Live Script in the Editor and close it.
       docs_in_editor = matlab.desktop.editor.getAll;
@@ -102,7 +102,7 @@ classdef unittest_openWithLink < matlab.unittest.TestCase
       target_model = "openWithLink_SampleModel_1";
       % All models must have been closed by the test method set up.
       verifyTrue(testcase, not(bdIsLoaded(target_model)))
-      mus1.FileUtil.openWithLink(target_model)  % !test-target
+      mus2.FileUtil.openWithLink(target_model)  % !test-target
       verifyTrue(testcase, bdIsLoaded(target_model))
     end  % function
 

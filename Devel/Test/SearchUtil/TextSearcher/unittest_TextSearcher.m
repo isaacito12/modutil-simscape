@@ -36,7 +36,7 @@ classdef unittest_TextSearcher < matlab.unittest.TestCase
     % Check that models, scripts, functions, and classes run right out of the box.
 
     function PassingTest_1(~)
-      searcher = mus1.SearchUtil.TextSearcher;
+      searcher = mus2.SearchUtil.TextSearcher;
       setDefaults(searcher)
       runSearch(searcher);
     end  % function
@@ -44,7 +44,7 @@ classdef unittest_TextSearcher < matlab.unittest.TestCase
     function Error_1(testcase)
       verifyError(testcase, @test_target, "TextSearcher:NotReady")
       function test_target()
-        searcher = mus1.SearchUtil.TextSearcher;
+        searcher = mus2.SearchUtil.TextSearcher;
         runSearch(searcher);
       end  % function
     end  % function
@@ -55,7 +55,7 @@ classdef unittest_TextSearcher < matlab.unittest.TestCase
     function Test_1(testcase)
       % Set up states in the TextSearcher object.
       % There are no matching files.
-      searcher = mus1.SearchUtil.TextSearcher;
+      searcher = mus2.SearchUtil.TextSearcher;
       searcher.States.SearchTextPattern = "dummy";
       searcher.States.FileTypes = "*.test_extension";
       searcher.States.TargetFolder = pwd;
@@ -66,12 +66,12 @@ classdef unittest_TextSearcher < matlab.unittest.TestCase
     function Test_2(testcase)
       % Set up states outside the TextSearcher, and then set them to the TextSearcher object.
       % There are no matching files.
-      states = mus1.SearchUtil.TextSearchStates;
+      states = mus2.SearchUtil.TextSearchStates;
       states.SearchTextPattern = "dummy";
       states.FileTypes = "*.test_extension";
       states.TargetFolder = pwd;
 
-      searcher = mus1.SearchUtil.TextSearcher;
+      searcher = mus2.SearchUtil.TextSearcher;
       setStates(searcher, states)  % !test-target
 
       result = runSearch(searcher);
@@ -81,7 +81,7 @@ classdef unittest_TextSearcher < matlab.unittest.TestCase
     function Test_MatchWholeWord_1(testcase)
       % There should be only one match.
 
-      text_searcher = mus1.SearchUtil.TextSearcher;
+      text_searcher = mus2.SearchUtil.TextSearcher;
       text_searcher.DisplayInfo = true;
 
       text_searcher.States.SearchTextPattern = "Copyri";  % !test-target
@@ -116,7 +116,7 @@ classdef unittest_TextSearcher < matlab.unittest.TestCase
     end  % function
 
     function Test_MatchWholeWord_2_1(testcase)
-      text_searcher = mus1.SearchUtil.TextSearcher;
+      text_searcher = mus2.SearchUtil.TextSearcher;
       text_searcher.DisplayInfo = true;
 
       text_searcher.States.SearchTextPattern = "myNamespace1";  % !test-target
@@ -154,7 +154,7 @@ classdef unittest_TextSearcher < matlab.unittest.TestCase
     end  % function
 
     function Test_DoNotIgnoreCase_1(testcase)
-      text_searcher = mus1.SearchUtil.TextSearcher;
+      text_searcher = mus2.SearchUtil.TextSearcher;
       text_searcher.DisplayInfo = true;
 
       % Do not ignore case.
@@ -191,7 +191,7 @@ classdef unittest_TextSearcher < matlab.unittest.TestCase
     end  % function
 
     function Test_SearchAll_1(testcase)
-      text_searcher = mus1.SearchUtil.TextSearcher;
+      text_searcher = mus2.SearchUtil.TextSearcher;
       text_searcher.DisplayInfo = true;
 
       text_searcher.States.SearchTextPattern = "Copyright";
@@ -237,7 +237,7 @@ classdef unittest_TextSearcher < matlab.unittest.TestCase
 
       end  % if
 
-      text_searcher = mus1.SearchUtil.TextSearcher;
+      text_searcher = mus2.SearchUtil.TextSearcher;
       text_searcher.DisplayInfo = true;
 
       text_searcher.States.SearchTextPattern = "Copyright";

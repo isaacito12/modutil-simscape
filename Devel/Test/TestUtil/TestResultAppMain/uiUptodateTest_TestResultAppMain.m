@@ -51,20 +51,20 @@ classdef uiUptodateTest_TestResultAppMain < matlab.uitest.TestCase
 
     function app_screenshot_dark_1(testcase)
       %%
-      if mus1.TestUtil.isR2024bOrOlder || mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isR2024bOrOlder || mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  % if
       % R2025a or newer
-      source = mus1.FileUtil.getFileFullPath("mus1.TestUtil.TestResultAppMain");
+      source = mus2.FileUtil.getFileFullPath("mus2.TestUtil.TestResultAppMain");
       destination = fullfile(pwd, "screenshot-TestResultAppMain-dark-1.png");
 
-      if not(isfile(destination)) || mus1.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
-        app = mus1.TestUtil.TestResultAppMain;  % !screenshot-target
+      if not(isfile(destination)) || mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
+        app = mus2.TestUtil.TestResultAppMain;  % !screenshot-target
         app.Window.MainFigure.Theme = "dark";
-        result_file_1 = mus1.SearchUtil.searchFiles("sample-test-result-TestResultAppMain-1.xml");
+        result_file_1 = mus2.SearchUtil.searchFiles("sample-test-result-TestResultAppMain-1.xml");
         app.TestResultFileDropDownUI.Items = result_file_1;
         app.TestResultFileDropDownUI.Value = result_file_1;
         drawnow
@@ -73,19 +73,19 @@ classdef uiUptodateTest_TestResultAppMain < matlab.uitest.TestCase
         disp("Screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus1.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
+      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
       verifyTrue(testcase, destination_is_newer)
     end  % function
 
     function app_screenshot_light_1(testcase)
       %%
-      if mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  % if
-      source = mus1.FileUtil.getFileFullPath("mus1.TestUtil.TestResultAppMain");
+      source = mus2.FileUtil.getFileFullPath("mus2.TestUtil.TestResultAppMain");
       if isMATLABReleaseOlderThan("R2025a")
         % R2024b
         destination = fullfile(pwd, "screenshot-TestResultAppMain-24b-1.png");
@@ -94,10 +94,10 @@ classdef uiUptodateTest_TestResultAppMain < matlab.uitest.TestCase
         destination = fullfile(pwd, "screenshot-TestResultAppMain-light-1.png");
       end  % if
 
-      if not(isfile(destination)) || mus1.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
-        app = mus1.TestUtil.TestResultAppMain;  % !screenshot-target
+      if not(isfile(destination)) || mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
+        app = mus2.TestUtil.TestResultAppMain;  % !screenshot-target
         app.Window.MainFigure.Theme = "light";
-        result_file_1 = mus1.SearchUtil.searchFiles("sample-test-result-TestResultAppMain-1.xml");
+        result_file_1 = mus2.SearchUtil.searchFiles("sample-test-result-TestResultAppMain-1.xml");
         app.TestResultFileDropDownUI.Items = result_file_1;
         app.TestResultFileDropDownUI.Value = result_file_1;
         drawnow
@@ -106,7 +106,7 @@ classdef uiUptodateTest_TestResultAppMain < matlab.uitest.TestCase
         disp("Screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus1.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
+      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
       verifyTrue(testcase, destination_is_newer)
     end  % function
 

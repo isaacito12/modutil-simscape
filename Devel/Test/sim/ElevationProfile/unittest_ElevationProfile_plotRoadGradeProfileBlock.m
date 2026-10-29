@@ -46,7 +46,7 @@ classdef unittest_ElevationProfile_plotRoadGradeProfileBlock < matlab.unittest.T
     function test_figure(testcase)
       %%
       % A figure with the elevation and road grade plots, titled with the block path.
-      fig = mus1.sim.ElevationProfile.plotRoadGradeProfileBlock(testcase.BlockPath);
+      fig = mus2.sim.ElevationProfile.plotRoadGradeProfileBlock(testcase.BlockPath);
       verifyClass(testcase, fig, "matlab.ui.Figure")
       verifyNumElements(testcase, findobj(fig, Type="axes"), 2)
       verifyNumElements(testcase, findobj(fig, Type="scatter"), 1)
@@ -56,14 +56,14 @@ classdef unittest_ElevationProfile_plotRoadGradeProfileBlock < matlab.unittest.T
 
     function test_noBaseData(testcase)
       %%
-      fig = mus1.sim.ElevationProfile.plotRoadGradeProfileBlock(testcase.BlockPath, PlotBaseData=false);
+      fig = mus2.sim.ElevationProfile.plotRoadGradeProfileBlock(testcase.BlockPath, PlotBaseData=false);
       verifyEmpty(testcase, findobj(fig, Type="scatter"))
     end  % function
 
     function errorcase_emptyBlockPath(testcase)
       %%
       verifyError(testcase, ...
-        @() mus1.sim.ElevationProfile.plotRoadGradeProfileBlock(""), ...
+        @() mus2.sim.ElevationProfile.plotRoadGradeProfileBlock(""), ...
         "plotRoadGradeProfileBlock:InvalidBlockPath")
     end  % function
 

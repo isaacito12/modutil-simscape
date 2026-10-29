@@ -38,7 +38,7 @@ classdef unittest_evalMFile < matlab.unittest.TestCase
     function Test_error_1(testcase)
       verifyError(testcase, @() test_target, "MATLAB:minrhs")
       function test_target
-        mus1.FileUtil.evalMFile
+        mus2.FileUtil.evalMFile
       end  % nested function
     end  % function
 
@@ -47,20 +47,20 @@ classdef unittest_evalMFile < matlab.unittest.TestCase
       function test_target
         % Create a file path, but do not save it.
         tempfile_fullpath = tempname(pwd) + ".txt";
-        mus1.FileUtil.evalMFile(tempfile_fullpath)
+        mus2.FileUtil.evalMFile(tempfile_fullpath)
       end  % nested function
     end  % function
 
     function PassingTest_1(~)
       target_file = "sampleScript_evalMFile";
       assert(not(isempty(which(target_file))))
-      mus1.FileUtil.evalMFile(target_file);
+      mus2.FileUtil.evalMFile(target_file);
     end  % function
 
     function PassingTest_2(~)
       target_file = "sampleScript_evalMFile";
       assert(not(isempty(which(target_file))))
-      mus1.FileUtil.evalMFile(target_file, DisplayMessage=true);
+      mus2.FileUtil.evalMFile(target_file, DisplayMessage=true);
     end  % function
 
   end  % methods

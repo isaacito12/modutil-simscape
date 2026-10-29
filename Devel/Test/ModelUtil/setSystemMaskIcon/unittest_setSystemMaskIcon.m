@@ -32,9 +32,9 @@ classdef unittest_setSystemMaskIcon < matlab.unittest.TestCase
 
     function PassingTest_1(~)
 
-      created_refsub_name = mus1.ModelUtil.setSystemMaskIcon;  % !test-target
+      created_refsub_name = mus2.ModelUtil.setSystemMaskIcon;  % !test-target
 
-      delete(mus1.FileUtil.getFileFullPath(created_refsub_name));
+      delete(mus2.FileUtil.getFileFullPath(created_refsub_name));
       disp("Created and deleted: " + created_refsub_name)
     end  % function
 

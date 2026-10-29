@@ -15,14 +15,14 @@ if not(isMATLABReleaseOlderThan("R2025a"))
   main_figure.Theme = "dark";
 end  % if
 
-v_container = mus1.AppUtil.VerticalContainer(main_figure);
+v_container = mus2.AppUtil.VerticalContainer(main_figure);
 
 % -----------------------------------------------------------------------------
 % !test-target
 
 v_layout = addVerticalGridLayout(v_container);
 
-physval_ui_1 = mus1.AppUtil.Component.PhysicalValueWithUnitDropDown(v_layout);
+physval_ui_1 = mus2.AppUtil.Component.PhysicalValueWithUnitDropDown(v_layout);
 physval_ui_1.NameText = "Parameter 1";
 physval_ui_1.UnitItems = ["s", "min"];
 physval_ui_1.UnitChangedCallback = @() disp("Parameter 1: Unit changed: " + physval_ui_1.UnitText);
@@ -32,7 +32,7 @@ physval_ui_1.UnitChangedCallback = @() disp("Parameter 1: Unit changed: " + phys
 
 v_layout = addVerticalGridLayout(v_container);
 
-physval_ui_2 = mus1.AppUtil.Component.PhysicalValueWithUnitDropDown(v_layout);
+physval_ui_2 = mus2.AppUtil.Component.PhysicalValueWithUnitDropDown(v_layout);
 physval_ui_2.NameText = "Parameter 2";
 physval_ui_2.UnitItems = ["m/s", "km/min"];
 physval_ui_2.UnitChangedCallback = @() disp("Parameter 2: Unit changed: " + physval_ui_2.UnitText);

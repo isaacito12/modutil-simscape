@@ -54,12 +54,12 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
 
     function PassingTest_1(~)
       % Just create an object.
-      mus1.CodeUtil.PhysicalValue;
+      mus2.CodeUtil.PhysicalValue;
     end  % function
 
     function Test_Default_1(testcase)
       % Creating a default PhysicalValue object does not initialize the internal states.
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
       verifyFalse(testcase, physval.initialized)
     end  % function
 
@@ -68,26 +68,26 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
 
     function set_SimscapeValue_Initialization_1(testcase)
       % Assigning a simscape.Value object to SimscapeValue must initialize the physval's states.
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
       verifyFalse(testcase, physval.initialized)
       physval.SimscapeValue = simscape.Value(2);  % !test-target
       verifyTrue(testcase, physval.initialized)
     end  % function
 
     function set_SimscapeValue_PassingTest_1(~)
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
       physval.SimscapeValue = simscape.Value([2 4 6]);
       physval.SimscapeValue = simscape.Value(ones(3,3));
     end  % function
 
     function set_SimscapeValue_PassingTest_2(~)
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
       physval.SimscapeValue = simscape.Value(2, "m/s");
       physval.SimscapeValue = simscape.Value(-34, "mph");
     end  % function
 
     function set_SimscapeValue_Error_1(testcase)
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
       physval.SimscapeValue = simscape.Value(2, "g");
       verifyError(testcase, @test_target, "PhysicalValue:set_SimscapeValue:UnitIsNotCommensurate")
       function test_target
@@ -97,7 +97,7 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
     end  % function
 
     function set_SimscapeValue_Error_2(testcase)
-      physval = mus1.CodeUtil.PhysicalValue(UnitAlias="\%");
+      physval = mus2.CodeUtil.PhysicalValue(UnitAlias="\%");
       verifyError(testcase, @test_target, "PhysicalValue:set_SimscapeValue:UnitIsNotCompatibleWithAlias")
       function test_target
         % Use unit which is not "1".
@@ -109,14 +109,14 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
     % Test get.SimscapeValue.
 
     function get_SimscapeValue_Test_1(testcase)
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
       physval.SimscapeValue = simscape.Value([2 4 6]);
       actual = physval.SimscapeValue;
       verifyEqual(testcase, actual, simscape.Value([2 4 6]))
     end  % function
 
     function get_SimscapeValue_Test_2(testcase)
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
       % Get SimscapeValue when physval is not initialized.
       actual = physval.SimscapeValue;
       verifyEqual(testcase, actual, simscape.Value(nan))
@@ -129,14 +129,14 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
 
     function set_ValueText_initialization_1(testcase)
       % Specifying ValueText must initialize the object.
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
       verifyFalse(testcase, physval.initialized)
       physval.ValueText = "3.1";
       verifyTrue(testcase, physval.initialized)
     end  % function
 
     function set_ValueText_test_1(testcase)
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
 
       physval.ValueText = "-sqrt(4)";
       % Directly get current_simscape_value to avoid any side effects.
@@ -157,7 +157,7 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
     end  % function
 
     function set_ValueText_test_2(testcase)
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
 
       physval.ValueText = "simscape.Value(-0.1)";
       % Directly get current_simscape_value to avoid any side effects.
@@ -173,7 +173,7 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
     end  % function
 
     function set_ValueText_test_3(testcase)
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
 
       physval.ValueText = "simscape.Value(4, ""N*m"")";
       % Directly get current_simscape_value to avoid any side effects.
@@ -190,7 +190,7 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
 
     function set_ValueText_constructor_1(testcase)
       % Use constructor options.
-      physval = mus1.CodeUtil.PhysicalValue(ValueText="simscape.Value(4, ""N*m"")");
+      physval = mus2.CodeUtil.PhysicalValue(ValueText="simscape.Value(4, ""N*m"")");
       % Directly get current_simscape_value to avoid any side effects.
       sscval = physval.current_simscape_value;
       verifyEqual(testcase, value(sscval), 4)
@@ -198,7 +198,7 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
     end  % function
 
     function set_ValueText_error_1(testcase)
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
       physval.ValueText = "simscape.Value(2, ""g"")";
       verifyError(testcase, @test_target, "PhysicalValue:processValueText:UnitIsNotCommensurate")
       function test_target
@@ -212,20 +212,20 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
 
     function set_UnitText_Initialization_1(testcase)
       % Specifying UnitText initializes the object.
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
       verifyFalse(testcase, physval.initialized)
       physval.UnitText = "N";
       verifyTrue(testcase, physval.initialized)
     end  % function
 
     function set_UnitText_PassingTest_1(~)
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
       physval.UnitText = "m";
       physval.UnitText = "in";
     end  % function
 
     function set_UnitText_ErrorTest_1(testcase)
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
       verifyError(testcase, @test_target, "PhysicalValue:set_UnitText:InvalidUnit")
       function test_target
         % Specify a text which is invalid for simscape.Unit.
@@ -234,7 +234,7 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
     end  % function
 
     function set_UnitText_ErrorTest_2(testcase)
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
       physval.UnitText = "g";
       verifyError(testcase, @test_target, "PhysicalValue:set_UnitText:UnitIsNotCommensurate")
       function test_target
@@ -251,70 +251,70 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
     % The Reporting property in the PhysicalValue class must be set to "on" to see the reporting.
 
     function constructor_1_ok(testcase)
-      physval = mus1.CodeUtil.PhysicalValue(UnitText="", UnitAlias="", ValueText="");
+      physval = mus2.CodeUtil.PhysicalValue(UnitText="", UnitAlias="", ValueText="");
       verifyFalse(testcase, physval.initialized)
     end  % function
 
     function constructor_2_1_error(testcase)
       verifyError(testcase, @test_target, "PhysicalValue:PhysicalValue:InvalidUnitTextForUnitAlias")
       function test_target
-        mus1.CodeUtil.PhysicalValue(UnitText="s", UnitAlias="\%", ValueText="3");
+        mus2.CodeUtil.PhysicalValue(UnitText="s", UnitAlias="\%", ValueText="3");
       end  % function
     end  % function
 
     function constructor_2_2_ok(testcase)
-      physval = mus1.CodeUtil.PhysicalValue(UnitText="1", UnitAlias="\%", ValueText="");
+      physval = mus2.CodeUtil.PhysicalValue(UnitText="1", UnitAlias="\%", ValueText="");
       verifyTrue(testcase, physval.initialized)
     end  % function
 
     function constructor_2_3_error(testcase)
       verifyError(testcase, @test_target, "PhysicalValue:processValueText:InvalidValueText")
       function test_target
-        mus1.CodeUtil.PhysicalValue(UnitText="1", UnitAlias="\%", ValueText="dummy");
+        mus2.CodeUtil.PhysicalValue(UnitText="1", UnitAlias="\%", ValueText="dummy");
       end  % function
     end  % function
 
     function constructor_2_4_ok(testcase)
-      physval = mus1.CodeUtil.PhysicalValue(UnitText="1", UnitAlias="\%", ValueText="5");
+      physval = mus2.CodeUtil.PhysicalValue(UnitText="1", UnitAlias="\%", ValueText="5");
       verifyTrue(testcase, physval.initialized)
     end  % function
 
     function constructor_3_ok(testcase)
-      physval = mus1.CodeUtil.PhysicalValue(UnitText="s", UnitAlias="", ValueText="");
+      physval = mus2.CodeUtil.PhysicalValue(UnitText="s", UnitAlias="", ValueText="");
       verifyTrue(testcase, physval.initialized)
     end  % function
 
     function constructor_4_ok(testcase)
-      physval = mus1.CodeUtil.PhysicalValue(UnitText="", UnitAlias="\%", ValueText="");
+      physval = mus2.CodeUtil.PhysicalValue(UnitText="", UnitAlias="\%", ValueText="");
       verifyTrue(testcase, physval.initialized)
     end  % function
 
     function constructor_5_ok(testcase)
-      physval = mus1.CodeUtil.PhysicalValue(UnitText="", UnitAlias="", ValueText="simscape.Value(-2.1, ""N"")");
+      physval = mus2.CodeUtil.PhysicalValue(UnitText="", UnitAlias="", ValueText="simscape.Value(-2.1, ""N"")");
       verifyTrue(testcase, physval.initialized)
     end  % function
 
     function constructor_6_1_error(testcase)
       verifyError(testcase, @test_target, "PhysicalValue:processValueText:InvalidValueText")
       function test_target
-        mus1.CodeUtil.PhysicalValue(UnitText="1", UnitAlias="", ValueText="dummy");
+        mus2.CodeUtil.PhysicalValue(UnitText="1", UnitAlias="", ValueText="dummy");
       end  % function
     end  % function
 
     function constructor_6_2_ok(testcase)
-      physval = mus1.CodeUtil.PhysicalValue(UnitText="1", UnitAlias="", ValueText="simscape.Value(-2.1, ""1"")");
+      physval = mus2.CodeUtil.PhysicalValue(UnitText="1", UnitAlias="", ValueText="simscape.Value(-2.1, ""1"")");
       verifyTrue(testcase, physval.initialized)
     end  % function
 
     function constructor_7_1_error(testcase)
       verifyError(testcase, @test_target, "PhysicalValue:processValueText:InvalidValueText")
       function test_target
-        mus1.CodeUtil.PhysicalValue(UnitText="", UnitAlias="\%", ValueText="dummy");
+        mus2.CodeUtil.PhysicalValue(UnitText="", UnitAlias="\%", ValueText="dummy");
       end  % function
     end  % function
 
     function constructor_7_2_ok(testcase)
-      physval = mus1.CodeUtil.PhysicalValue(UnitText="", UnitAlias="\%", ValueText="simscape.Value(-2.1, ""1"")");
+      physval = mus2.CodeUtil.PhysicalValue(UnitText="", UnitAlias="\%", ValueText="simscape.Value(-2.1, ""1"")");
       verifyTrue(testcase, physval.initialized)
     end  % function
 
@@ -325,14 +325,14 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
     % For example, ValueText="1 : 2 : 5" is evaluated to [1, 3, 5] internally.
 
     function get_ValueText_Test_1(testcase)
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
       physval.ValueText = "[2, 3]";
       actual = physval.ValueText;
       verifyEqual(testcase, actual, "[2, 3]")
     end  % function
 
     function get_ValueText_Test_2(testcase)
-      physval = mus1.CodeUtil.PhysicalValue(ValueText="1 : 2 : 5");
+      physval = mus2.CodeUtil.PhysicalValue(ValueText="1 : 2 : 5");
       actual = physval.ValueText;
       verifyEqual(testcase, actual, "1 : 2 : 5")
     end  % function
@@ -341,14 +341,14 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
     % Test get.UnitText
 
     function get_UnitText_Test_1(testcase)
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
       physval.ValueText = "[3, 4, 5]";
       actual = physval.UnitText;
       verifyEqual(testcase, actual, "1")
     end  % function
 
     function get_UnitText_Test_2(testcase)
-      physval = mus1.CodeUtil.PhysicalValue(UnitText="N*m");
+      physval = mus2.CodeUtil.PhysicalValue(UnitText="N*m");
       physval.ValueText = "[3, 4, 5]";
       actual = physval.UnitText;
       verifyEqual(testcase, actual, "N*m")
@@ -358,7 +358,7 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
     % Test set.UnitAlias
 
     function set_UnitAlias_Test_1(testcase)
-      physval = mus1.CodeUtil.PhysicalValue;
+      physval = mus2.CodeUtil.PhysicalValue;
       physval.UnitAlias = "alias";
       % Access current_unit_alias to avoid triggering get.UnitAlias.
       actual = physval.current_unit_alias;
@@ -366,14 +366,14 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
     end  % function
 
     function set_UnitAlias_Test_2(testcase)
-      physval = mus1.CodeUtil.PhysicalValue(UnitAlias="\%");
+      physval = mus2.CodeUtil.PhysicalValue(UnitAlias="\%");
       % Access current_unit_alias to avoid triggering get.UnitAlias.
       actual = physval.current_unit_alias;
       verifyEqual(testcase, actual, "\%")
     end  % function
 
     function Test_UnitAlias_3(testcase)
-      x = mus1.CodeUtil.PhysicalValue(UnitText="m");
+      x = mus2.CodeUtil.PhysicalValue(UnitText="m");
       verifyError(testcase, @test_target, "PhysicalValue:set_UnitAlias:UnitAliasIsNotAllowed")
       function test_target()
         % If unit is defined and is not "1", alias is not allowed.
@@ -385,7 +385,7 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
     % Test get.UnitAlias
 
     function get_UnitAlias_Test_1(testcase)
-      physval = mus1.CodeUtil.PhysicalValue(UnitAlias="\%");
+      physval = mus2.CodeUtil.PhysicalValue(UnitAlias="\%");
       % This triggers get.UnitAlias.
       actual = physval.UnitAlias;  % !test-target
       verifyEqual(testcase, actual, "\%")
@@ -396,7 +396,7 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
 
     function EventListner_1(testcase)
       % Test ValueText with an event listener.
-      x = mus1.CodeUtil.PhysicalValue(UnitText="1");
+      x = mus2.CodeUtil.PhysicalValue(UnitText="1");
 
       k = 1;
 
@@ -425,7 +425,7 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
       % The ValueText refers to a base workspace variable.
       % The variable is a simscape.Value object.
       % The unit is commensurate with the specified UnitText property.
-      x = mus1.CodeUtil.PhysicalValue(UnitText="m/s");
+      x = mus2.CodeUtil.PhysicalValue(UnitText="m/s");
       assignin("base", "v", simscape.Value(5, "mph"))
       x.ValueText = "v";
       y = x.SimscapeValue;  % !test-target
@@ -434,7 +434,7 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
 
     function BaseWorkspace_2(testcase)
       % Specify a wrong unit.
-      x = mus1.CodeUtil.PhysicalValue(UnitText="m/s");
+      x = mus2.CodeUtil.PhysicalValue(UnitText="m/s");
       assignin("base", "v", simscape.Value(5, "kg"))
       verifyError(testcase, @test_target, "PhysicalValue:processValueText:UnitIsNotCommensurate")
       function test_target
@@ -447,11 +447,11 @@ classdef unittest_PhysicalValue < matlab.unittest.TestCase
       % c is derived from a and b.
       % a and b refer to variables in the base workspace.
 
-      pv_a = mus1.CodeUtil.PhysicalValue(ValueText="1", UnitText="mm");
-      pv_b = mus1.CodeUtil.PhysicalValue(ValueText="1", UnitText="cm");
+      pv_a = mus2.CodeUtil.PhysicalValue(ValueText="1", UnitText="mm");
+      pv_b = mus2.CodeUtil.PhysicalValue(ValueText="1", UnitText="cm");
 
       % Derived
-      pv_c = mus1.CodeUtil.PhysicalValue(UnitText="m^2");
+      pv_c = mus2.CodeUtil.PhysicalValue(UnitText="m^2");
 
       addlistener(pv_a, "ValueText", "PostSet", @(src,evt) update_c_value(pv_a,pv_b,pv_c));
       addlistener(pv_a, "UnitText", "PostSet", @(src,evt) update_c_value(pv_a,pv_b,pv_c));

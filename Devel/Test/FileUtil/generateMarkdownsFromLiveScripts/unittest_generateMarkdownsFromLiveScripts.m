@@ -38,14 +38,14 @@ classdef unittest_generateMarkdownsFromLiveScripts < matlab.unittest.TestCase
     function Test_error_1(testcase)
       verifyError(testcase, @() test_target, "MATLAB:minrhs")
       function test_target
-        mus1.FileUtil.generateMarkdownsFromLiveScripts
+        mus2.FileUtil.generateMarkdownsFromLiveScripts
       end  % nested function
     end  % function
 
     function Test_error_2(testcase)
       verifyError(testcase, @() test_target, "isLiveScript:NotFile")
       function test_target
-        mus1.FileUtil.generateMarkdownsFromLiveScripts("")
+        mus2.FileUtil.generateMarkdownsFromLiveScripts("")
       end  % nested function
     end  % function
 
@@ -60,7 +60,7 @@ classdef unittest_generateMarkdownsFromLiveScripts < matlab.unittest.TestCase
       target_fullpath_1 = string(which(target_file_1));
       verifyTrue(testcase, not(isempty(target_fullpath_1)))
 
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         target_file_2 = "sampleScript_generateMarkdownsFromLiveScripts_3";
       else
         % R2025a or newer
@@ -72,7 +72,7 @@ classdef unittest_generateMarkdownsFromLiveScripts < matlab.unittest.TestCase
       % This creates "markdown" folder and move generated files in there.
       % The newly created folder is not deleted after this test
       % so that it can be inspected later.
-      tf = mus1.FileUtil.generateMarkdownsFromLiveScripts([target_fullpath_1, target_fullpath_2]);
+      tf = mus2.FileUtil.generateMarkdownsFromLiveScripts([target_fullpath_1, target_fullpath_2]);
 
       verifyTrue(testcase, numel(tf) == 2)
       verifyTrue(testcase, all(tf))

@@ -5,19 +5,19 @@ BaseRoadGradePercent = [ 0 0 0, 10 10 10, 0 0 0, -5 -5 -5, 0 0 0 ];
 InterpolationMethod = "smooth";
 InterpolationInterval = 0.2;
 %[text] Create elevation profiles using different values for the left elevation parameter. Watch the y-axis range.
-result = mus1.sim.ElevationProfile.rawbuildElevationProfile( ...
+result = mus2.sim.ElevationProfile.rawbuildElevationProfile( ...
   BaseHorizontalDistance, BaseRoadGradePercent, InterpolationMethod, ...
   0, ... !validation-target: left elevation
   InterpolationInterval );
-fig = mus1.sim.ElevationProfile.plotProfile( DataSource = "direct", Show = "elevation", ... %[output:0ac9c441]
+fig = mus2.sim.ElevationProfile.plotProfile( DataSource = "direct", Show = "elevation", ... %[output:0ac9c441]
   BaseHorizontalDistance = BaseHorizontalDistance, BaseGradePercent = BaseRoadGradePercent, ... %[output:0ac9c441]
   RefinedHorizontalDistance = result.x, RefinedGradePercent = result.grade, RefinedElevation = result.z ); %[output:0ac9c441]
 fig.Position(4) = 200; %[output:0ac9c441]
-result = mus1.sim.ElevationProfile.rawbuildElevationProfile( ...
+result = mus2.sim.ElevationProfile.rawbuildElevationProfile( ...
   BaseHorizontalDistance, BaseRoadGradePercent, InterpolationMethod, ...
   5, ... !validation-target: left elevation
   InterpolationInterval );
-fig = mus1.sim.ElevationProfile.plotProfile( DataSource = "direct", Show = "elevation", ... %[output:9fb4769f]
+fig = mus2.sim.ElevationProfile.plotProfile( DataSource = "direct", Show = "elevation", ... %[output:9fb4769f]
   BaseHorizontalDistance = BaseHorizontalDistance, BaseGradePercent = BaseRoadGradePercent, ... %[output:9fb4769f]
   RefinedHorizontalDistance = result.x, RefinedGradePercent = result.grade, RefinedElevation = result.z ); %[output:9fb4769f]
 fig.Position(4) = 200; %[output:9fb4769f]

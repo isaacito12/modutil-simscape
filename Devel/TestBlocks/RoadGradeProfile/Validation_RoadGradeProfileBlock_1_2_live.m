@@ -53,7 +53,7 @@ varnames = [
 ];
 
 for k = 1 : numel(varnames) %[output:group:0731d7a2]
-  mus1.SignalUtil.plotTimedData(TimedData=result, SignalName=varnames(k), FigureHeight=150); %[output:687d26ff] %[output:1cd676ff] %[output:9165ffee] %[output:7a08268b] %[output:21f3b6ec]
+  mus2.SignalUtil.plotTimedData(TimedData=result, SignalName=varnames(k), FigureHeight=150); %[output:687d26ff] %[output:1cd676ff] %[output:9165ffee] %[output:7a08268b] %[output:21f3b6ec]
 end  % for %[output:group:0731d7a2]
 %[text] 
 %[text] *Copyright 2026 The MathWorks, Inc.*

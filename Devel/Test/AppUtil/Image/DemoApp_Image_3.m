@@ -10,19 +10,19 @@ main_figure = uifigure(Visible="off");
 main_figure.Position(3) = 400;  % width
 main_figure.Position(4) = 100;  % height
 
-v_container = mus1.AppUtil.VerticalContainer(main_figure);
+v_container = mus2.AppUtil.VerticalContainer(main_figure);
 
 % -----------------------------------------------------------------------------
 v_layout = addVerticalGridLayout(v_container);
-h_container = mus1.AppUtil.HorizontalContainer(v_layout);
+h_container = mus2.AppUtil.HorizontalContainer(v_layout);
 
 h_layout = addHorizontalGridLayout(h_container, Width="fit");
-label_ui = mus1.AppUtil.Component.Label(h_layout);
+label_ui = mus2.AppUtil.Component.Label(h_layout);
 label_ui.MainFigure = main_figure;
 label_ui.Text = "Demo app for the Image component";
 
 h_layout = addHorizontalGridLayout(h_container, width=34);
-image_ui_1 = mus1.AppUtil.Graphics.Image(h_layout);  % !demo-target
+image_ui_1 = mus2.AppUtil.Graphics.Image(h_layout);  % !demo-target
 image_ui_1.MainFigure = main_figure;
 image_ui_1.MainImage.Tooltip = "Click the icon to copy a sample text to clipboard";
 image_ui_1.ImageClickedCallback = @() clipboard("copy", "Copied: " + label_ui.Text);

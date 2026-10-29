@@ -55,7 +55,7 @@ classdef uiTest_TestUtil < matlab.uitest.TestCase
     %% Passing tests
 
     function PassingTest_1(~)
-      result_file = mus1.SearchUtil.searchFiles("sample-test-result-TestUtil.xml");
+      result_file = mus2.SearchUtil.searchFiles("sample-test-result-TestUtil.xml");
       disp("Using this test result file: " + result_file)
       TestResultApp(result_file);  % !test-target
     end  % function

@@ -6,10 +6,10 @@ LeftElevation = 0;
 InterpolationInterval = 0.2;
 
 % !validation-target
-result = mus1.sim.ElevationProfile.rawbuildElevationProfile( ...
+result = mus2.sim.ElevationProfile.rawbuildElevationProfile( ...
   BaseHorizontalDistance, BaseRoadGradePercent, InterpolationMethod, LeftElevation, InterpolationInterval );
 
-mus1.sim.ElevationProfile.plotProfile( ... %[output:group:4417882c] %[output:5735b0aa]
+mus2.sim.ElevationProfile.plotProfile( ... %[output:group:4417882c] %[output:5735b0aa]
   DataSource = "direct", ... %[output:5735b0aa]
   BaseHorizontalDistance = BaseHorizontalDistance, ... %[output:5735b0aa]
   BaseGradePercent = BaseRoadGradePercent, ... %[output:5735b0aa]

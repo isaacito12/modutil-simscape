@@ -26,20 +26,20 @@ classdef unittest_isVariableNameOrFieldPath < matlab.unittest.TestCase
   methods (Test)
 
     function test_validName(testcase, ValidName)
-      verifyTrue(testcase, mus1.CodeUtil.isVariableNameOrFieldPath(ValidName))
+      verifyTrue(testcase, mus2.CodeUtil.isVariableNameOrFieldPath(ValidName))
     end  % function
 
     function test_invalidName(testcase, InvalidName)
-      verifyFalse(testcase, mus1.CodeUtil.isVariableNameOrFieldPath(InvalidName))
+      verifyFalse(testcase, mus2.CodeUtil.isVariableNameOrFieldPath(InvalidName))
     end  % function
 
     function test_notText(testcase, NotText)
-      verifyFalse(testcase, mus1.CodeUtil.isVariableNameOrFieldPath(NotText))
+      verifyFalse(testcase, mus2.CodeUtil.isVariableNameOrFieldPath(NotText))
     end  % function
 
     function test_returnsLogicalScalar(testcase)
-      verifyClass(testcase, mus1.CodeUtil.isVariableNameOrFieldPath("a"), "logical")
-      verifySize(testcase, mus1.CodeUtil.isVariableNameOrFieldPath("a"), [1 1])
+      verifyClass(testcase, mus2.CodeUtil.isVariableNameOrFieldPath("a"), "logical")
+      verifySize(testcase, mus2.CodeUtil.isVariableNameOrFieldPath("a"), [1 1])
     end  % function
 
   end  % methods

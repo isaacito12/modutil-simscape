@@ -8,7 +8,7 @@
 % This script creates a variable of RotationalFrictionTorqueAppParameters, which
 % provides predefined fields for the app parameters and tab-completion for edit.
 % The app can also read these fields with the "Get" button all at once.
-Params.Friction2 = mus1.app.RotationalFrictionTorque.RotationalFrictionTorqueAppParameters;
+Params.Friction2 = mus2.app.RotationalFrictionTorque.RotationalFrictionTorqueAppParameters;
 
 Params.Friction2.BreakawayTorque = simscape.Value(400, "lbf*in");
 Params.Friction2.BreakawayVelocity = simscape.Value(10, "rpm");

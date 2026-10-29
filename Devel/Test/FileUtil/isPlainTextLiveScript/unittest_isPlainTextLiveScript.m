@@ -38,14 +38,14 @@ classdef unittest_isPlainTextLiveScript < matlab.unittest.TestCase
     function PassingTest_1(testcase)
       verifyError(testcase, @() test_target, "MATLAB:minrhs")
       function test_target
-        mus1.FileUtil.isPlainTextLiveScript  % !test-target
+        mus2.FileUtil.isPlainTextLiveScript  % !test-target
       end  % nested function
     end  % function
 
     function PassingTest_2(testcase)
       verifyError(testcase, @() test_target, "isPlainTextLiveScript:FileNotSpecified")
       function test_target
-        mus1.FileUtil.isPlainTextLiveScript("");  % !test-target
+        mus2.FileUtil.isPlainTextLiveScript("");  % !test-target
       end  % nested function
     end  % function
 
@@ -58,7 +58,7 @@ classdef unittest_isPlainTextLiveScript < matlab.unittest.TestCase
 
       if isMATLABReleaseOlderThan("R2025a")
         % R2024b or older
-        mus1.FileUtil.displayTimeAndFileLocation("Skipping this test.");
+        mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.");
 
         return
 
@@ -76,7 +76,7 @@ classdef unittest_isPlainTextLiveScript < matlab.unittest.TestCase
       % Just in case.
       verifyTrue(testcase, isrow(mfiles))
 
-      true_or_false = mus1.FileUtil.isPlainTextLiveScript(mfiles);  % !test-target
+      true_or_false = mus2.FileUtil.isPlainTextLiveScript(mfiles);  % !test-target
       verifyTrue(testcase, isrow(true_or_false))
 
     end  % function
@@ -88,7 +88,7 @@ classdef unittest_isPlainTextLiveScript < matlab.unittest.TestCase
 
       if isMATLABReleaseOlderThan("R2025a")
         % R2024b or older
-        mus1.FileUtil.displayTimeAndFileLocation("Skipping this test.");
+        mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.");
 
         return
 
@@ -106,7 +106,7 @@ classdef unittest_isPlainTextLiveScript < matlab.unittest.TestCase
       % Just in case.
       verifyTrue(testcase, iscolumn(mfiles))
 
-      true_or_false = mus1.FileUtil.isPlainTextLiveScript(mfiles);  % !test-target
+      true_or_false = mus2.FileUtil.isPlainTextLiveScript(mfiles);  % !test-target
       verifyTrue(testcase, iscolumn(true_or_false))
 
     end  % function
@@ -118,7 +118,7 @@ classdef unittest_isPlainTextLiveScript < matlab.unittest.TestCase
 
       if isMATLABReleaseOlderThan("R2025a")
         % R2024b or older
-        mus1.FileUtil.displayTimeAndFileLocation("Skipping this test.");
+        mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.");
 
         return
 
@@ -133,7 +133,7 @@ classdef unittest_isPlainTextLiveScript < matlab.unittest.TestCase
 
       mfiles = paths(collection);
 
-      true_or_false = mus1.FileUtil.isPlainTextLiveScript(mfiles);  % !test-target
+      true_or_false = mus2.FileUtil.isPlainTextLiveScript(mfiles);  % !test-target
 
       expected = endsWith(mfiles, "3.m");
       verifyTrue(testcase, all(true_or_false == expected));
@@ -145,7 +145,7 @@ classdef unittest_isPlainTextLiveScript < matlab.unittest.TestCase
 
       if isMATLABReleaseOlderThan("R2025a")
         % R2024b or older
-        mus1.FileUtil.displayTimeAndFileLocation("Skipping this test.");
+        mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.");
 
         return
 
@@ -155,7 +155,7 @@ classdef unittest_isPlainTextLiveScript < matlab.unittest.TestCase
       verifyTrue(testcase, not(isempty(collection)))
 
       mfiles = paths(collection)';
-      result= mus1.FileUtil.isPlainTextLiveScript(mfiles);  % !test-target
+      result= mus2.FileUtil.isPlainTextLiveScript(mfiles);  % !test-target
       verifyEqual(testcase, result, logical([0 1 0 1 0 1 0 1]'))
     end  % function
 

@@ -36,34 +36,34 @@ classdef unittest_searchText < matlab.unittest.TestCase
     % Check that models, scripts, functions, and classes run right out of the box.
 
     function PassingTest_1(~)
-      mus1.SearchUtil.searchText("Copyright", FileTypes="*.m");
+      mus2.SearchUtil.searchText("Copyright", FileTypes="*.m");
     end  % function
 
     function Error_1(testcase)
       verifyError(testcase, @test_target, "MATLAB:minrhs")
       function test_target()
-        mus1.SearchUtil.searchText;  % !test-target
+        mus2.SearchUtil.searchText;  % !test-target
       end  % function
     end  % function
 
     function Error_2(testcase)
       verifyError(testcase, @test_target, "TextSearcher:InvalidFileTypes")
       function test_target()
-        mus1.SearchUtil.searchText("")  % !test-target
+        mus2.SearchUtil.searchText("")  % !test-target
       end  % function
     end  % function
 
     function Error_3(testcase)
       verifyError(testcase, @test_target, "TextSearcher:InvalidFileTypes")
       function test_target()
-        mus1.SearchUtil.searchText("", FileType="")  % !test-target
+        mus2.SearchUtil.searchText("", FileType="")  % !test-target
       end  % function
     end  % function
 
     function Error_4(testcase)
       verifyError(testcase, @test_target, "TextSearcher:InvalidFileTypes")
       function test_target()
-        mus1.SearchUtil.searchText("", FileType=["*.m", ""])  % !test-target
+        mus2.SearchUtil.searchText("", FileType=["*.m", ""])  % !test-target
       end  % function
     end  % function
 
@@ -72,7 +72,7 @@ classdef unittest_searchText < matlab.unittest.TestCase
 
     function Test_1(testcase)
       % No matching files.
-      session = mus1.SearchUtil.searchText("", FileType="*.test_extension");
+      session = mus2.SearchUtil.searchText("", FileType="*.test_extension");
       verifyTrue(testcase, isempty(session.Result))
     end  % function
 
@@ -80,14 +80,14 @@ classdef unittest_searchText < matlab.unittest.TestCase
       % Check that the searchText does finds the specifed text pattern assuming
       % that 1) there are files ending with ".m", and
       % 2) text "Copyright" exists in the files.
-      result = mus1.SearchUtil.searchText("Copyright", FileType = "*.m");
+      result = mus2.SearchUtil.searchText("Copyright", FileType = "*.m");
       verifyTrue(testcase, not(isempty(result)))
     end  % function
 
     function Test_3(testcase)
       % Test the MatchWholeWord option.
       % This test must hit only one line in this test unless there really are typo in other files.
-      session = mus1.SearchUtil.searchText(...
+      session = mus2.SearchUtil.searchText(...
         "Copyri", ... This line must be in the search result for testing searchText.
         FileType = "*.m", ...
         MatchWholeWord = true );  % !test-target
@@ -96,7 +96,7 @@ classdef unittest_searchText < matlab.unittest.TestCase
     end  % function
 
     function Test_4(testcase)
-      session = mus1.SearchUtil.searchText(...
+      session = mus2.SearchUtil.searchText(...
         "cOPYRIGHT", ...
         FileType = "*.m", ...
         IgnoreCase = true );  % !test-target
@@ -107,7 +107,7 @@ classdef unittest_searchText < matlab.unittest.TestCase
       % The search must go into subfolders.
       % This test assumes that *.m, *.md, and *.mdl files exist, and they gave
       % the text "Copyright".
-      session = mus1.SearchUtil.searchText(...
+      session = mus2.SearchUtil.searchText(...
         "Copyright", ...
         IgnoreCase = true, ...
         TargetFolder = pwd, ...

@@ -194,7 +194,7 @@ classdef uiTest_DoubleValueUI < matlab.uitest.TestCase
       % ReadOnlyValueText is applied at the first update.
       main_figure = uifigure;
       grid = uigridlayout(main_figure, [1 1]);
-      dvalue_ui = mus1.AppUtil.Component.DoubleValueUI(grid, ReadOnlyValueText=true);
+      dvalue_ui = mus2.AppUtil.Component.DoubleValueUI(grid, ReadOnlyValueText=true);
       drawnow
 
       verifyFalse(testcase, logical(dvalue_ui.ValueTextUI.MainEditField.Editable))
@@ -224,7 +224,7 @@ classdef uiTest_DoubleValueUI < matlab.uitest.TestCase
       % Without a figure, an invalid value text throws an error instead of showing the error icon.
       main_figure = uifigure(Visible="off");
       grid = uigridlayout(main_figure, [1 1]);
-      dvalue_ui = mus1.AppUtil.Component.DoubleValueUI(grid);
+      dvalue_ui = mus2.AppUtil.Component.DoubleValueUI(grid);
       dvalue_ui.Parent = [];
       addTeardown(testcase, @() delete(dvalue_ui))
 

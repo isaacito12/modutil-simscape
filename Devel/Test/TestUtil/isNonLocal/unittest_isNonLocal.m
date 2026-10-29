@@ -40,20 +40,20 @@ classdef unittest_isNonLocal < matlab.unittest.TestCase
     function Test_error_1(testcase)
       verifyError(testcase, @() test_target, "MATLAB:minrhs")
       function test_target
-        mus1.TestUtil.isNonLocal
+        mus2.TestUtil.isNonLocal
       end  % nested function
     end  % function
 
     % Tests
 
     function Test_1(testcase)
-      actual = mus1.TestUtil.isNonLocal("");
+      actual = mus2.TestUtil.isNonLocal("");
       verifyFalse(testcase, actual)
     end  % function
 
     function Test_2(testcase)
       LocalTopFolder = "C:\local";
-      actual = mus1.TestUtil.isNonLocal(LocalTopFolder);
+      actual = mus2.TestUtil.isNonLocal(LocalTopFolder);
       if startsWith(pwd, "C:\local")
         verifyFalse(testcase, actual)
       else
@@ -64,7 +64,7 @@ classdef unittest_isNonLocal < matlab.unittest.TestCase
     function Test_3(testcase)
       % Test a pattern.
       LocalTopFolder = ("dummy1:\dummy2" | "dummy3:\dummy4");
-      actual = mus1.TestUtil.isNonLocal(LocalTopFolder);
+      actual = mus2.TestUtil.isNonLocal(LocalTopFolder);
       verifyTrue(testcase, actual)
     end  % function
 

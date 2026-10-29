@@ -40,25 +40,25 @@ classdef unittest_checkLiveScriptsAndMarkdowns < matlab.unittest.TestCase
     function Test_error_1(testcase)
       verifyError(testcase, @() test_target, "MATLAB:validators:mustBeNonzeroLengthText")
       function test_target
-        mus1.TestUtil.checkLiveScriptsAndMarkdowns("")
+        mus2.TestUtil.checkLiveScriptsAndMarkdowns("")
       end  % nested function
     end  % function
 
     function Test_error_2(testcase)
       verifyError(testcase, @() test_target, "MATLAB:validators:mustBeNonzeroLengthText")
       function test_target
-        mus1.TestUtil.checkLiveScriptsAndMarkdowns(MarkdownFolder="")
+        mus2.TestUtil.checkLiveScriptsAndMarkdowns(MarkdownFolder="")
       end  % nested function
     end  % function
 
     % Passing tests
 
     function PassingTest_1(~)
-      mus1.TestUtil.checkLiveScriptsAndMarkdowns();
+      mus2.TestUtil.checkLiveScriptsAndMarkdowns();
     end  % function
 
     function PassingTest_2(testcase)
-      result = mus1.TestUtil.checkLiveScriptsAndMarkdowns(pwd);
+      result = mus2.TestUtil.checkLiveScriptsAndMarkdowns(pwd);
       if isMATLABReleaseOlderThan("R2025a")
         % R2024b or older do not support Live M files.
         verifyEqual(testcase, result.HasMarkdown, [false; true])
@@ -69,7 +69,7 @@ classdef unittest_checkLiveScriptsAndMarkdowns < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_3(testcase)
-      result = mus1.TestUtil.checkLiveScriptsAndMarkdowns(MarkdownFolder="markdown");
+      result = mus2.TestUtil.checkLiveScriptsAndMarkdowns(MarkdownFolder="markdown");
       if isMATLABReleaseOlderThan("R2025a")
         % R2024b or older do not support Live M files.
         verifyEqual(testcase, result.HasMarkdown, [false; true])

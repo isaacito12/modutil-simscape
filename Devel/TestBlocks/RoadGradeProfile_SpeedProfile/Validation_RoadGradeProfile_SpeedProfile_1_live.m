@@ -6,7 +6,7 @@
 setParams_RoadGradeProfile_SpeedProfile_1
 %[text] ## Speed profile over time
 %[text] `getTimedProfile` computes the same profile as the app. The app's "Set" button writes `TDerived` and `VRefined` to the lookup table block. The app does not change the units of the block, so the block units must match the units of the numbers: s and m/s here.
-timed_profile = mus1.sim.SpeedProfile.getTimedProfile( ...
+timed_profile = mus2.sim.SpeedProfile.getTimedProfile( ...
   HorizontalPosition = SpeedParams.HorizontalPosition, ...
   SpeedProfile = SpeedParams.SpeedProfile, ...
   ZeroSpeedThreshold = SpeedParams.ZeroSpeedThreshold, ...
@@ -15,7 +15,7 @@ timed_profile = mus1.sim.SpeedProfile.getTimedProfile( ...
   StopDuration = SpeedParams.StopDuration);
 end_time = timed_profile.TDerived(end);
 fprintf("End time of the speed profile: %g s\n", end_time) %[output:9357bb85]
-mus1.sim.SpeedProfile.plotTimedProfile( ... %[output:group:372ea275] %[output:92bc0ad2]
+mus2.sim.SpeedProfile.plotTimedProfile( ... %[output:group:372ea275] %[output:92bc0ad2]
   HorizontalPosition = SpeedParams.HorizontalPosition, ... %[output:92bc0ad2]
   SpeedProfile = SpeedParams.SpeedProfile, ... %[output:92bc0ad2]
   MaxStep = SpeedParams.MaxStep, ... %[output:92bc0ad2]
@@ -76,7 +76,7 @@ result.("Expected horizontal position") = cumtrapz(t, V .* cos(atan(grade_pct/10
 result.("Distance along road") = cumtrapz(t, V);
 result.("App position") = interp1(timed_profile.TDerived, timed_profile.XRefined, min(t, end_time), "pchip");
 %[text] The elevation at the simulated horizontal position, from the exact integral of the road grade.
-result.("Expected elevation") = mus1.sim.ElevationProfile.rawintegrateGrade( ...
+result.("Expected elevation") = mus2.sim.ElevationProfile.rawintegrateGrade( ...
   Road.HorizontalPosition, Road.GradePercent, Road.InterpolationMethod, Road.LeftElevation, x')';
 
 fprintf("Speed tracking, max |V - V_ref|: %g m/s\n", max(abs(V - result.("Vehicle speed reference")))) %[output:0ef5356e]
@@ -94,7 +94,7 @@ varnames = [
 ];
 
 for k = 1 : numel(varnames) %[output:group:8a7b2636]
-  mus1.SignalUtil.plotTimedData(TimedData=result, SignalName=varnames(k), FigureHeight=150); %[output:4df996cb] %[output:53ce7a79] %[output:777a95ce] %[output:61599320] %[output:50c847a2]
+  mus2.SignalUtil.plotTimedData(TimedData=result, SignalName=varnames(k), FigureHeight=150); %[output:4df996cb] %[output:53ce7a79] %[output:777a95ce] %[output:61599320] %[output:50c847a2]
 end  % for %[output:group:8a7b2636]
 
 fig = figure; %[output:24a9820c]

@@ -36,7 +36,7 @@ classdef unittest_cleanupCodeText < matlab.unittest.TestCase
     % Check that models, scripts, functions, and classes run right out of the box.
 
     function PassingTest_1(~)
-      mus1.CodeUtil.cleanupCodeText;
+      mus2.CodeUtil.cleanupCodeText;
     end  % function
 
     function PassingTest_2(~)

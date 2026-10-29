@@ -19,7 +19,7 @@ layout.RowSpacing = 0;
 
 %%
 
-window_header_ui = mus1.AppUtil.Component.WindowHeader(layout);  % !test-target
+window_header_ui = mus2.AppUtil.Component.WindowHeader(layout);  % !test-target
 % window_header_ui.MainFigure = main_figure;
 
 %%

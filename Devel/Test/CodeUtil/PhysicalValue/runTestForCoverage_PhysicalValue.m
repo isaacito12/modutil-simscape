@@ -3,7 +3,7 @@ function runTestForCoverage_PhysicalValue
 
 % Copyright 2026 The MathWorks, Inc.
 
-source_file_1 = fullfile(pwd, "..", "..", "+mus1.CodeUtil", "PhysicalValue.m");
+source_file_1 = fullfile(pwd, "..", "..", "+mus2.CodeUtil", "PhysicalValue.m");
 assert(isfile(source_file_1))
 
 source_file_2 = fullfile(pwd, "DemoApp_PhysicalValue_1_workspace.m");

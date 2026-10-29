@@ -31,96 +31,96 @@ test_summary = [];
 
 main_figure = uifigure(Visible="off");
 
-app_window = mus1.AppUtil.AppWindow(main_figure, SourceFile=mfilename);
+app_window = mus2.AppUtil.AppWindow(main_figure, SourceFile=mfilename);
 app_window.Width = 840;
 app_window.Height = 470;
-app_window.Name = mus1.CodeUtil.i18n("Test Result");
+app_window.Name = mus2.CodeUtil.i18n("Test Result");
 
 main_vertical_container = app_window.MainVerticalContainer;
 
 % -----------------------------------------------------------------------
 column_grid = addVerticalGridLayout(main_vertical_container);
-horizontal_container = mus1.AppUtil.HorizontalContainer(column_grid);
+horizontal_container = mus2.AppUtil.HorizontalContainer(column_grid);
 
 row_grid = addHorizontalGridLayout(horizontal_container, Width="fit");
-label_ui = mus1.AppUtil.Component.Label(row_grid);
-label_ui.Text = mus1.CodeUtil.i18n("Test result file");
+label_ui = mus2.AppUtil.Component.Label(row_grid);
+label_ui.Text = mus2.CodeUtil.i18n("Test result file");
 
 row_grid = addHorizontalGridLayout(horizontal_container);
-button_ui = mus1.AppUtil.Component.Button(row_grid);
+button_ui = mus2.AppUtil.Component.Button(row_grid);
 button_ui.ComponentWidth = 120;
-button_ui.Text = mus1.CodeUtil.i18n("Select file");
+button_ui.Text = mus2.CodeUtil.i18n("Select file");
 button_ui.ButtonPushedCallback = @() react_SelectButtonPushed();
 
 % -----------------------------------------------------------------------
 column_grid = addVerticalGridLayout(main_vertical_container);
-horizontal_container = mus1.AppUtil.HorizontalContainer(column_grid);
+horizontal_container = mus2.AppUtil.HorizontalContainer(column_grid);
 
 row_grid = addHorizontalGridLayout(horizontal_container);
-link_ui = mus1.AppUtil.Component.Hyperlink(row_grid);
+link_ui = mus2.AppUtil.Component.Hyperlink(row_grid);
 link_ui.Text = "";
 
 % -----------------------------------------------------------------------
 column_grid = addVerticalGridLayout(main_vertical_container);
-horizontal_container = mus1.AppUtil.HorizontalContainer(column_grid);
+horizontal_container = mus2.AppUtil.HorizontalContainer(column_grid);
 
 row_grid = addHorizontalGridLayout(horizontal_container, Width="fit");
-label_ui = mus1.AppUtil.Component.Label(row_grid);
-label_ui.Text = mus1.CodeUtil.i18n("Number of tests");
+label_ui = mus2.AppUtil.Component.Label(row_grid);
+label_ui.Text = mus2.CodeUtil.i18n("Number of tests");
 
 row_grid = addHorizontalGridLayout(horizontal_container);
-num_tests_ui = mus1.AppUtil.Component.Label(row_grid);
+num_tests_ui = mus2.AppUtil.Component.Label(row_grid);
 num_tests_ui.Text = "";
 
 % -----------------------------------------------------------------------
 column_grid = addVerticalGridLayout(main_vertical_container);
-horizontal_container = mus1.AppUtil.HorizontalContainer(column_grid);
+horizontal_container = mus2.AppUtil.HorizontalContainer(column_grid);
 
 row_grid = addHorizontalGridLayout(horizontal_container, Width="fit");
-label_ui = mus1.AppUtil.Component.Label(row_grid);
-label_ui.Text = mus1.CodeUtil.i18n("Total test time (s) ");
+label_ui = mus2.AppUtil.Component.Label(row_grid);
+label_ui.Text = mus2.CodeUtil.i18n("Total test time (s) ");
 
 row_grid = addHorizontalGridLayout(horizontal_container);
-total_time_label_ui = mus1.AppUtil.Component.Label(row_grid);
+total_time_label_ui = mus2.AppUtil.Component.Label(row_grid);
 total_time_label_ui.Text = "";
 
 % -----------------------------------------------------------------------
 column_grid = addVerticalGridLayout(main_vertical_container);
-horizontal_container = mus1.AppUtil.HorizontalContainer(column_grid);
+horizontal_container = mus2.AppUtil.HorizontalContainer(column_grid);
 
 row_grid = addHorizontalGridLayout(horizontal_container, Width="fit");
-label_ui = mus1.AppUtil.Component.Label(row_grid);
-label_ui.Text = mus1.CodeUtil.i18n("Average test time (s) ");
+label_ui = mus2.AppUtil.Component.Label(row_grid);
+label_ui.Text = mus2.CodeUtil.i18n("Average test time (s) ");
 
 row_grid = addHorizontalGridLayout(horizontal_container);
-mean_time_label_ui = mus1.AppUtil.Component.Label(row_grid);
+mean_time_label_ui = mus2.AppUtil.Component.Label(row_grid);
 mean_time_label_ui.Text = "";
 
 % -----------------------------------------------------------------------
 column_grid = addVerticalGridLayout(main_vertical_container);
-horizontal_container = mus1.AppUtil.HorizontalContainer(column_grid);
+horizontal_container = mus2.AppUtil.HorizontalContainer(column_grid);
 
 row_grid = addHorizontalGridLayout(horizontal_container, Width="fit");
-label_ui = mus1.AppUtil.Component.Label(row_grid);
-label_ui.Text = mus1.CodeUtil.i18n("Median test time (s) ");
+label_ui = mus2.AppUtil.Component.Label(row_grid);
+label_ui.Text = mus2.CodeUtil.i18n("Median test time (s) ");
 
 row_grid = addHorizontalGridLayout(horizontal_container);
-median_time_label_ui = mus1.AppUtil.Component.Label(row_grid);
+median_time_label_ui = mus2.AppUtil.Component.Label(row_grid);
 median_time_label_ui.Text = "";
 
 % -----------------------------------------------------------------------
 column_grid = addVerticalGridLayout(main_vertical_container);
-mus1.AppUtil.Component.HorizontalLine(column_grid);
+mus2.AppUtil.Component.HorizontalLine(column_grid);
 
 % -----------------------------------------------------------------------
 column_grid = addVerticalGridLayout(main_vertical_container);
-label_ui = mus1.AppUtil.Component.Label(column_grid);
-label_ui.Text = mus1.CodeUtil.i18n("Double-click a table row to open the file.");
+label_ui = mus2.AppUtil.Component.Label(column_grid);
+label_ui.Text = mus2.CodeUtil.i18n("Double-click a table row to open the file.");
 
 % -----------------------------------------------------------------------
 column_grid = addVerticalGridLayout(main_vertical_container, Height="1x");
 
-table_ui = mus1.AppUtil.Component.Table(column_grid);
+table_ui = mus2.AppUtil.Component.Table(column_grid);
 table_ui.ComponentHeight = 260;
 table_ui.MainTable.Data = table.empty;
 % uitable's DoubleClickedFcn callback is given a DoubleClickedData object as the second argument,
@@ -156,11 +156,11 @@ table_ui.MainTable.DoubleClickedFcn = @(~, DoubleClickedData) ...
   end  % nested function
 
   function update_ui
-    test_summary = mus1.TestUtil.summarizeTestResult(TestResultFile);
+    test_summary = mus2.TestUtil.summarizeTestResult(TestResultFile);
 
     link_ui.Text = replace(TestResultFile, "/"|"\", " > ");
     link_ui.HyperlinkClickedCallback = @() edit(TestResultFile);
-    link_ui.Tooltip = mus1.CodeUtil.i18n("Open in the editor.");
+    link_ui.Tooltip = mus2.CodeUtil.i18n("Open in the editor.");
 
     num_tests_ui.Text = test_summary.Properties.CustomProperties.NumberOfTests;
     total_time_label_ui.Text = test_summary.Properties.CustomProperties.TotalTestTimeInSeconds;

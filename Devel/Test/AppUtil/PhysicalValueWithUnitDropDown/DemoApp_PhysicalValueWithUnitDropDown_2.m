@@ -15,14 +15,14 @@ if not(isMATLABReleaseOlderThan("R2025a"))
   main_figure.Theme = "light";
 end  % if
 
-h_container = mus1.AppUtil.HorizontalContainer(main_figure);
+h_container = mus2.AppUtil.HorizontalContainer(main_figure);
 
 % -----------------------------------------------------------------------------
 % !test-target
 
 h_layout = addHorizontalGridLayout(h_container);
 
-physval_ui_1 = mus1.AppUtil.Component.PhysicalValueWithUnitDropDown(h_layout);
+physval_ui_1 = mus2.AppUtil.Component.PhysicalValueWithUnitDropDown(h_layout);
 physval_ui_1.NameText = "Parameter 1";
 physval_ui_1.UnitItems = ["s", "min"];
 

@@ -19,7 +19,7 @@ grid_layout.RowSpacing = 0;
 
 %%
 
-window_header_ui = mus1.AppUtil.Component.WindowHeader(grid_layout);  % !test-target
+window_header_ui = mus2.AppUtil.Component.WindowHeader(grid_layout);  % !test-target
 window_header_ui.MainFigure = main_figure;
 
 % Highlight the entire area of the test target component to make the component area clear.

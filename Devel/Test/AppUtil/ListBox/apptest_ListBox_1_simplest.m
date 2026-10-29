@@ -21,7 +21,7 @@ main_layout.RowSpacing = 0;
 
 %%
 
-listbox_ui_1 =  mus1.AppUtil.Component.ListBox(main_layout);  % !test-target
+listbox_ui_1 =  mus2.AppUtil.Component.ListBox(main_layout);  % !test-target
 listbox_ui_1.MainFigure = main_figure;
 listbox_ui_1.ValueChangedCallback = @() disp("Testing list box: " + listbox_ui_1.MainListBox.Value);
 

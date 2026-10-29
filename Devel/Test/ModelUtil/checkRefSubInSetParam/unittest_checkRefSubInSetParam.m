@@ -34,7 +34,7 @@ classdef unittest_checkRefSubInSetParam < matlab.unittest.TestCase
       verifyError(testcase, @test_target, "MATLAB:minrhs")
       function test_target()
         % The function requires an argument to be passed.
-        mus1.ModelUtil.checkRefSubInSetParam  % !test-target
+        mus2.ModelUtil.checkRefSubInSetParam  % !test-target
       end  % nested function
     end  % function
 
@@ -43,12 +43,12 @@ classdef unittest_checkRefSubInSetParam < matlab.unittest.TestCase
       function test_target()
         codelines = 5;
         thresh = 3;  % !test-target: Set this value to be smaller than codelines for testing.
-        if mus1.TestUtil.isR2024bOrOlder
+        if mus2.TestUtil.isR2024bOrOlder
           code_text = "set_param(ReferencedSubsystem=""testmodel_checkRefSubInSetParam_refsub1_24b.mdl"")";
         else
           code_text = "set_param(ReferencedSubsystem=""testmodel_checkRefSubInSetParam_refsub1.mdl"")";
         end  % if
-        mus1.ModelUtil.checkRefSubInSetParam( ...
+        mus2.ModelUtil.checkRefSubInSetParam( ...
           repmat(code_text, codelines, 1), ...
           MaxThreshold = thresh, ...
           DisplayInfo = true);
@@ -56,24 +56,24 @@ classdef unittest_checkRefSubInSetParam < matlab.unittest.TestCase
     end  % function
 
     function Test_1(testcase)
-      result = mus1.ModelUtil.checkRefSubInSetParam("");  % !test-target
+      result = mus2.ModelUtil.checkRefSubInSetParam("");  % !test-target
       verifyTrue(testcase, isempty(result))
     end  % function
 
     function Test_2(testcase)
-      result = mus1.ModelUtil.checkRefSubInSetParam(repmat("This code text has no matching lines.", 3, 1));
+      result = mus2.ModelUtil.checkRefSubInSetParam(repmat("This code text has no matching lines.", 3, 1));
       verifyTrue(testcase, isempty(result))
     end  % function
 
     function Test_3(testcase)
       % name-value pair, double quotes
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         code_text = "set_param(ReferencedSubsystem=""testmodel_checkRefSubInSetParam_refsub1_24b.mdl"")";
       else
         code_text = "set_param(ReferencedSubsystem=""testmodel_checkRefSubInSetParam_refsub1.mdl"")";
       end  % if
-      result = mus1.ModelUtil.checkRefSubInSetParam(code_text);
-      if mus1.TestUtil.isR2024bOrOlder
+      result = mus2.ModelUtil.checkRefSubInSetParam(code_text);
+      if mus2.TestUtil.isR2024bOrOlder
         file_name = "testmodel_checkRefSubInSetParam_refsub1_24b.mdl";
       else
         file_name = "testmodel_checkRefSubInSetParam_refsub1.mdl";
@@ -85,13 +85,13 @@ classdef unittest_checkRefSubInSetParam < matlab.unittest.TestCase
 
     function Test_4(testcase)
       % name-value pair, single-quotes
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         code_text = "set_param(ReferencedSubsystem='testmodel_checkRefSubInSetParam_24b.mdl')";
       else
         code_text = "set_param(ReferencedSubsystem='testmodel_checkRefSubInSetParam.mdl')";
       end  % if
-      result = mus1.ModelUtil.checkRefSubInSetParam(code_text);
-      if mus1.TestUtil.isR2024bOrOlder
+      result = mus2.ModelUtil.checkRefSubInSetParam(code_text);
+      if mus2.TestUtil.isR2024bOrOlder
         file_name = "testmodel_checkRefSubInSetParam_24b.mdl";
       else
         file_name = "testmodel_checkRefSubInSetParam.mdl";
@@ -103,13 +103,13 @@ classdef unittest_checkRefSubInSetParam < matlab.unittest.TestCase
 
     function Test_5(testcase)
       % comma separated, double quotes
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         code_text = "set_param(""ReferencedSubsystem"", ""testmodel_checkRefSubInSetParam_refsub2_24b.mdl"")";
       else
         code_text = "set_param(""ReferencedSubsystem"", ""testmodel_checkRefSubInSetParam_refsub2.mdl"")";
       end  % if
-      result = mus1.ModelUtil.checkRefSubInSetParam(code_text);
-      if mus1.TestUtil.isR2024bOrOlder
+      result = mus2.ModelUtil.checkRefSubInSetParam(code_text);
+      if mus2.TestUtil.isR2024bOrOlder
         file_name = "testmodel_checkRefSubInSetParam_refsub2_24b.mdl";
       else
         file_name = "testmodel_checkRefSubInSetParam_refsub2.mdl";
@@ -121,13 +121,13 @@ classdef unittest_checkRefSubInSetParam < matlab.unittest.TestCase
 
     function Test_6(testcase)
       % comma separated, single quotes
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         code_text = "set_param('ReferencedSubsystem', 'testmodel_checkRefSubInSetParam_refsub2_24b.mdl')";
       else
         code_text = "set_param('ReferencedSubsystem', 'testmodel_checkRefSubInSetParam_refsub2.mdl')";
       end  % if
-      result = mus1.ModelUtil.checkRefSubInSetParam(code_text);
-      if mus1.TestUtil.isR2024bOrOlder
+      result = mus2.ModelUtil.checkRefSubInSetParam(code_text);
+      if mus2.TestUtil.isR2024bOrOlder
         file_name = "testmodel_checkRefSubInSetParam_refsub2_24b.mdl";
       else
         file_name = "testmodel_checkRefSubInSetParam_refsub2.mdl";
@@ -141,7 +141,7 @@ classdef unittest_checkRefSubInSetParam < matlab.unittest.TestCase
     % Make sure that scripts, functions, classes, and models run right out of the box.
 
     function PassingTest_1(~)
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         demo_checkRefSubInSetParam_24b
       else
         demo_checkRefSubInSetParam

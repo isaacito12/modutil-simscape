@@ -15,28 +15,28 @@ main_figure.Name = "Test";
 main_figure.Position(3) = 300;  % width
 main_figure.Position(4) = 200;  % height
 
-vertical_container = mus1.AppUtil.VerticalContainer(main_figure);
+vertical_container = mus2.AppUtil.VerticalContainer(main_figure);
 
-editfield_ui = mus1.AppUtil.Component.EditField(addVerticalGridLayout(vertical_container));
+editfield_ui = mus2.AppUtil.Component.EditField(addVerticalGridLayout(vertical_container));
 editfield_ui.MainFigure = main_figure;
 editfield_ui.MainEditField.Placeholder = "(edit field)";
 
-dropdown_ui = mus1.AppUtil.Component.DropDown(addVerticalGridLayout(vertical_container));
+dropdown_ui = mus2.AppUtil.Component.DropDown(addVerticalGridLayout(vertical_container));
 dropdown_ui.MainFigure = main_figure;
 dropdown_ui.Items = ["1", "2"];
 dropdown_ui.Value = "1";
 
-editfield_ui = mus1.AppUtil.Component.EditField(addVerticalGridLayout(vertical_container));
+editfield_ui = mus2.AppUtil.Component.EditField(addVerticalGridLayout(vertical_container));
 editfield_ui.MainFigure = main_figure;
 editfield_ui.MainEditField.Placeholder = "(edit field)";
 
-dropdown_ui = mus1.AppUtil.Component.DropDown(addVerticalGridLayout(vertical_container));
+dropdown_ui = mus2.AppUtil.Component.DropDown(addVerticalGridLayout(vertical_container));
 dropdown_ui.Editable = "on";
 dropdown_ui.MainFigure = main_figure;
 dropdown_ui.Items = ["1", "2"];
 dropdown_ui.Value = "1";
 
-editfield_ui = mus1.AppUtil.Component.EditField(addVerticalGridLayout(vertical_container));
+editfield_ui = mus2.AppUtil.Component.EditField(addVerticalGridLayout(vertical_container));
 editfield_ui.MainFigure = main_figure;
 editfield_ui.MainEditField.Placeholder = "(edit field)";
 

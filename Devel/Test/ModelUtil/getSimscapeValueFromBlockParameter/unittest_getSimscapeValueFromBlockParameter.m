@@ -55,14 +55,14 @@ classdef unittest_getSimscapeValueFromBlockParameter < matlab.unittest.TestCase
     function ErrorTest_1(testcase)
       verifyError(testcase, @test_target, "getSimscapeValueFromBlockParameter:EmptyBlockPath")
       function test_target()
-        mus1.ModelUtil.getSimscapeValueFromBlockParameter
+        mus2.ModelUtil.getSimscapeValueFromBlockParameter
       end  % nested function
     end  % function
 
     function ErrorTest_2(testcase)
       verifyError(testcase, @test_target, "getSimscapeValueFromBlockParameter:EmptyBlockParameterName")
       function test_target()
-        mus1.ModelUtil.getSimscapeValueFromBlockParameter("dummy_model_name")
+        mus2.ModelUtil.getSimscapeValueFromBlockParameter("dummy_model_name")
       end  % nested function
     end  % function
 

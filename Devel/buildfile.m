@@ -72,7 +72,7 @@ function CleanupRefsubTask(~)
 % Delete default_refsub.mdl (or default_refsub.slx) files from the folder tree before
 % starting a test process. These files must be deleted to prevent shadowing.
 target = "default_refsub";
-files = mus1.FileUtil.getFileFullPath(target, ReturnMultipleMatches=true, ReturnIfNotFound=true);
+files = mus2.FileUtil.getFileFullPath(target, ReturnMultipleMatches=true, ReturnIfNotFound=true);
 if isscalar(files) && (files == "")
 
   return

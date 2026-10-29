@@ -63,10 +63,10 @@ classdef uiTest_PhysicalUnitDropDown < matlab.uitest.TestCase
       main_figure = uifigure(Visible="off");
       main_figure.Name = "Test";
       main_figure.Position(3:4) = [500, 300];  % width, height
-      main_v_container = mus1.AppUtil.VerticalContainer(main_figure);
+      main_v_container = mus2.AppUtil.VerticalContainer(main_figure);
       v_layout = addVerticalGridLayout(main_v_container);
 
-      dropdown_1 = mus1.AppUtil.Component.PhysicalUnitDropDown(v_layout);
+      dropdown_1 = mus2.AppUtil.Component.PhysicalUnitDropDown(v_layout);
 
       verifyEqual(testcase, dropdown_1.UnitSpecified, false)
 
@@ -94,10 +94,10 @@ classdef uiTest_PhysicalUnitDropDown < matlab.uitest.TestCase
       main_figure = uifigure(Visible="off");
       main_figure.Name = "Test";
       main_figure.Position(3:4) = [500, 300];  % width, height
-      main_v_container = mus1.AppUtil.VerticalContainer(main_figure);
+      main_v_container = mus2.AppUtil.VerticalContainer(main_figure);
       v_layout = addVerticalGridLayout(main_v_container);
 
-      dropdown_1 = mus1.AppUtil.Component.PhysicalUnitDropDown(v_layout);
+      dropdown_1 = mus2.AppUtil.Component.PhysicalUnitDropDown(v_layout);
       dropdown_1.UnitItems = ["m/s", "mph"];
 
       verifyError(testcase, @test_target, "PhysicalUnitDropDown:physmod:common:units:core:parse:UnitSyntaxError")
@@ -134,9 +134,9 @@ classdef uiTest_PhysicalUnitDropDown < matlab.uitest.TestCase
       main_figure = uifigure(Visible="off");
       main_figure.Name = "Test";
       main_figure.Position(3:4) = [500, 300];  % width, height
-      main_v_container = mus1.AppUtil.VerticalContainer(main_figure);
+      main_v_container = mus2.AppUtil.VerticalContainer(main_figure);
       v_layout = addVerticalGridLayout(main_v_container);
-      dropdown_1 = mus1.AppUtil.Component.PhysicalUnitDropDown(v_layout);
+      dropdown_1 = mus2.AppUtil.Component.PhysicalUnitDropDown(v_layout);
 
       verifyError(testcase, @test_target, "PhysicalUnitDropDown:InvalidUnitItems")
       function test_target
@@ -149,9 +149,9 @@ classdef uiTest_PhysicalUnitDropDown < matlab.uitest.TestCase
       main_figure = uifigure(Visible="off");
       main_figure.Name = "Test";
       main_figure.Position(3:4) = [500, 300];  % width, height
-      main_v_container = mus1.AppUtil.VerticalContainer(main_figure);
+      main_v_container = mus2.AppUtil.VerticalContainer(main_figure);
       v_layout = addVerticalGridLayout(main_v_container);
-      dropdown_1 = mus1.AppUtil.Component.PhysicalUnitDropDown(v_layout);
+      dropdown_1 = mus2.AppUtil.Component.PhysicalUnitDropDown(v_layout);
 
       verifyError(testcase, @test_target, "PhysicalUnitDropDown:InvalidUnitItems")
       function test_target
@@ -164,9 +164,9 @@ classdef uiTest_PhysicalUnitDropDown < matlab.uitest.TestCase
       main_figure = uifigure(Visible="off");
       main_figure.Name = "Test";
       main_figure.Position(3:4) = [500, 300];  % width, height
-      main_v_container = mus1.AppUtil.VerticalContainer(main_figure);
+      main_v_container = mus2.AppUtil.VerticalContainer(main_figure);
       v_layout = addVerticalGridLayout(main_v_container);
-      dropdown_1 = mus1.AppUtil.Component.PhysicalUnitDropDown(v_layout);
+      dropdown_1 = mus2.AppUtil.Component.PhysicalUnitDropDown(v_layout);
       dropdown_1.UnitItems = ["s", "min"];
 
       verifyError(testcase, @test_target, "PhysicalUnitDropDown:UnitItemsAlreadyDefined")

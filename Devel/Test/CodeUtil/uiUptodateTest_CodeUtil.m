@@ -51,17 +51,17 @@ classdef uiUptodateTest_CodeUtil < matlab.uitest.TestCase
 
     function app_screenshot_dark_1(testcase)
       %%
-      if mus1.TestUtil.isR2024bOrOlder || mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isR2024bOrOlder || mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  % if
       % R2025a or newer
-      source = mus1.FileUtil.getFileFullPath("demoapp_PhysicalValue_1");
+      source = mus2.FileUtil.getFileFullPath("demoapp_PhysicalValue_1");
       destination = fullfile(pwd, "screenshot-DemoApp-PhysicalValue-1-dark.png");
 
-      if not(isfile(destination)) || mus1.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
+      if not(isfile(destination)) || mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
         app = demoapp_PhysicalValue_1;  % !screenshot-target
         app.Window.MainFigure.Theme = "dark";
         drawnow
@@ -70,19 +70,19 @@ classdef uiUptodateTest_CodeUtil < matlab.uitest.TestCase
         disp("Screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus1.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
+      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
       verifyTrue(testcase, destination_is_newer)
     end  % function
 
     function app_screenshot_light_1(testcase)
       %%
-      if mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  % if
-      source = mus1.FileUtil.getFileFullPath("demoapp_PhysicalValue_1");
+      source = mus2.FileUtil.getFileFullPath("demoapp_PhysicalValue_1");
       if isMATLABReleaseOlderThan("R2025a")
         % R2024b
         destination = fullfile(pwd, "screenshot-DemoApp-PhysicalValue-1-24b.png");
@@ -91,7 +91,7 @@ classdef uiUptodateTest_CodeUtil < matlab.uitest.TestCase
         destination = fullfile(pwd, "screenshot-DemoApp-PhysicalValue-1-light.png");
       end  % if
 
-      if not(isfile(destination)) || mus1.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
+      if not(isfile(destination)) || mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
         app = demoapp_PhysicalValue_1;  % !screenshot-target
         app.Window.MainFigure.Theme = "light";
         drawnow
@@ -100,7 +100,7 @@ classdef uiUptodateTest_CodeUtil < matlab.uitest.TestCase
         disp("Screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus1.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
+      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
       verifyTrue(testcase, destination_is_newer)
     end  % function
 
@@ -108,17 +108,17 @@ classdef uiUptodateTest_CodeUtil < matlab.uitest.TestCase
 
     function app_screenshot_dark_2(testcase)
       %%
-      if mus1.TestUtil.isR2024bOrOlder || mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isR2024bOrOlder || mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  % if
       % R2025a or newer
-      source = mus1.FileUtil.getFileFullPath("demoapp_PhysicalValue_2_derive");
+      source = mus2.FileUtil.getFileFullPath("demoapp_PhysicalValue_2_derive");
       destination = fullfile(pwd, "screenshot-DemoApp-PhysicalValue-2-dark.png");
 
-      if not(isfile(destination)) || mus1.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
+      if not(isfile(destination)) || mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
         app = demoapp_PhysicalValue_2_derive;  % !screenshot-target
         app.Window.MainFigure.Theme = "dark";
         drawnow
@@ -127,19 +127,19 @@ classdef uiUptodateTest_CodeUtil < matlab.uitest.TestCase
         disp("Screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus1.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
+      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
       verifyTrue(testcase, destination_is_newer)
     end  % function
 
     function app_screenshot_light_2(testcase)
       %%
-      if mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  % if
-      source = mus1.FileUtil.getFileFullPath("demoapp_PhysicalValue_2_derive");
+      source = mus2.FileUtil.getFileFullPath("demoapp_PhysicalValue_2_derive");
       if isMATLABReleaseOlderThan("R2025a")
         % R2024b
         destination = fullfile(pwd, "screenshot-DemoApp-PhysicalValue-2-24b.png");
@@ -148,7 +148,7 @@ classdef uiUptodateTest_CodeUtil < matlab.uitest.TestCase
         destination = fullfile(pwd, "screenshot-DemoApp-PhysicalValue-2-light.png");
       end  % if
 
-      if not(isfile(destination)) || mus1.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
+      if not(isfile(destination)) || mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
         app = demoapp_PhysicalValue_2_derive;  % !screenshot-target
         app.Window.MainFigure.Theme = "light";
         drawnow
@@ -157,7 +157,7 @@ classdef uiUptodateTest_CodeUtil < matlab.uitest.TestCase
         disp("Screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus1.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
+      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
       verifyTrue(testcase, destination_is_newer)
     end  % function
 

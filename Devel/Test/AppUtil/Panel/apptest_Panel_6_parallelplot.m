@@ -14,7 +14,7 @@ if not(isMATLABReleaseOlderThan("R2025a"))
   main_figure.Theme = "light";
 end  % if
 
-main_v_container = mus1.AppUtil.VerticalContainer(main_figure);
+main_v_container = mus2.AppUtil.VerticalContainer(main_figure);
 
 % -----------------------------------------------------------------------------
 
@@ -33,11 +33,11 @@ end  % function
 function build_gui(v_container)
 %%
 arguments (Input)
-  v_container (1,1) mus1.AppUtil.VerticalContainer
+  v_container (1,1) mus2.AppUtil.VerticalContainer
 end  % arguments
 
 v_layout = addVerticalGridLayout(v_container);
-panel_ui = mus1.AppUtil.Graphics.Panel(v_layout);  % !test-target
+panel_ui = mus2.AppUtil.Graphics.Panel(v_layout);  % !test-target
 panel_ui.ComponentHeight = 380;
 
 main_panel = panel_ui.MainPanel;

@@ -62,7 +62,7 @@ classdef uiTest_RoadGradeProfile_SpeedProfile < matlab.uitest.TestCase
       evalin("base", "setParams_RoadGradeProfile_SpeedProfile_1")
       params = evalin("base", "SpeedParams");
       block = testcase.ModelName + "/Speed Reference";
-      app = mus1.sim.SpeedProfile.SpeedProfileAppMain(BlockPath=block);
+      app = mus2.sim.SpeedProfile.SpeedProfileAppMain(BlockPath=block);
 
       type(testcase, app.StructParameterUI.StructNameDropDownUI.MainDropDown, "SpeedParams")
       press(testcase, app.StructParameterUI.GetParametersFromBaseWorkspaceUI.MainButton)
@@ -71,7 +71,7 @@ classdef uiTest_RoadGradeProfile_SpeedProfile < matlab.uitest.TestCase
       press(testcase, app.SelectorUI.SetParametersToBlockUI.MainButton)  % !test-target
       verifyEqual(testcase, app.StatusUI.ValueString(1), "Set to the block: " + block)
 
-      expected = mus1.sim.SpeedProfile.getTimedProfile( ...
+      expected = mus2.sim.SpeedProfile.getTimedProfile( ...
         HorizontalPosition=params.HorizontalPosition, SpeedProfile=params.SpeedProfile, ...
         ZeroSpeedThreshold=params.ZeroSpeedThreshold, MaxStep=params.MaxStep, ...
         ZoneTiming=params.ZoneTiming, StopDuration=params.StopDuration);
@@ -91,7 +91,7 @@ classdef uiTest_RoadGradeProfile_SpeedProfile < matlab.uitest.TestCase
       evalin("base", "setParams_RoadGradeProfile_SpeedProfile_1")
       road = evalin("base", "Road");
       block = testcase.ModelName + "/Speed Reference";
-      app = mus1.sim.SpeedProfile.SpeedProfileAppMain(BlockPath=block);
+      app = mus2.sim.SpeedProfile.SpeedProfileAppMain(BlockPath=block);
       type(testcase, app.StructParameterUI.StructNameDropDownUI.MainDropDown, "SpeedParams")
       press(testcase, app.StructParameterUI.GetParametersFromBaseWorkspaceUI.MainButton)
       press(testcase, app.SelectorUI.SetParametersToBlockUI.MainButton)  % !test-target

@@ -7,10 +7,10 @@ arguments (Output)
 end  % arguments
 
 % Editable parameters
-physval_length = mus1.CodeUtil.PhysicalValue(UnitText="m");  % !test-target
+physval_length = mus2.CodeUtil.PhysicalValue(UnitText="m");  % !test-target
 
 % Derived (read-only) parameters
-physval_area = mus1.CodeUtil.PhysicalValue(UnitText="m^2");  % !test-target
+physval_area = mus2.CodeUtil.PhysicalValue(UnitText="m^2");  % !test-target
 
 % Set PostSet callbacks to editable parameters. This is optional for this app's case.
 % addlistener(physval_length, "ValueText", "PostSet", @(~,~) deriveArea(physval_length, physval_area));
@@ -25,7 +25,7 @@ left_label_width = 140;
 
 main_figure = uifigure(Visible="off");
 
-app_window = mus1.AppUtil.AppWindow(main_figure, SourceFile=mfilename);
+app_window = mus2.AppUtil.AppWindow(main_figure, SourceFile=mfilename);
 app_window.Width = 500;
 app_window.Height = 240;
 app_window.Name = "PhysicalValue Demo 2";
@@ -35,9 +35,9 @@ main_v_container = app_window.MainVerticalContainer;
 % -----------------------------------------------------------------------------
 v_layout = addVerticalGridLayout(main_v_container);
 
-label_ui = mus1.AppUtil.Component.Label(v_layout);
+label_ui = mus2.AppUtil.Component.Label(v_layout);
 label_ui.WordWrap = "on";
-label_ui.ComponentHeight = mus1.AppUtil.Constant.Height{"oneline"}*4;
+label_ui.ComponentHeight = mus2.AppUtil.Constant.Height{"oneline"}*4;
 label_ui.Text = "This app shows the automatic update of derived parameters." ...
   + newline + "Enter a (scalar/vector/matrix) value of type double or simscape.Value,"...
   + " or an expression which evaluates to those types." ...
@@ -45,21 +45,21 @@ label_ui.Text = "This app shows the automatic update of derived parameters." ...
 
 % -----------------------------------------------------------------------------
 v_layout = addVerticalGridLayout(main_v_container);
-horizontal_container = mus1.AppUtil.HorizontalContainer(v_layout);
+horizontal_container = mus2.AppUtil.HorizontalContainer(v_layout);
 
 row_grid = addHorizontalGridLayout(horizontal_container, Width="fit");
-label_ui = mus1.AppUtil.Component.Label(row_grid);
+label_ui = mus2.AppUtil.Component.Label(row_grid);
 label_ui.Text = "Length, $L$";
 label_ui.ComponentWidth = left_label_width;
 
 row_grid = addHorizontalGridLayout(horizontal_container);
-length_ui = mus1.AppUtil.Component.EditField(row_grid);
+length_ui = mus2.AppUtil.Component.EditField(row_grid);
 length_ui.ValueChangedCallback = @() react_LengthUI_ValueChanged();
 
 % -----------------------------------------------------------------------------
 v_layout = addVerticalGridLayout(main_v_container);
 
-button_ui = mus1.AppUtil.Component.Button(v_layout);
+button_ui = mus2.AppUtil.Component.Button(v_layout);
 button_ui.ButtonWidth = 100;
 button_ui.HorizontalAlignment = "center";
 button_ui.Text = "Refresh";
@@ -68,20 +68,20 @@ button_ui.ButtonPushedCallback = @() react_ButtonPushed;
 % -----------------------------------------------------------------------------
 v_layout = addVerticalGridLayout(main_v_container);
 
-label_ui = mus1.AppUtil.Component.Label(v_layout);
+label_ui = mus2.AppUtil.Component.Label(v_layout);
 label_ui.Text = "\textbf{Derived parameter}";
 
 % -----------------------------------------------------------------------------
 v_layout = addVerticalGridLayout(main_v_container);
-horizontal_container = mus1.AppUtil.HorizontalContainer(v_layout);
+horizontal_container = mus2.AppUtil.HorizontalContainer(v_layout);
 
 row_grid = addHorizontalGridLayout(horizontal_container, Width="fit");
-label_ui = mus1.AppUtil.Component.Label(row_grid);
+label_ui = mus2.AppUtil.Component.Label(row_grid);
 label_ui.Text = "Area, $S=L^{2}$";
 label_ui.ComponentWidth = left_label_width;
 
 row_grid = addHorizontalGridLayout(horizontal_container);
-area_ui = mus1.AppUtil.Component.EditField(row_grid);
+area_ui = mus2.AppUtil.Component.EditField(row_grid);
 area_ui.ReadOnly = "on";
 
   function react_LengthUI_ValueChanged
@@ -94,7 +94,7 @@ area_ui.ReadOnly = "on";
 
     end  % try, catch
     sscval_area = physval_area.SimscapeValue;
-    area_ui.Value = mus1.CodeUtil.stringify(value(sscval_area)) + " (" + string(unit(sscval_area)) + ")";
+    area_ui.Value = mus2.CodeUtil.stringify(value(sscval_area)) + " (" + string(unit(sscval_area)) + ")";
   end  % nested function
 
   function react_ButtonPushed
@@ -121,8 +121,8 @@ end  % function
 function deriveArea(Length, Area)
 %%
 arguments (Input)
-  Length (1,:) mus1.CodeUtil.PhysicalValue
-  Area (1,:) mus1.CodeUtil.PhysicalValue
+  Length (1,:) mus2.CodeUtil.PhysicalValue
+  Area (1,:) mus2.CodeUtil.PhysicalValue
 end  % arguments
 Area.SimscapeValue = (Length.SimscapeValue).^2;
 end  % local function

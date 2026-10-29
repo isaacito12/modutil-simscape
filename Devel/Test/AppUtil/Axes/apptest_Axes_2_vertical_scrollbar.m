@@ -26,7 +26,7 @@ main_grid.Scrollable = "on";
 
 %%
 
-axes_ui = mus1.AppUtil.Graphics.Axes(main_grid);  % !test-target
+axes_ui = mus2.AppUtil.Graphics.Axes(main_grid);  % !test-target
 
 % Make axes UI taller than the app window.
 % Vertical scrollbar must appear when the app window appears.

@@ -51,7 +51,7 @@ classdef unittest_SpeedProfile_plotTimedProfile < matlab.unittest.TestCase
       %%
       % Without arguments, a new figure is created with v(x) above v(t), without warnings.
 
-      fig = verifyWarningFree(testcase, @() mus1.sim.SpeedProfile.plotTimedProfile());
+      fig = verifyWarningFree(testcase, @() mus2.sim.SpeedProfile.plotTimedProfile());
 
       verifyClass(testcase, fig, "matlab.ui.Figure")
       ax = findobj(fig, Type="axes");
@@ -68,10 +68,10 @@ classdef unittest_SpeedProfile_plotTimedProfile < matlab.unittest.TestCase
       vx = [0 2 2 0 3 3 0];
       ax = axes(figure);
 
-      mus1.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax, Plot="Position", ...
+      mus2.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax, Plot="Position", ...
         HorizontalPosition=x, SpeedProfile=vx, MaxStep=1/4, StopDuration=2);
 
-      expected = mus1.sim.SpeedProfile.getTimedProfile( ...
+      expected = mus2.sim.SpeedProfile.getTimedProfile( ...
         HorizontalPosition=x, SpeedProfile=vx, MaxStep=1/4, StopDuration=2);
       refined_line = findobj(ax, Tag="RefinedProfile");
       specified_marker = findobj(ax, Tag="SpecifiedPoints");
@@ -95,12 +95,12 @@ classdef unittest_SpeedProfile_plotTimedProfile < matlab.unittest.TestCase
       vx = [0 2 2 0 3 3 0];
       ax = axes(figure);
 
-      mus1.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax, Plot="Time", ...
+      mus2.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax, Plot="Time", ...
         HorizontalPosition=x, SpeedProfile=vx, MaxStep=1/4, StopDuration=2);
 
-      expected = mus1.sim.SpeedProfile.getTimedProfile( ...
+      expected = mus2.sim.SpeedProfile.getTimedProfile( ...
         HorizontalPosition=x, SpeedProfile=vx, MaxStep=1/4, StopDuration=2);
-      zone_data = mus1.sim.SpeedProfile.buildZoneData( ...
+      zone_data = mus2.sim.SpeedProfile.buildZoneData( ...
         HorizontalPosition=x, SpeedProfile=vx, MaxStep=1/4, StopDuration=2);
       refined_line = findobj(ax, Tag="RefinedProfile");
       specified_marker = findobj(ax, Tag="SpecifiedPoints");
@@ -121,7 +121,7 @@ classdef unittest_SpeedProfile_plotTimedProfile < matlab.unittest.TestCase
       % Without StopDuration, the zones are back to back, so there is no stop to shade.
       ax = axes(figure);
 
-      mus1.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax, Plot="Time");
+      mus2.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax, Plot="Time");
 
       verifyEmpty(testcase, findobj(ax, Tag="Stop"))
       verifyNumElements(testcase, ax.Legend.String, 2)
@@ -132,12 +132,12 @@ classdef unittest_SpeedProfile_plotTimedProfile < matlab.unittest.TestCase
       %%
       % The legends are below the axes in one row, so that they never hide the curves.
       ax_position = axes(figure);
-      mus1.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax_position, Plot="Position", StopDuration=1);
+      mus2.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax_position, Plot="Position", StopDuration=1);
       verifyEqual(testcase, string(ax_position.Legend.Location), "southoutside")
       verifyEqual(testcase, string(ax_position.Legend.Orientation), "horizontal")
 
       ax_time = axes(figure);
-      mus1.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax_time, Plot="Time", StopDuration=1);
+      mus2.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax_time, Plot="Time", StopDuration=1);
       verifyEqual(testcase, string(ax_time.Legend.Location), "southoutside")
       verifyEqual(testcase, string(ax_time.Legend.Orientation), "horizontal")
 
@@ -149,7 +149,7 @@ classdef unittest_SpeedProfile_plotTimedProfile < matlab.unittest.TestCase
       % it from the same options.
       options = {"HorizontalPosition", [0 1 3 4 5 7 8], "SpeedProfile", [0 2 2 0 3 3 0], ...
         "MaxStep", 1/4, "ZoneTiming", "ZoneStartTime", "ZoneStartTime", [0 5]};
-      zone_data = mus1.sim.SpeedProfile.buildZoneData(options{:});
+      zone_data = mus2.sim.SpeedProfile.buildZoneData(options{:});
 
       plot_types = ["Position" "Time"];
       axes_direct = [axes(figure), axes(figure)];
@@ -157,9 +157,9 @@ classdef unittest_SpeedProfile_plotTimedProfile < matlab.unittest.TestCase
 
       for plot_k = 1 : numel(plot_types)
         ax_direct = axes_direct(plot_k);
-        mus1.sim.SpeedProfile.plotTimedProfile(options{:}, ParentAxes=ax_direct, Plot=plot_types(plot_k));
+        mus2.sim.SpeedProfile.plotTimedProfile(options{:}, ParentAxes=ax_direct, Plot=plot_types(plot_k));
         ax_zone_data = axes_zone_data(plot_k);
-        mus1.sim.SpeedProfile.plotTimedProfile(DataSource="zonedata", ZoneData=zone_data, ...
+        mus2.sim.SpeedProfile.plotTimedProfile(DataSource="zonedata", ZoneData=zone_data, ...
           ParentAxes=ax_zone_data, Plot=plot_types(plot_k));
 
         for tag = ["RefinedProfile" "SpecifiedPoints"]
@@ -176,7 +176,7 @@ classdef unittest_SpeedProfile_plotTimedProfile < matlab.unittest.TestCase
       %%
       % Plot="Time" without ParentAxes creates a new figure with one axes.
 
-      fig = mus1.sim.SpeedProfile.plotTimedProfile(Plot="Time");
+      fig = mus2.sim.SpeedProfile.plotTimedProfile(Plot="Time");
 
       verifyNumElements(testcase, findobj(fig, Type="axes"), 1)
 
@@ -189,7 +189,7 @@ classdef unittest_SpeedProfile_plotTimedProfile < matlab.unittest.TestCase
       grid_layout = uigridlayout(fig, [1 1]);
       ax = uiaxes(grid_layout);
 
-      returned = mus1.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax, Plot="Position");
+      returned = mus2.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax, Plot="Position");
 
       verifySameHandle(testcase, returned, fig)
 
@@ -199,7 +199,7 @@ classdef unittest_SpeedProfile_plotTimedProfile < matlab.unittest.TestCase
       %%
       % Theme and ThemeMode are applied to the new figure.
 
-      fig = mus1.sim.SpeedProfile.plotTimedProfile(Theme="dark", ThemeMode="manual");
+      fig = mus2.sim.SpeedProfile.plotTimedProfile(Theme="dark", ThemeMode="manual");
 
       verifyEqual(testcase, string(fig.Theme.BaseColorStyle), "dark")
       verifyEqual(testcase, string(fig.ThemeMode), "manual")
@@ -211,8 +211,8 @@ classdef unittest_SpeedProfile_plotTimedProfile < matlab.unittest.TestCase
       % Plotting again into the same axes replaces the previous plot.
       ax = axes(figure);
 
-      mus1.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax, Plot="Time", StopDuration=2);
-      mus1.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax, Plot="Time");
+      mus2.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax, Plot="Time", StopDuration=2);
+      mus2.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax, Plot="Time");
 
       verifyNumElements(testcase, findobj(ax, Tag="RefinedProfile"), 1)
       verifyEmpty(testcase, findobj(ax, Tag="Stop"))
@@ -224,7 +224,7 @@ classdef unittest_SpeedProfile_plotTimedProfile < matlab.unittest.TestCase
       % ParentAxes is one axes, so it cannot hold both plots.
       ax = axes(figure);
 
-      verifyError(testcase, @() mus1.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax), ...
+      verifyError(testcase, @() mus2.sim.SpeedProfile.plotTimedProfile(ParentAxes=ax), ...
         "plotTimedProfile:ParentAxesNeedsSinglePlot")
 
     end  % function
@@ -233,7 +233,7 @@ classdef unittest_SpeedProfile_plotTimedProfile < matlab.unittest.TestCase
       %%
       % DataSource="zonedata" needs ZoneData.
 
-      verifyError(testcase, @() mus1.sim.SpeedProfile.plotTimedProfile(DataSource="zonedata"), ...
+      verifyError(testcase, @() mus2.sim.SpeedProfile.plotTimedProfile(DataSource="zonedata"), ...
         "plotTimedProfile:MissingZoneData")
 
     end  % function

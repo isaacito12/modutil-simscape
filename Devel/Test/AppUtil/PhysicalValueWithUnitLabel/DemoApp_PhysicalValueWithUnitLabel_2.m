@@ -15,7 +15,7 @@ if not(isMATLABReleaseOlderThan("R2025a"))
   main_figure.Theme = "light";
 end  % if
 
-v_container = mus1.AppUtil.VerticalContainer(main_figure);
+v_container = mus2.AppUtil.VerticalContainer(main_figure);
 
 % -----------------------------------------------------------------------------
 % !test-target
@@ -23,7 +23,7 @@ v_container = mus1.AppUtil.VerticalContainer(main_figure);
 v_layout = addVerticalGridLayout(v_container);
 % Specify UnitText (and NameText).
 % This is the intended way of building this component.
-physval_ui_1 = mus1.AppUtil.Component.PhysicalValueWithUnitLabel(v_layout);
+physval_ui_1 = mus2.AppUtil.Component.PhysicalValueWithUnitLabel(v_layout);
 physval_ui_1.NameText = "Parameter 1";
 physval_ui_1.UnitText = "m";
 physval_ui_1.ValueChangedCallback = @() callback1();
@@ -31,11 +31,11 @@ physval_ui_1.ValueChangedCallback = @() callback1();
 default_text = "(simscape.Value of Parameter 1 to be displayed by callback.)";
 
 v_layout = addVerticalGridLayout(v_container);
-label_ui_1 = mus1.AppUtil.Component.Label(v_layout);
+label_ui_1 = mus2.AppUtil.Component.Label(v_layout);
 label_ui_1.Text = default_text;
 
   function callback1
-    t = mus1.CodeUtil.stringify(physval_ui_1.SimscapeValue);
+    t = mus2.CodeUtil.stringify(physval_ui_1.SimscapeValue);
     if t == ""
       label_ui_1.Text = default_text;
     else

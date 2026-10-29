@@ -23,7 +23,7 @@ main_layout.Scrollable = "on";
 % -----------------------------------------------------------------------------
 % !test-target
 
-axes_ui = mus1.AppUtil.Graphics.Axes(main_layout);
+axes_ui = mus2.AppUtil.Graphics.Axes(main_layout);
 
 % The height of the Axes is usually specific to individual use cases.
 % In this case, use the window height as an example.

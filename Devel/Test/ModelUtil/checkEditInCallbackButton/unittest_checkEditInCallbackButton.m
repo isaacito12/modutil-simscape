@@ -34,7 +34,7 @@ classdef unittest_checkEditInCallbackButton < matlab.unittest.TestCase
       verifyError(testcase, @test_target, "checkEditInCallbackButton:InvalidModelName")
       function test_target()
         % The function requires a model name to be passed.
-        mus1.ModelUtil.checkEditInCallbackButton  % !test-target
+        mus2.ModelUtil.checkEditInCallbackButton  % !test-target
       end  % nested function
     end  % function
 
@@ -42,7 +42,7 @@ classdef unittest_checkEditInCallbackButton < matlab.unittest.TestCase
       verifyError(testcase, @test_target, "checkEditInCallbackButton:InvalidModelName")
       function test_target()
         % The passed argument must not be zero-length text.
-        mus1.ModelUtil.checkEditInCallbackButton("")  % !test-target
+        mus2.ModelUtil.checkEditInCallbackButton("")  % !test-target
       end  % nested function
     end  % function
 
@@ -50,7 +50,7 @@ classdef unittest_checkEditInCallbackButton < matlab.unittest.TestCase
       verifyError(testcase, @test_target, "checkEditInCallbackButton:InvalidCode")
       function test_target()
         % The ClickFcn callback must not be an empty.
-        mus1.ModelUtil.checkEditInCallbackButton("checkEditInCallbackButton_SampleModel_emptycode_24b")  % !test-target
+        mus2.ModelUtil.checkEditInCallbackButton("checkEditInCallbackButton_SampleModel_emptycode_24b")  % !test-target
       end  % nested function
     end  % function
 
@@ -62,7 +62,7 @@ classdef unittest_checkEditInCallbackButton < matlab.unittest.TestCase
       open_system("checkEditInCallbackButton_SampleModel_24b")
       pause(3)
 
-      result = mus1.ModelUtil.checkEditInCallbackButton("checkEditInCallbackButton_SampleModel_24b");
+      result = mus2.ModelUtil.checkEditInCallbackButton("checkEditInCallbackButton_SampleModel_24b");
       verifyEqual(testcase, result.Found(1), true)
       verifyEqual(testcase, result.Found(2), true)
     end  % function
@@ -71,7 +71,7 @@ classdef unittest_checkEditInCallbackButton < matlab.unittest.TestCase
     % Make sure that scripts, functions, classes, and models run right out of the box.
 
     function PassingTest_1(~)
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         demo_checkEditInCallbackButton_24b
       else
         demo_checkEditInCallbackButton

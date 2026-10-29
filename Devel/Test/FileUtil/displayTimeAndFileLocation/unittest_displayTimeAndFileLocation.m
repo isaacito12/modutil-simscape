@@ -36,11 +36,11 @@ classdef unittest_displayTimeAndFileLocation < matlab.unittest.TestCase
     % Check that models, scripts, functions, and classes run right out of the box.
 
     function PassingTest_1(~)
-      mus1.FileUtil.displayTimeAndFileLocation;
+      mus2.FileUtil.displayTimeAndFileLocation;
     end  % function
 
     function PassingTest_2(~)
-      mus1.FileUtil.displayTimeAndFileLocation("test", Keyword="TestKeyword");
+      mus2.FileUtil.displayTimeAndFileLocation("test", Keyword="TestKeyword");
     end  % function
 
   end  % methods

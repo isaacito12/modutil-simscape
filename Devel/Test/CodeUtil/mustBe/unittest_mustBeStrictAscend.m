@@ -16,21 +16,21 @@ classdef unittest_mustBeStrictAscend < matlab.unittest.TestCase
 
     function Test_1(testcase)
       % A scalar value is valid.
-      verifyWarningFree(testcase, @() mus1.CodeUtil.mustBeStrictAscend(0))
+      verifyWarningFree(testcase, @() mus2.CodeUtil.mustBeStrictAscend(0))
     end  % function
 
     function Test_2(testcase)
-      verifyWarningFree(testcase, @() mus1.CodeUtil.mustBeStrictAscend([0.1 0.2]))
+      verifyWarningFree(testcase, @() mus2.CodeUtil.mustBeStrictAscend([0.1 0.2]))
     end  % function
 
     function Test_3(testcase)
-      verifyWarningFree(testcase, @() mus1.CodeUtil.mustBeStrictAscend((-4 : 2)))
+      verifyWarningFree(testcase, @() mus2.CodeUtil.mustBeStrictAscend((-4 : 2)))
     end  % function
 
     function Test_error_1(testcase)
       verifyError(testcase, @() test_target, "mustBeStrictAscend:InvalidData")
       function test_target
-        mus1.CodeUtil.mustBeStrictAscend([2.2 0.1])
+        mus2.CodeUtil.mustBeStrictAscend([2.2 0.1])
       end  % nested function
     end  % function
 

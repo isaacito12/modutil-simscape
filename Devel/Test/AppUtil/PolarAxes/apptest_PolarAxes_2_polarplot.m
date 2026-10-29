@@ -14,7 +14,7 @@ if not(isMATLABReleaseOlderThan("R2025a"))
   main_figure.Theme = "dark";
 end  % if
 
-main_v_container = mus1.AppUtil.VerticalContainer(main_figure);
+main_v_container = mus2.AppUtil.VerticalContainer(main_figure);
 
 % -----------------------------------------------------------------------------
 
@@ -33,11 +33,11 @@ end  % function
 function build_gui(v_container)
 %%
 arguments (Input)
-  v_container (1,1) mus1.AppUtil.VerticalContainer
+  v_container (1,1) mus2.AppUtil.VerticalContainer
 end  % arguments
 
 v_layout = addVerticalGridLayout(v_container);
-pax_ui = mus1.AppUtil.Graphics.PolarAxes(v_layout);  % !test-target
+pax_ui = mus2.AppUtil.Graphics.PolarAxes(v_layout);  % !test-target
 pax_ui.ComponentHeight = 390;  % !test-target
 pax_ui.HighlightBackground = "on";
 

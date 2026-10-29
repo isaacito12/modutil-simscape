@@ -4,7 +4,7 @@ Version 7 for MATLAB R2025a or newer
 
 August 2025
 
-![AppUtil Logo](+mus1.AppUtil/AppUtil-icon-150x150.png)
+![AppUtil Logo](+mus2.AppUtil/AppUtil-icon-150x150.png)
 
 This is **AppUtil API**, MATLAB application programming interface (API)
 to build apps programatically using [`uifigure`][url-uifig] and
@@ -16,7 +16,7 @@ error handling, and the spacing and alignment of UI components,
 are handled by the API.
 
 To use AppUtil API, your MATLAB paths must include a folder
-which contains the `+mus1.AppUtil` folder.
+which contains the `+mus2.AppUtil` folder.
 
 The main window in AppUtil is `uifigure`.
 Components in AppUtil are placed in `uigridlayout` using

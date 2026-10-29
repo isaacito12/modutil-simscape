@@ -24,7 +24,7 @@ main_layout.RowSpacing = 0;
 
 % -----------------------------------------------------------------------------
 
-physical_unit_label_ui = mus1.AppUtil.Component.PhysicalUnitLabel(main_layout);
+physical_unit_label_ui = mus2.AppUtil.Component.PhysicalUnitLabel(main_layout);
 
 physical_unit_label_ui.UnitText = "m";
 

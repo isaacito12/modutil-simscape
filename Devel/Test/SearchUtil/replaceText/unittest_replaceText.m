@@ -46,7 +46,7 @@ classdef unittest_replaceText < matlab.unittest.TestCase
     function Error_1(testcase)
       verifyError(testcase, @test_target, "MATLAB:minrhs")
       function test_target()
-        mus1.SearchUtil.replaceText()  % !test-target
+        mus2.SearchUtil.replaceText()  % !test-target
       end  % function
     end  % function
 
@@ -54,7 +54,7 @@ classdef unittest_replaceText < matlab.unittest.TestCase
       target_file = which("SampleFile_replaceText_1.txt");
       verifyError(testcase, @test_target, "replaceText:InvalidTextPattern")
       function test_target
-        mus1.SearchUtil.replaceText(target_file)  % !test-target
+        mus2.SearchUtil.replaceText(target_file)  % !test-target
       end  % function
     end  % function
 
@@ -62,7 +62,7 @@ classdef unittest_replaceText < matlab.unittest.TestCase
       target_file = which("SampleFile_replaceText_1.txt");
       verifyError(testcase, @test_target, "replaceText:InvalidNewText")
       function test_target
-        mus1.SearchUtil.replaceText(target_file, TextPattern="programmatically")  % !test-target
+        mus2.SearchUtil.replaceText(target_file, TextPattern="programmatically")  % !test-target
       end  % function
     end  % function
 
@@ -73,12 +73,12 @@ classdef unittest_replaceText < matlab.unittest.TestCase
       original_lines = readlines(target_file);
       verifyTrue(testcase, contains(original_lines(2), "modified"))
 
-      session = mus1.SearchUtil.replaceText(target_file, DryRun=false, TextPattern="modified", NewText="edited");  % !test-target
+      session = mus2.SearchUtil.replaceText(target_file, DryRun=false, TextPattern="modified", NewText="edited");  % !test-target
       verifyEqual(testcase, height(session.NumLines), 1)
       actual_lines = readlines(target_file);
       verifyTrue(testcase, contains(actual_lines(2), "edited"))
 
-      session = mus1.SearchUtil.replaceText(target_file, DryRun=false, TextPattern="edited", NewText="modified");  % !test-target
+      session = mus2.SearchUtil.replaceText(target_file, DryRun=false, TextPattern="edited", NewText="modified");  % !test-target
       verifyEqual(testcase, height(session.NumLines), 1)
       actual_lines = readlines(target_file);
       verifyTrue(testcase, contains(actual_lines(2), "modified"))
@@ -92,7 +92,7 @@ classdef unittest_replaceText < matlab.unittest.TestCase
       file_paths = matlab.buildtool.io.FileCollection.fromPaths(fullfile(pwd, "**", "sample*.txt")).paths';
       file_paths = extractAfter(file_paths, pwd + ("/"|"\"));
 
-      result = mus1.SearchUtil.replaceText( ...
+      result = mus2.SearchUtil.replaceText( ...
         file_paths, ...
         DryRun = true, ...
         TextPattern = letterBoundary("start") + ("cat"|"night") + letterBoundary("end"), ...

@@ -23,7 +23,7 @@ set_param(block_path, initial_position = "0")
 set_param(block_path, initial_position_unit = "m")
 %[text] Read the block parameters and visualize. Visually inspect that the result is consistent with the above parameter settings. (Validation of values should be performed in the unit test.)
 % !inspection-target
-mus1.sim.ElevationProfile.plotRoadGradeProfileBlock(block_path) %[output:518a116d]
+mus2.sim.ElevationProfile.plotRoadGradeProfileBlock(block_path) %[output:518a116d]
 %[text] *Copyright 2026 The MathWorks, Inc.*
 
 %[appendix]{"version":"1.0"}

@@ -10,7 +10,7 @@ result_html_file = fullfile(pwd, "code-coverage-report_SpeedProfile.html");
 result_xml_file = fullfile(pwd, "code-coverage_SpeedProfile.xml");
 
 % Files to measure code coverage.
-coverage_target_namespace_1 = "mus1.sim.SpeedProfile";
+coverage_target_namespace_1 = "mus2.sim.SpeedProfile";
 
 % Files that implements tests. They must exist.
 test_files = [

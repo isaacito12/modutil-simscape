@@ -15,9 +15,9 @@ if not(isMATLABReleaseOlderThan("R2025a"))
   main_figure.Theme = "light";
 end  % if
 
-vertical_container = mus1.AppUtil.VerticalContainer(main_figure);
+vertical_container = mus2.AppUtil.VerticalContainer(main_figure);
 
-axes_ui = mus1.AppUtil.Graphics.Axes(addVerticalGridLayout(vertical_container));  % !test-target
+axes_ui = mus2.AppUtil.Graphics.Axes(addVerticalGridLayout(vertical_container));  % !test-target
 
 % Make axes UI taller than the app window.
 % Vertical scrollbar must appear when the app window appears.

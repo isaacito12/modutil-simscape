@@ -3,5 +3,5 @@
 
 % Copyright 2026 The MathWorks, Inc.
 
-result = mus1.ModelUtil.findAllSimscapeBlocks("DemoModel_findAllSimscapeBlocks_1_24b");
+result = mus2.ModelUtil.findAllSimscapeBlocks("DemoModel_findAllSimscapeBlocks_1_24b");
 disp(result)

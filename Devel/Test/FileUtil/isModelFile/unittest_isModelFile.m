@@ -38,7 +38,7 @@ classdef unittest_isModelFile < matlab.unittest.TestCase
     function Test_1(testcase)
       verifyError(testcase, @() test_target, "MATLAB:minrhs")
       function test_target
-        mus1.FileUtil.isModelFile()
+        mus2.FileUtil.isModelFile()
       end  % nested function
     end  % function
 
@@ -49,7 +49,7 @@ classdef unittest_isModelFile < matlab.unittest.TestCase
       mdlfile_collection = matlab.buildtool.io.FileCollection.fromPaths(fullfile(pwd, "**/*.mdl"));
       verifyTrue(testcase, not(isempty(mdlfile_collection)))
       mdlfiles = mdlfile_collection.paths';
-      tf = mus1.FileUtil.isModelFile(mdlfiles);
+      tf = mus2.FileUtil.isModelFile(mdlfiles);
       verifyTrue(testcase, all(tf))
     end  % function
 
@@ -58,7 +58,7 @@ classdef unittest_isModelFile < matlab.unittest.TestCase
       slxfile_collection = matlab.buildtool.io.FileCollection.fromPaths(fullfile(pwd, "**/*.slx"));
       verifyTrue(testcase, not(isempty(slxfile_collection)))
       slxfiles = slxfile_collection.paths';
-      tf = mus1.FileUtil.isModelFile(slxfiles);
+      tf = mus2.FileUtil.isModelFile(slxfiles);
       verifyTrue(testcase, all(tf))
     end  % function
 

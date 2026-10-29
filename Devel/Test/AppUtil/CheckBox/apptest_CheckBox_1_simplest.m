@@ -19,7 +19,7 @@ app_layout.RowSpacing = 0;
 
 %%
 
-check_box_ui = mus1.AppUtil.Component.CheckBox(app_layout);  % !test-target
+check_box_ui = mus2.AppUtil.Component.CheckBox(app_layout);  % !test-target
 check_box_ui.MainFigure = main_figure;
 check_box_ui.ValueChangedCallback = @() disp("Testing check box");
 

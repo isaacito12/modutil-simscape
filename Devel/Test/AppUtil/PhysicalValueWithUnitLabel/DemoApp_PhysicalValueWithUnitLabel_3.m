@@ -15,7 +15,7 @@ if not(isMATLABReleaseOlderThan("R2025a"))
   main_figure.Theme = "dark";
 end  % if
 
-v_container = mus1.AppUtil.VerticalContainer(main_figure);
+v_container = mus2.AppUtil.VerticalContainer(main_figure);
 
 % -----------------------------------------------------------------------------
 % !test-target
@@ -24,7 +24,7 @@ v_container = mus1.AppUtil.VerticalContainer(main_figure);
 % This is the intended way of building this component.
 % Leave ValueText unspecified here, and specify it in a place which is more appropriate.
 v_layout = addVerticalGridLayout(v_container);
-physval_ui_1 = mus1.AppUtil.Component.PhysicalValueWithUnitLabel(v_layout);
+physval_ui_1 = mus2.AppUtil.Component.PhysicalValueWithUnitLabel(v_layout);
 physval_ui_1.NameText = "Parameter 1";
 physval_ui_1.UnitText = "m";
 physval_ui_1.ValueChangedCallback = @() callback1();
@@ -35,7 +35,7 @@ physval_ui_1.HighlightBackground = "off";
 % The way they work is the same.
 % Note that the name-value argument style is not a constructor argument.
 v_layout = addVerticalGridLayout(v_container);
-physval_ui_2 = mus1.AppUtil.Component.PhysicalValueWithUnitLabel(v_layout, UnitText="N");
+physval_ui_2 = mus2.AppUtil.Component.PhysicalValueWithUnitLabel(v_layout, UnitText="N");
 physval_ui_2.NameText = "Parameter 2";
 physval_ui_2.ValueChangedCallback = @() callback1();
 physval_ui_2.HighlightBackground = "on";
@@ -43,7 +43,7 @@ physval_ui_2.HighlightBackground = "on";
 % Specify UnitAlias.
 % It implicitly defines the internal unit to be "1".
 v_layout = addVerticalGridLayout(v_container);
-physval_ui_3 = mus1.AppUtil.Component.PhysicalValueWithUnitLabel(v_layout);
+physval_ui_3 = mus2.AppUtil.Component.PhysicalValueWithUnitLabel(v_layout);
 physval_ui_3.NameText = "Parameter 3";
 physval_ui_3.UnitAlias = "\%";  % Use back-slash escaping for the latex interpreter.
 physval_ui_3.ValueChangedCallback = @() callback1();
@@ -53,7 +53,7 @@ physval_ui_3.HighlightBackground = "off";
 % The internal unit is "1".
 % Make the value text read-only.
 v_layout = addVerticalGridLayout(v_container);
-physval_ui_4 = mus1.AppUtil.Component.PhysicalValueWithUnitLabel(v_layout);
+physval_ui_4 = mus2.AppUtil.Component.PhysicalValueWithUnitLabel(v_layout);
 physval_ui_4.NameText = "Parameter 4";
 physval_ui_4.UnitAlias = "";
 physval_ui_4.ReadOnlyValueText = true;

@@ -33,68 +33,68 @@ classdef unittest_squashCodeText < matlab.unittest.TestCase
     % Before each function in this section runs, functions defined in the TestMethodSetup section run.
 
     function Test_1(testcase)
-      t = mus1.CodeUtil.squashCodeText("");
+      t = mus2.CodeUtil.squashCodeText("");
       verifyEqual(testcase, t, "")
     end  % function
 
     function Test_2(testcase)
-      t = mus1.CodeUtil.squashCodeText("1");
+      t = mus2.CodeUtil.squashCodeText("1");
       verifyEqual(testcase, t, "1")
     end  % function
 
     function Test_3(testcase)
-      t = mus1.CodeUtil.squashCodeText("  a  ,  b  ,  c  ");
+      t = mus2.CodeUtil.squashCodeText("  a  ,  b  ,  c  ");
       verifyEqual(testcase, t, "a, b, c")
     end  % function
 
     function Test_4(testcase)
-      t = mus1.CodeUtil.squashCodeText("  a    b    c  ");
+      t = mus2.CodeUtil.squashCodeText("  a    b    c  ");
       verifyEqual(testcase, t, "a, b, c")
     end  % function
 
     % -------------------------------------------------------------------------
 
     function TestRowVector_1(testcase)
-      t = mus1.CodeUtil.squashCodeText("[1, 2, 3]");
+      t = mus2.CodeUtil.squashCodeText("[1, 2, 3]");
       verifyEqual(testcase, t, "[1, 2, 3]")
     end  % function
 
     function TestRowVector_2(testcase)
-      t = mus1.CodeUtil.squashCodeText("  [  a  ,  b  ,  c  ]  ");
+      t = mus2.CodeUtil.squashCodeText("  [  a  ,  b  ,  c  ]  ");
       verifyEqual(testcase, t, "[a, b, c]")
     end  % function
 
     function TestRowVector_3(testcase)
-      t = mus1.CodeUtil.squashCodeText("  [  a    b    c  ]  ");
+      t = mus2.CodeUtil.squashCodeText("  [  a    b    c  ]  ");
       verifyEqual(testcase, t, "[a, b, c]")
     end  % function
 
     % -------------------------------------------------------------------------
 
     function TestColumnVector_1(testcase)
-      t = mus1.CodeUtil.squashCodeText("[1; 2; 3]");
+      t = mus2.CodeUtil.squashCodeText("[1; 2; 3]");
       verifyEqual(testcase, t, "[1; 2; 3]")
     end  % function
 
     function TestColumnVector_2(testcase)
-      t = mus1.CodeUtil.squashCodeText("  [  1  ;  2  ;  3  ]  ");
+      t = mus2.CodeUtil.squashCodeText("  [  1  ;  2  ;  3  ]  ");
       verifyEqual(testcase, t, "[1; 2; 3]")
     end  % function
 
     % -------------------------------------------------------------------------
 
     function TestMatrix_1(testcase)
-      t = mus1.CodeUtil.squashCodeText("[1,2; 3,4]");
+      t = mus2.CodeUtil.squashCodeText("[1,2; 3,4]");
       verifyEqual(testcase, t, "[1, 2; 3, 4]")
     end  % function
 
     function TestMatrix_2(testcase)
-      t = mus1.CodeUtil.squashCodeText("  [  1  ,  2  ;  3  ,  4  ]  ");
+      t = mus2.CodeUtil.squashCodeText("  [  1  ,  2  ;  3  ,  4  ]  ");
       verifyEqual(testcase, t, "[1, 2; 3, 4]")
     end  % function
 
     function TestMatrix_3(testcase)
-      t = mus1.CodeUtil.squashCodeText("  [  1    2  ;  3    4  ]  ");
+      t = mus2.CodeUtil.squashCodeText("  [  1    2  ;  3    4  ]  ");
       verifyEqual(testcase, t, "[1, 2; 3, 4]")
     end  % function
 

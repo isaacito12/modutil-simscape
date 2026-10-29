@@ -36,7 +36,7 @@ classdef unittest_ElevationProfile_plotProfile < matlab.unittest.TestCase
     function test_newFigure_bothPlots(testcase)
       %%
       % Without ParentAxes: a new figure with a tiled layout of two plots.
-      fig = mus1.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:});
+      fig = mus2.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:});
       verifyClass(testcase, fig, "matlab.ui.Figure")
       t_layout = findobj(fig, Type="tiledlayout");
       verifyNumElements(testcase, t_layout, 1)
@@ -48,12 +48,12 @@ classdef unittest_ElevationProfile_plotProfile < matlab.unittest.TestCase
     function test_newFigure_show(testcase)
       %%
       % Show selects the plots.
-      fig = mus1.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, Show="elevation");
+      fig = mus2.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, Show="elevation");
       ax = findobj(fig, Type="axes");
       verifyNumElements(testcase, ax, 1)
       verifyEqual(testcase, string(ax.Title.String), "Elevation")
 
-      fig = mus1.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, Show="grade");
+      fig = mus2.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, Show="grade");
       ax = findobj(fig, Type="axes");
       verifyNumElements(testcase, ax, 1)
       verifyEqual(testcase, string(ax.Title.String), "Road grade")
@@ -63,7 +63,7 @@ classdef unittest_ElevationProfile_plotProfile < matlab.unittest.TestCase
       %%
       % Without an output argument, the figure is created and not returned.
       num_figures = numel(findall(groot, Type="figure"));
-      mus1.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:});
+      mus2.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:});
       verifyEqual(testcase, numel(findall(groot, Type="figure")), num_figures + 1)
     end  % function
 
@@ -75,7 +75,7 @@ classdef unittest_ElevationProfile_plotProfile < matlab.unittest.TestCase
       fig = figure(Visible="off");
       other_ax = axes(fig, Position=[0.1 0.1 0.3 0.3]);
       ax = axes(fig, Position=[0.6 0.1 0.3 0.3]);
-      h = mus1.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ParentAxes=ax, Show="elevation");
+      h = mus2.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ParentAxes=ax, Show="elevation");
       verifySameHandle(testcase, h, ax)
       verifyTrue(testcase, isvalid(other_ax))
       verifyEmpty(testcase, findobj(fig, Type="tiledlayout"))
@@ -97,7 +97,7 @@ classdef unittest_ElevationProfile_plotProfile < matlab.unittest.TestCase
       btn = uibutton(grid_layout);
       btn.Layout.Column = 1;
       h = verifyWarningFree(testcase, ...
-        @() mus1.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ParentAxes=ax, Show="grade"));
+        @() mus2.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ParentAxes=ax, Show="grade"));
       verifySameHandle(testcase, h, ax)
       verifyTrue(testcase, isvalid(btn))
       verifyEqual(testcase, [ax.Layout.Row, ax.Layout.Column], [1 2])
@@ -109,7 +109,7 @@ classdef unittest_ElevationProfile_plotProfile < matlab.unittest.TestCase
       % Hold off: the axes content is replaced, and hold stays off.
       ax = axes(figure(Visible="off"));
       plot(ax, 1:3, 1:3)
-      mus1.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ParentAxes=ax, Show="elevation");
+      mus2.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ParentAxes=ax, Show="elevation");
       verifyNumElements(testcase, findobj(ax, Type="line"), 1)
       verifyFalse(testcase, ishold(ax))
     end  % function
@@ -120,7 +120,7 @@ classdef unittest_ElevationProfile_plotProfile < matlab.unittest.TestCase
       ax = axes(figure(Visible="off"));
       plot(ax, 1:3, 1:3)
       hold(ax, "on")
-      mus1.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ParentAxes=ax, Show="elevation");
+      mus2.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ParentAxes=ax, Show="elevation");
       verifyNumElements(testcase, findobj(ax, Type="line"), 2)
       verifyTrue(testcase, ishold(ax))
     end  % function
@@ -129,13 +129,13 @@ classdef unittest_ElevationProfile_plotProfile < matlab.unittest.TestCase
       %%
       % PlotBaseData adds the base points to the road grade plot.
       ax = axes(figure(Visible="off"));
-      mus1.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ParentAxes=ax, Show="grade");
+      mus2.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ParentAxes=ax, Show="grade");
       sc = findobj(ax, Type="scatter");
       verifyNumElements(testcase, sc, 1)
       verifyEqual(testcase, sc.XData, [0 50 100])
       verifyEqual(testcase, sc.YData, [0 10 10])
 
-      mus1.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ParentAxes=ax, Show="grade", PlotBaseData=false);
+      mus2.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ParentAxes=ax, Show="grade", PlotBaseData=false);
       verifyEmpty(testcase, findobj(ax, Type="scatter"))
     end  % function
 
@@ -143,14 +143,14 @@ classdef unittest_ElevationProfile_plotProfile < matlab.unittest.TestCase
       %%
       % simscape.Value data: the labels show the units; the base data use the unit of the refined data.
       ax = axes(figure(Visible="off"));
-      mus1.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ...
+      mus2.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ...
         RefinedHorizontalDistance = simscape.Value((0:10:100)/1000, "km"), ...
         BaseHorizontalDistance = simscape.Value([0 50 100], "m"), ...
         ParentAxes=ax, Show="grade");
       verifyEqual(testcase, string(ax.XLabel.String), "Horizontal position, x (km)")
       verifyEqual(testcase, findobj(ax, Type="scatter").XData, [0 0.05 0.1], AbsTol=1e-15)
 
-      mus1.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ...
+      mus2.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ...
         RefinedElevation = simscape.Value(0:0.5:5, "m"), ParentAxes=ax, Show="elevation");
       verifyEqual(testcase, string(ax.YLabel.String), "m")
     end  % function
@@ -159,7 +159,7 @@ classdef unittest_ElevationProfile_plotProfile < matlab.unittest.TestCase
       %%
       % DataSource="table": the default table works (no base data without custom properties).
       ax = axes(figure(Visible="off"));
-      mus1.sim.ElevationProfile.plotProfile(DataSource="table", ParentAxes=ax, Show="grade");
+      mus2.sim.ElevationProfile.plotProfile(DataSource="table", ParentAxes=ax, Show="grade");
       verifyNumElements(testcase, findobj(ax, Type="line"), 1)
       verifyEmpty(testcase, findobj(ax, Type="scatter"))
 
@@ -171,7 +171,7 @@ classdef unittest_ElevationProfile_plotProfile < matlab.unittest.TestCase
       tbl.Properties.CustomProperties.HorizontalDistance_value = [0 0.1];
       tbl.Properties.CustomProperties.HorizontalDistance_unit = "km";
       tbl.Properties.CustomProperties.RoadGradePercent = [0 10];
-      mus1.sim.ElevationProfile.plotProfile(DataSource="table", ProfileTable=tbl, ParentAxes=ax, Show="grade");
+      mus2.sim.ElevationProfile.plotProfile(DataSource="table", ProfileTable=tbl, ParentAxes=ax, Show="grade");
       sc = findobj(ax, Type="scatter");
       verifyNumElements(testcase, sc, 1)
       verifyEqual(testcase, sc.XData, [0 100], AbsTol=1e-12)
@@ -183,7 +183,7 @@ classdef unittest_ElevationProfile_plotProfile < matlab.unittest.TestCase
       % One axes holds one plot.
       ax = axes(figure(Visible="off"));
       verifyError(testcase, ...
-        @() mus1.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ParentAxes=ax), ...
+        @() mus2.sim.ElevationProfile.plotProfile(testcase.DirectArgs{:}, ParentAxes=ax), ...
         "plotProfile:ParentAxesNeedsOnePlot")
       verifyEmpty(testcase, findobj(ax, Type="line"))
     end  % function

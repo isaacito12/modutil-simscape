@@ -33,44 +33,44 @@ classdef unittest_findLookupTable1DBlocks < matlab.unittest.TestCase
     function ErrorTest_1(testcase)
       verifyError(testcase, @test_target, "Simulink:Commands:OpenSystemUnknownSystem")
       function test_target()
-        mus1.ModelUtil.findLookupTable1DBlocks("dummy_model_name")
+        mus2.ModelUtil.findLookupTable1DBlocks("dummy_model_name")
       end  % nested function
     end  % function
 
     %%
 
     function PassingTest_1(~)
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         model_name = "testmodel_findLookupTable1DBlocks_refsub_24b";
       else
         model_name = "testmodel_findLookupTable1DBlocks_refsub";
       end  % if
       load_system(model_name)
-      mus1.ModelUtil.findLookupTable1DBlocks;  % !test-target
+      mus2.ModelUtil.findLookupTable1DBlocks;  % !test-target
     end  % function
 
     function PassingTest_2(~)
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         model_name = "testmodel_findLookupTable1DBlocks_refsub_24b";
       else
         model_name = "testmodel_findLookupTable1DBlocks_refsub";
       end  % if
       load_system(model_name)
-      mus1.ModelUtil.findLookupTable1DBlocks(gcs);  % !test-target
+      mus2.ModelUtil.findLookupTable1DBlocks(gcs);  % !test-target
     end  % function
 
     function PassingTest_3(~)
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         model_name = "testmodel_findLookupTable1DBlocks_refsub_24b";
       else
         model_name = "testmodel_findLookupTable1DBlocks_refsub";
       end  % if
       load_system(model_name)
-      mus1.ModelUtil.findLookupTable1DBlocks(gcs + "/Subsystem");  % !test-target
+      mus2.ModelUtil.findLookupTable1DBlocks(gcs + "/Subsystem");  % !test-target
     end  % function
 
     function PassingTest_4(~)
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         demo_findLookupTable1DBlocks_24b
       else
         demo_findLookupTable1DBlocks
@@ -80,15 +80,15 @@ classdef unittest_findLookupTable1DBlocks < matlab.unittest.TestCase
     %%
 
     function TestDefault(testcase)
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         model_name = "testmodel_findLookupTable1DBlocks_refsub_24b";
       else
         model_name = "testmodel_findLookupTable1DBlocks_refsub";
       end  % if
       load_system(model_name)
-      blocks = mus1.ModelUtil.findLookupTable1DBlocks;  % !test-target
+      blocks = mus2.ModelUtil.findLookupTable1DBlocks;  % !test-target
 
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         expected = [
           "testmodel_findLookupTable1DBlocks_refsub_24b/PS Lookup Table (1D)"
           "testmodel_findLookupTable1DBlocks_refsub_24b/PS Lookup Table (1D)1"
@@ -122,15 +122,15 @@ classdef unittest_findLookupTable1DBlocks < matlab.unittest.TestCase
     end  % function
 
     function TestSubsystemPath(testcase)
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         model_name = "testmodel_findLookupTable1DBlocks_refsub_24b";
       else
         model_name = "testmodel_findLookupTable1DBlocks_refsub";
       end  % if
       load_system(model_name)
-      blocks = mus1.ModelUtil.findLookupTable1DBlocks(gcs + "/Subsystem");  % !test-target
+      blocks = mus2.ModelUtil.findLookupTable1DBlocks(gcs + "/Subsystem");  % !test-target
 
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         expected = [
           "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/PS Lookup Table (1D)"
           "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/Subsystem/PS Lookup Table (1D)"
@@ -154,15 +154,15 @@ classdef unittest_findLookupTable1DBlocks < matlab.unittest.TestCase
     end  % function
 
     function TestSearchDepth(testcase)
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         model_name = "testmodel_findLookupTable1DBlocks_refsub_24b";
       else
         model_name = "testmodel_findLookupTable1DBlocks_refsub";
       end  % if
       load_system(model_name)
-      blocks = mus1.ModelUtil.findLookupTable1DBlocks(gcs + "/Subsystem", SearchDepth=1);
+      blocks = mus2.ModelUtil.findLookupTable1DBlocks(gcs + "/Subsystem", SearchDepth=1);
 
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         expected = [
           "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/PS Lookup Table (1D)"
           "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/1-D Lookup" + newline + "Table"

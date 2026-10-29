@@ -68,7 +68,7 @@ classdef uitest_WindowHeader < matlab.uitest.TestCase
     %% Gesture test
 
     function Gesture_1(testcase)
-      if mus1.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping (the test is not running within the specified local path.)")
 
         return

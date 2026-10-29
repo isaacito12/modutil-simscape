@@ -45,7 +45,7 @@ classdef unittest_findAllSimscapeBlocks < matlab.unittest.TestCase
     function Error_1(testcase)
       verifyError(testcase, @test_target, "findAllSimscapeBlocks:ModelNotSpecified")
       function test_target
-        mus1.ModelUtil.findAllSimscapeBlocks  % !test-target
+        mus2.ModelUtil.findAllSimscapeBlocks  % !test-target
       end  % nested function
     end  % function
 
@@ -53,13 +53,13 @@ classdef unittest_findAllSimscapeBlocks < matlab.unittest.TestCase
     % Other tests
 
     function Test_1(testcase)
-      result = mus1.ModelUtil.findAllSimscapeBlocks("EmptyModel_findAllSimscapeBlocks_24b");  % !test-target
+      result = mus2.ModelUtil.findAllSimscapeBlocks("EmptyModel_findAllSimscapeBlocks_24b");  % !test-target
       verifyTrue(testcase, isempty(result))
     end  % function
 
     function Test_2(testcase)
       model_name = "DemoModel_findAllSimscapeBlocks_1_24b";
-      result = mus1.ModelUtil.findAllSimscapeBlocks(model_name);  % !test-target
+      result = mus2.ModelUtil.findAllSimscapeBlocks(model_name);  % !test-target
 
       block_paths = [
         "/Mass"

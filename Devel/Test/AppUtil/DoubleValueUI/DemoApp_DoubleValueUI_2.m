@@ -12,7 +12,7 @@ if not(isMATLABReleaseOlderThan("R2025a"))
   main_figure.Theme = "light";
 end  % if
 
-app_window = mus1.AppUtil.AppWindow(main_figure, SourceFile=mfilename);
+app_window = mus2.AppUtil.AppWindow(main_figure, SourceFile=mfilename);
 app_window.Name = "Test";
 app_window.Width = 500;
 app_window.Height = 200;
@@ -24,8 +24,8 @@ app_v_container = app_window.MainVerticalContainer;
 
 v_layout = addVerticalGridLayout(app_v_container);
 
-dvalue_ui_1 = mus1.AppUtil.Component.DoubleValueUI(v_layout);
-dvalue_ui_1.NameText = mus1.CodeUtil.i18n("Double value 1");
+dvalue_ui_1 = mus2.AppUtil.Component.DoubleValueUI(v_layout);
+dvalue_ui_1.NameText = mus2.CodeUtil.i18n("Double value 1");
 dvalue_ui_1.ValueText = "1.2";
 
 % -----------------------------------------------------------------------------
@@ -33,8 +33,8 @@ dvalue_ui_1.ValueText = "1.2";
 
 v_layout = addVerticalGridLayout(app_v_container);
 
-dvalue_ui_2 = mus1.AppUtil.Component.DoubleValueUI(v_layout);
-dvalue_ui_2.NameText = mus1.CodeUtil.i18n("Double value 2");
+dvalue_ui_2 = mus2.AppUtil.Component.DoubleValueUI(v_layout);
+dvalue_ui_2.NameText = mus2.CodeUtil.i18n("Double value 2");
 
 % Info UI must appear when the app window appears.
 dvalue_ui_2.ValueText = "[0, 2*pi]";
@@ -44,8 +44,8 @@ dvalue_ui_2.ValueText = "[0, 2*pi]";
 
 v_layout = addVerticalGridLayout(app_v_container);
 
-dvalue_ui_3 = mus1.AppUtil.Component.DoubleValueUI(v_layout);
-dvalue_ui_3.NameText = mus1.CodeUtil.i18n("Double value 3");
+dvalue_ui_3 = mus2.AppUtil.Component.DoubleValueUI(v_layout);
+dvalue_ui_3.NameText = mus2.CodeUtil.i18n("Double value 3");
 dvalue_ui_3.ValueText = "magic(2)";
 
 % -----------------------------------------------------------------------------
@@ -53,8 +53,8 @@ dvalue_ui_3.ValueText = "magic(2)";
 
 v_layout = addVerticalGridLayout(app_v_container);
 
-dvalue_ui_4 = mus1.AppUtil.Component.DoubleValueUI(v_layout);
-dvalue_ui_4.NameText = mus1.CodeUtil.i18n("Double value 4");
+dvalue_ui_4 = mus2.AppUtil.Component.DoubleValueUI(v_layout);
+dvalue_ui_4.NameText = mus2.CodeUtil.i18n("Double value 4");
 dvalue_ui_4.ValueText = "magic(5)";
 
 % Adjust component widths using uigridlayout's directives.

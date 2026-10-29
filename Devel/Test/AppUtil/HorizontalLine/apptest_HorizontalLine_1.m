@@ -22,7 +22,7 @@ main_grid.RowSpacing = 0;
 
 %%
 
-mus1.AppUtil.Component.HorizontalLine(main_grid);  % !test-target
+mus2.AppUtil.Component.HorizontalLine(main_grid);  % !test-target
 
 %%
 if not(isMATLABReleaseOlderThan("R2025a"))

@@ -11,18 +11,18 @@ main_figure.Name = "Test";
 main_figure.Position(3) = 500;  % width
 main_figure.Position(4) = 300;  % height
 
-v_container = mus1.AppUtil.VerticalContainer(main_figure);
+v_container = mus2.AppUtil.VerticalContainer(main_figure);
 
 % -----------------------------------------------------------------------------
 
 v_layout = addVerticalGridLayout(v_container);
-unit_ui_1 = mus1.AppUtil.Component.PhysicalUnitLabel(v_layout);
+unit_ui_1 = mus2.AppUtil.Component.PhysicalUnitLabel(v_layout);
 unit_ui_1.UnitText = "m";
 unit_ui_1.UnitChangedCallback = @() react_UnitLabelChanged(unit_ui_1);
 unit_ui_1.HighlightBackground = "off";
 
 v_layout = addVerticalGridLayout(v_container);
-unit_ui_2 = mus1.AppUtil.Component.PhysicalUnitLabel(v_layout);
+unit_ui_2 = mus2.AppUtil.Component.PhysicalUnitLabel(v_layout);
 unit_ui_2.UnitText = "s";
 unit_ui_2.UnitChangedCallback = @() react_UnitLabelChanged(unit_ui_2);
 unit_ui_2.HighlightBackground = "on";

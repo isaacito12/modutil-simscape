@@ -23,60 +23,60 @@ if not(isMATLABReleaseOlderThan("R2025a"))
   main_figure.Theme = "light";
 end  % if
 
-v_container = mus1.AppUtil.VerticalContainer(main_figure);
+v_container = mus2.AppUtil.VerticalContainer(main_figure);
 
 % -----------------------------------------------------------------------------
-h_container = mus1.AppUtil.HorizontalContainer(addVerticalGridLayout(v_container));
+h_container = mus2.AppUtil.HorizontalContainer(addVerticalGridLayout(v_container));
 
-editfield_ui = mus1.AppUtil.Component.EditField(addHorizontalGridLayout(h_container));
+editfield_ui = mus2.AppUtil.Component.EditField(addHorizontalGridLayout(h_container));
 editfield_ui.MainEditField.Placeholder = "(edit field)";
 
-dropdown_ui = mus1.AppUtil.Component.DropDown(addHorizontalGridLayout(h_container));
+dropdown_ui = mus2.AppUtil.Component.DropDown(addHorizontalGridLayout(h_container));
 dropdown_ui.Items = ["1", "2"];
 dropdown_ui.Value = "1";
 
-editfield_ui = mus1.AppUtil.Component.EditField(addHorizontalGridLayout(h_container));
+editfield_ui = mus2.AppUtil.Component.EditField(addHorizontalGridLayout(h_container));
 editfield_ui.MainEditField.Placeholder = "(edit field)";
 editfield_ui.HighlightBackground = "on";
 
-dropdown_ui = mus1.AppUtil.Component.DropDown(addHorizontalGridLayout(h_container));
+dropdown_ui = mus2.AppUtil.Component.DropDown(addHorizontalGridLayout(h_container));
 dropdown_ui.Items = ["1", "2"];
 dropdown_ui.Value = "1";
 dropdown_ui.HighlightBackground = "on";
 
-editfield_ui = mus1.AppUtil.Component.EditField(addHorizontalGridLayout(h_container));
+editfield_ui = mus2.AppUtil.Component.EditField(addHorizontalGridLayout(h_container));
 editfield_ui.MainEditField.Placeholder = "(edit field)";
 
-dropdown_ui = mus1.AppUtil.Component.DropDown(addHorizontalGridLayout(h_container));
+dropdown_ui = mus2.AppUtil.Component.DropDown(addHorizontalGridLayout(h_container));
 dropdown_ui.Items = ["1", "2"];
 dropdown_ui.Value = "1";
 
 % -----------------------------------------------------------------------------
-h_container = mus1.AppUtil.HorizontalContainer(addVerticalGridLayout(v_container));
+h_container = mus2.AppUtil.HorizontalContainer(addVerticalGridLayout(v_container));
 
-editfield_ui = mus1.AppUtil.Component.EditField(addHorizontalGridLayout(h_container));
+editfield_ui = mus2.AppUtil.Component.EditField(addHorizontalGridLayout(h_container));
 editfield_ui.MainEditField.Placeholder = "(edit field)";
 editfield_ui.HighlightBackground = "on";
 
-dropdown_ui = mus1.AppUtil.Component.DropDown(addHorizontalGridLayout(h_container));
+dropdown_ui = mus2.AppUtil.Component.DropDown(addHorizontalGridLayout(h_container));
 dropdown_ui.Editable = "on";
 dropdown_ui.Items = ["1", "2"];
 dropdown_ui.Value = "1";
 dropdown_ui.HighlightBackground = "on";
 
-editfield_ui = mus1.AppUtil.Component.EditField(addHorizontalGridLayout(h_container));
+editfield_ui = mus2.AppUtil.Component.EditField(addHorizontalGridLayout(h_container));
 editfield_ui.MainEditField.Placeholder = "(edit field)";
 
-dropdown_ui = mus1.AppUtil.Component.DropDown(addHorizontalGridLayout(h_container));
+dropdown_ui = mus2.AppUtil.Component.DropDown(addHorizontalGridLayout(h_container));
 dropdown_ui.Editable = "on";
 dropdown_ui.Items = ["1", "2"];
 dropdown_ui.Value = "1";
 
-editfield_ui = mus1.AppUtil.Component.EditField(addHorizontalGridLayout(h_container));
+editfield_ui = mus2.AppUtil.Component.EditField(addHorizontalGridLayout(h_container));
 editfield_ui.MainEditField.Placeholder = "(edit field)";
 editfield_ui.HighlightBackground = "on";
 
-dropdown_ui = mus1.AppUtil.Component.DropDown(addHorizontalGridLayout(h_container));
+dropdown_ui = mus2.AppUtil.Component.DropDown(addHorizontalGridLayout(h_container));
 dropdown_ui.Editable = "on";
 dropdown_ui.Items = ["1", "2"];
 dropdown_ui.Value = "1";

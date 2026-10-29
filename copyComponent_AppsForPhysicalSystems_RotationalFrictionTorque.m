@@ -22,7 +22,7 @@ repo_top_folder = repo.WorkingFolder;
 source_folder = fullfile(repo_top_folder, "Devel", "AppsForPhysicalSystems", "RotationalFrictionTorque");
 assert(isfolder(source_folder))
 
-destination_top_folder = fullfile(repo_top_folder, "Release-mus1", "ModelingUtilityForSimscape");
+destination_top_folder = fullfile(repo_top_folder, "Release-mus2", "ModelingUtilityForSimscape");
 safe_mkdir(destination_top_folder, NameValuePair.DryRun)
 
 destination_media_folder = fullfile(destination_top_folder, "media");
@@ -31,12 +31,12 @@ safe_mkdir(destination_media_folder, NameValuePair.DryRun)
 % -----------------------------------------------------------------------------
 % Copy releasing files.
 
-safe_copyfile(fullfile(source_folder, "mus1", "media", "screenshot-RotationalFrictionTorqueApp-light.png"), destination_media_folder, NameValuePair.DryRun)
+safe_copyfile(fullfile(source_folder, "mus2", "media", "screenshot-RotationalFrictionTorqueApp-light.png"), destination_media_folder, NameValuePair.DryRun)
 
 % ---
 
-safe_copyfile(fullfile(source_folder, "mus1", "mus1_RotationalFrictionTorqueApp.m"), destination_top_folder, NameValuePair.DryRun)
-safe_copyfile(fullfile(source_folder, "mus1", "RotationalFrictionTorqueApp_Description_mus1.html"), destination_top_folder, NameValuePair.DryRun)
+safe_copyfile(fullfile(source_folder, "mus2", "mus2_RotationalFrictionTorqueApp.m"), destination_top_folder, NameValuePair.DryRun)
+safe_copyfile(fullfile(source_folder, "mus2", "RotationalFrictionTorqueApp_Description_mus2.html"), destination_top_folder, NameValuePair.DryRun)
 safe_copyfile(fullfile(source_folder, "RotationalFrictionTorque_SampleModel_refsub_24b.mdl"), destination_top_folder, NameValuePair.DryRun)
 safe_copyfile(fullfile(source_folder, "RotationalFrictionTorque_SampleParams1.m"), destination_top_folder, NameValuePair.DryRun)
 safe_copyfile(fullfile(source_folder, "RotationalFrictionTorque_SampleParams2.m"), destination_top_folder, NameValuePair.DryRun)

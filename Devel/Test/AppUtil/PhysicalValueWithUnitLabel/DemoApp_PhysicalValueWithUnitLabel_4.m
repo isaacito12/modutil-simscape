@@ -11,7 +11,7 @@ main_figure.Name = "Test";
 main_figure.Position(3) = 640;  % width
 main_figure.Position(4) = 300;  % height
 
-v_container = mus1.AppUtil.VerticalContainer(main_figure);
+v_container = mus2.AppUtil.VerticalContainer(main_figure);
 
 % -----------------------------------------------------------------------------
 % !test-target
@@ -20,7 +20,7 @@ v_container = mus1.AppUtil.VerticalContainer(main_figure);
 % This is the intended way of building this component.
 % Leave ValueText unspecified here, and specify it in a place which is more appropriate.
 v_layout = addVerticalGridLayout(v_container);
-physval_ui_1 = mus1.AppUtil.Component.PhysicalValueWithUnitLabel(v_layout);
+physval_ui_1 = mus2.AppUtil.Component.PhysicalValueWithUnitLabel(v_layout);
 physval_ui_1.NameText = "Parameter 1";
 physval_ui_1.UnitText = "m";
 
@@ -29,7 +29,7 @@ physval_ui_1.UnitText = "m";
 % The way they work is the same.
 % Note that the name-value argument style is not a constructor argument.
 v_layout = addVerticalGridLayout(v_container);
-physval_ui_2 = mus1.AppUtil.Component.PhysicalValueWithUnitLabel(v_layout, UnitText="N");
+physval_ui_2 = mus2.AppUtil.Component.PhysicalValueWithUnitLabel(v_layout, UnitText="N");
 physval_ui_2.NameText = "Parameter 2";
 
 % -----------------------------------------------------------------------------

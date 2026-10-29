@@ -98,7 +98,7 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       % char_twoZones_zone2StartTime in unittest_SpeedProfile_getTimedProfile.
       % Replaces char_singleZone_endTime (Step 4a value 7.744270320, which depended on N).
 
-      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+      data = mus2.sim.SpeedProfile.buildSingleZoneData( ...
         HorizontalPosition = [4 5 6 7 8], ...
         SpeedProfile = [0 3 4 3 0], ...
         InitialTime = 5, ...
@@ -119,7 +119,7 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       % Replaces char_resolutionDependence.
 
       for num_interp = [5 7 13 41 401]
-        data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        data = mus2.sim.SpeedProfile.buildSingleZoneData( ...
           HorizontalPosition = [4 5 6 7 8], ...
           SpeedProfile = [0 3 4 3 0], ...
           NumInterp = num_interp );
@@ -136,7 +136,7 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       % matching the makima acceleration at x = 1) takes 0.4886.
       % Replaces test_firstSpeedEqualToThreshold_treatedAsZero (v(1) = 1e-6 with SpeedThreshold 1e-6).
 
-      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+      data = mus2.sim.SpeedProfile.buildSingleZoneData( ...
         HorizontalPosition = [0 1 2], ...
         SpeedProfile = [0 2 2], ...
         InitialTime = 0, ...
@@ -157,11 +157,11 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       % the first segment is an end cap in both cases. With makima on the first segment, the
       % duration jumped at the former SpeedThreshold: 2.2465 at 1e-6, 5.3552 at 2e-6.
       % This is why no threshold is needed for the end speeds.
-      data_rest = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+      data_rest = mus2.sim.SpeedProfile.buildSingleZoneData( ...
         HorizontalPosition = [4 5 6 7 8], SpeedProfile = [0 3 4 3 0], NumInterp = 41 );
 
       for first_speed = [1e-12 1e-6 2e-6 1e-4]
-        data_moving = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        data_moving = mus2.sim.SpeedProfile.buildSingleZoneData( ...
           HorizontalPosition = [4 5 6 7 8], SpeedProfile = [first_speed 3 4 3 0], NumInterp = 41 );
 
         verifyEqual(testcase, data_moving.Table1.TDerived(end), data_rest.Table1.TDerived(end), AbsTol=2*first_speed)
@@ -174,7 +174,7 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       % Constant speed 2 over a distance of 10 takes 10/2 = 5, at any resolution.
 
       for num_interp = [2 5 101]
-        data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        data = mus2.sim.SpeedProfile.buildSingleZoneData( ...
           HorizontalPosition = [0 10], SpeedProfile = [2 2], NumInterp = num_interp );
 
         verifyEqual(testcase, data.Table1.TDerived(end), 5, AbsTol=1e-12)
@@ -190,7 +190,7 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       % acceleration jumps at the start.)
 
       for num_interp = [2 5 101]
-        data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        data = mus2.sim.SpeedProfile.buildSingleZoneData( ...
           HorizontalPosition = [0 8], SpeedProfile = [0 4], NumInterp = num_interp );
 
         verifyEqual(testcase, data.Table1.TDerived(end), 5.489125293076002, AbsTol=1e-9)
@@ -205,7 +205,7 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       % Step 4b. x = [0 1 2], v = [0 2 0]: two end caps, a start and a mirrored stop.
       % Each takes 1, so the zone takes 2 and the peak speed is at t = 1.
 
-      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+      data = mus2.sim.SpeedProfile.buildSingleZoneData( ...
         HorizontalPosition = [0 1 2], SpeedProfile = [0 2 0], NumInterp = 41 );
 
       [~, k_peak] = max(data.Table1.VRefined);
@@ -224,7 +224,7 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       x = 0:4;
       vx = [1 5 3 4 2];
 
-      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+      data = mus2.sim.SpeedProfile.buildSingleZoneData( ...
         HorizontalPosition = x, SpeedProfile = vx, NumInterp = 7 );
 
       is_moving = (data.Table1.XRefined >= x(2)) & (data.Table1.XRefined <= x(end-1));
@@ -246,7 +246,7 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       x = 0:5;
       vx = [0 3 4 2 3 0];
 
-      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+      data = mus2.sim.SpeedProfile.buildSingleZoneData( ...
         HorizontalPosition = x, SpeedProfile = vx, NumInterp = 51 );
 
       x_refined = data.Table1.XRefined;
@@ -268,9 +268,9 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
 
       for vx = {[1 5 3 4 2], [0 3 4 2 0], [1 3]}
         x = linspace(0, 4, numel(vx{1}));
-        data_forward = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        data_forward = mus2.sim.SpeedProfile.buildSingleZoneData( ...
           HorizontalPosition = x, SpeedProfile = vx{1}, NumInterp = 41 );
-        data_backward = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        data_backward = mus2.sim.SpeedProfile.buildSingleZoneData( ...
           HorizontalPosition = x, SpeedProfile = fliplr(vx{1}), NumInterp = 41 );
 
         verifyEqual(testcase, data_forward.Table1.TDerived(end), data_backward.Table1.TDerived(end), AbsTol=1e-9)
@@ -285,7 +285,7 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       % estimated from the refined points on both sides of the junction. The caps also start and
       % stop with zero acceleration, so the first and last refined accelerations are small.
 
-      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+      data = mus2.sim.SpeedProfile.buildSingleZoneData( ...
         HorizontalPosition = [4 5 6 7 8], SpeedProfile = [0 3 4 3 0], NumInterp = 4001 );
 
       v = data.Table1.VRefined;
@@ -305,7 +305,7 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       % Step 4b. makima of x = 0:5, v = [0 6 0.3 0.3 6 0] dips below zero between x = 2 and 3
       % (minimum -0.297). This is rejected, even when no refined point falls on the dip.
 
-      verifyError(testcase, @() mus1.sim.SpeedProfile.buildSingleZoneData( ...
+      verifyError(testcase, @() mus2.sim.SpeedProfile.buildSingleZoneData( ...
         HorizontalPosition = 0:5, SpeedProfile = [0 6 0.3 0.3 6 0], NumInterp = 6 ), ...
         "buildSingleZoneData:NegativeSpeedNotAllowed")
 
@@ -318,7 +318,7 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       % with a non-finite input, because the zero is the inner knot of the two end caps.
 
       for vx = {[1 2 0 2 1], [0 2 0 2 0], [1 0 2]}
-        verifyError(testcase, @() mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        verifyError(testcase, @() mus2.sim.SpeedProfile.buildSingleZoneData( ...
           HorizontalPosition = 0:numel(vx{1})-1, SpeedProfile = vx{1}, NumInterp = 41 ), ...
           "buildSingleZoneData:SpeedProfileMustBePositive")
       end  % for
@@ -329,7 +329,7 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       %%
       % A zone with two points that starts and stops exactly at rest does not move.
 
-      verifyError(testcase, @() mus1.sim.SpeedProfile.buildSingleZoneData( ...
+      verifyError(testcase, @() mus2.sim.SpeedProfile.buildSingleZoneData( ...
         HorizontalPosition = [0 1], SpeedProfile = [0 0], NumInterp = 3 ), ...
         "buildSingleZoneData:ZoneMustMove")
 
@@ -342,7 +342,7 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       % almost stops again (about 0.016) before it reaches v = 1 at x = 1. The speed stays
       % nonnegative, and the knots keep their specified speeds.
 
-      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+      data = mus2.sim.SpeedProfile.buildSingleZoneData( ...
         HorizontalPosition = [0 1 2], SpeedProfile = [0 1 30], NumInterp = 2001 );
 
       v_refined = data.Table1.VRefined;
@@ -365,7 +365,7 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       num_interp = 41;
       grid_step = (x(end) - x(1)) / (num_interp - 1);
 
-      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+      data = mus2.sim.SpeedProfile.buildSingleZoneData( ...
         HorizontalPosition = x, SpeedProfile = [0 3 4 3 0], NumInterp = num_interp );  % !test-target
 
       x_refined = data.Table1.XRefined;
@@ -395,7 +395,7 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
         };
       for case_k = 1 : numel(cases)
         [x, vx, num_interp] = cases{case_k}{:};
-        data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        data = mus2.sim.SpeedProfile.buildSingleZoneData( ...
           HorizontalPosition = x, SpeedProfile = vx, NumInterp = num_interp );  % !test-target
 
         t_refined = data.Table1.TDerived;
@@ -422,7 +422,7 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
         };
       for case_k = 1 : numel(cases)
         [x, vx, num_interp, t_expected] = cases{case_k}{:};
-        data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        data = mus2.sim.SpeedProfile.buildSingleZoneData( ...
           HorizontalPosition = x, SpeedProfile = vx, NumInterp = num_interp );  % !test-target
 
         verifyEqual(testcase, data.Table3.TIdentified, t_expected', "Case " + case_k, AbsTol=1e-12)
@@ -440,7 +440,7 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       % rest took InitialMoveDuration, and 0 made two refined points have the same time
       % (cl-1-analysis.md, finding 4).
 
-      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+      data = mus2.sim.SpeedProfile.buildSingleZoneData( ...
         HorizontalPosition = [4 5 6 7 8], SpeedProfile = [0 3 4 3 0], NumInterp = 401 );
 
       verifyTrue(testcase, all(diff(data.Table1.TDerived) > 0))

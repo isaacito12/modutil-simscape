@@ -60,7 +60,7 @@ function cleanupRefsubTask(~)
 % starting test process. This prevents shadowing of "default_refsub" files, which is
 % necessary for some tests to properly run.
 target = "default_refsub";
-files = mus1.FileUtil.getFileFullPath(target, ReturnMultipleMatches=true, ReturnIfNotFound=true);
+files = mus2.FileUtil.getFileFullPath(target, ReturnMultipleMatches=true, ReturnIfNotFound=true);
 if isscalar(files) && (files == "")
 
   return

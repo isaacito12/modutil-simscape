@@ -21,7 +21,7 @@ main_layout.RowSpacing = 0;
 
 %%
 
-button_ui_1 = mus1.AppUtil.Component.StateButton(main_layout);  % !test-target
+button_ui_1 = mus2.AppUtil.Component.StateButton(main_layout);  % !test-target
 button_ui_1.MainFigure = main_figure;
 button_ui_1.ValueChangedCallback = @() disp("Testing state button: " + button_ui_1.Value);
 

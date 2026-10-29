@@ -21,7 +21,7 @@ main_grid.RowSpacing = 0;
 
 %%
 
-label_ui = mus1.AppUtil.Component.Label(main_grid);  % !test-target
+label_ui = mus2.AppUtil.Component.Label(main_grid);  % !test-target
 label_ui.MainFigure = main_figure;
 
 % Highlight the entire area of the test target component for visual inspection.

@@ -202,7 +202,7 @@ classdef unittest_RoadGradeProfile_SpeedProfile < matlab.unittest.TestCase
 
     function runValidationScript(testcase, target_name)
       %%
-      target_fullpath = mus1.FileUtil.getFileFullPath(target_name);
+      target_fullpath = mus2.FileUtil.getFileFullPath(target_name);
 
       % Make sure that the target file is in the same folder as this test file.
       verifyTrue(testcase, fileparts(target_fullpath) == string(fileparts(mfilename("fullpath"))))

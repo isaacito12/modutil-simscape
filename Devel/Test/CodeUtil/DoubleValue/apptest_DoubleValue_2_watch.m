@@ -7,10 +7,10 @@ arguments (Output)
 end  % arguments
 
 % Editable parameters
-double_value_length = mus1.CodeUtil.DoubleValue;  % !test-target
+double_value_length = mus2.CodeUtil.DoubleValue;  % !test-target
 
 % Derived (read-only) parameters
-double_value_area = mus1.CodeUtil.DoubleValue;  % !test-target
+double_value_area = mus2.CodeUtil.DoubleValue;  % !test-target
 
 % Set PreGet callbacks to derived parameters.
 addlistener(double_value_area, "MainDoubleValue", "PreGet", @(~,~) deriveArea(double_value_length, double_value_area));
@@ -40,8 +40,8 @@ end  % function
 function deriveArea(Length, Area)
 %%
 arguments (Input)
-  Length (1,:) mus1.CodeUtil.DoubleValue
-  Area (1,:) mus1.CodeUtil.DoubleValue
+  Length (1,:) mus2.CodeUtil.DoubleValue
+  Area (1,:) mus2.CodeUtil.DoubleValue
 end  % arguments
 Area.MainDoubleValue = (Length.MainDoubleValue).^2;
 end  % local function
@@ -49,8 +49,8 @@ end  % local function
 function app_struct = build_gui(double_value_length, double_value_area)
 %%
 arguments (Input)
-  double_value_length (1,:) mus1.CodeUtil.DoubleValue
-  double_value_area (1,:) mus1.CodeUtil.DoubleValue
+  double_value_length (1,:) mus2.CodeUtil.DoubleValue
+  double_value_area (1,:) mus2.CodeUtil.DoubleValue
 end  % arguments
 
 arguments (Output)
@@ -61,7 +61,7 @@ width_left_label = 140;
 
 main_figure = uifigure(Visible="off");
 
-app_window = mus1.AppUtil.AppWindow(main_figure, SourceFile=mfilename);
+app_window = mus2.AppUtil.AppWindow(main_figure, SourceFile=mfilename);
 app_window.Width = 500;
 app_window.Height = 200;
 app_window.Name = "Test";
@@ -70,51 +70,51 @@ main_vertical_container = app_window.MainVerticalContainer;
 
 % -----------------------------------------------------------------------------
 column_grid = addVerticalGridLayout(main_vertical_container);
-label_ui = mus1.AppUtil.Component.Label(column_grid);
+label_ui = mus2.AppUtil.Component.Label(column_grid);
 label_ui.Text = "Enter a value of type double."...
   + newline + "The value can also use base workspace variables.";
-label_ui.ComponentHeight = mus1.AppUtil.Constant.Height{"oneline"}*2;
+label_ui.ComponentHeight = mus2.AppUtil.Constant.Height{"oneline"}*2;
 
 % -----------------------------------------------------------------------------
 column_grid = addVerticalGridLayout(main_vertical_container);
-horizontal_container = mus1.AppUtil.HorizontalContainer(column_grid);
+horizontal_container = mus2.AppUtil.HorizontalContainer(column_grid);
 
 row_grid = addHorizontalGridLayout(horizontal_container, Width="fit");
-label_ui = mus1.AppUtil.Component.Label(row_grid);
+label_ui = mus2.AppUtil.Component.Label(row_grid);
 label_ui.Text = "Length, $L$";
 label_ui.ComponentWidth = width_left_label;
 
 row_grid = addHorizontalGridLayout(horizontal_container);
-length_ui = mus1.AppUtil.Component.EditField(row_grid);
+length_ui = mus2.AppUtil.Component.EditField(row_grid);
 length_ui.ValueChangedCallback = @() react_LengthUI_ValueChanged();
 
 % -----------------------------------------------------------------------------
 column_grid = addVerticalGridLayout(main_vertical_container);
-mus1.AppUtil.Component.HorizontalLine(column_grid);
+mus2.AppUtil.Component.HorizontalLine(column_grid);
 
 % -----------------------------------------------------------------------------
 column_grid = addVerticalGridLayout(main_vertical_container);
 
-label_ui = mus1.AppUtil.Component.Label(column_grid);
+label_ui = mus2.AppUtil.Component.Label(column_grid);
 label_ui.Text = "\textbf{Derived}";
 
 % -----------------------------------------------------------------------------
 column_grid = addVerticalGridLayout(main_vertical_container);
-horizontal_container = mus1.AppUtil.HorizontalContainer(column_grid);
+horizontal_container = mus2.AppUtil.HorizontalContainer(column_grid);
 
 row_grid = addHorizontalGridLayout(horizontal_container, Width="fit");
-label_ui = mus1.AppUtil.Component.Label(row_grid);
+label_ui = mus2.AppUtil.Component.Label(row_grid);
 label_ui.Text = "Area, $S=L^{2}$";
 label_ui.ComponentWidth = width_left_label;
 
 row_grid = addHorizontalGridLayout(horizontal_container);
-area_ui = mus1.AppUtil.Component.EditField(row_grid);
+area_ui = mus2.AppUtil.Component.EditField(row_grid);
 area_ui.ReadOnly = "on";
 
 % -----------------------------------------------------------------------------
 column_grid = addVerticalGridLayout(main_vertical_container);
 
-button_ui = mus1.AppUtil.Component.Button(column_grid);
+button_ui = mus2.AppUtil.Component.Button(column_grid);
 button_ui.ButtonWidth = 100;
 button_ui.HorizontalAlignment = "center";
 button_ui.Text = "Refresh";
@@ -123,7 +123,7 @@ button_ui.ButtonPushedCallback = @() react_ButtonPushed();
   function react_LengthUI_ValueChanged()
     double_value_length.ValueText = length_ui.Value;
     S = double_value_area.MainDoubleValue;
-    area_ui.Value = mus1.CodeUtil.stringify(S);
+    area_ui.Value = mus2.CodeUtil.stringify(S);
   end  % nested function
 
   function react_ButtonPushed()

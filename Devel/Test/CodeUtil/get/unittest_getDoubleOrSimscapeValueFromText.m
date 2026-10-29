@@ -36,66 +36,66 @@ classdef unittest_getDoubleOrSimscapeValueFromText < matlab.unittest.TestCase
     % Check that models, scripts, functions, and classes run right out of the box.
 
     function PassingTest_1(~)
-      mus1.CodeUtil.getDoubleOrSimscapeValueFromText;
+      mus2.CodeUtil.getDoubleOrSimscapeValueFromText;
     end  % function
 
     %% Tests
 
     function Test_default_1(testcase)
-      x = mus1.CodeUtil.getDoubleOrSimscapeValueFromText;
+      x = mus2.CodeUtil.getDoubleOrSimscapeValueFromText;
       verifyEqual(testcase, x, nan)
     end  % function
 
     function Test_empty_text_1(testcase)
-      x = mus1.CodeUtil.getDoubleOrSimscapeValueFromText("");
+      x = mus2.CodeUtil.getDoubleOrSimscapeValueFromText("");
       verifyEqual(testcase, x, nan)
     end  % function
 
     function Test_empty_text_2(testcase)
-      x = mus1.CodeUtil.getDoubleOrSimscapeValueFromText(" ");
+      x = mus2.CodeUtil.getDoubleOrSimscapeValueFromText(" ");
       verifyEqual(testcase, x, nan)
     end  % function
 
     % -------------------------------------------------------------------------
 
     function Test_MaxTextLength_1(testcase)
-      x = mus1.CodeUtil.getDoubleOrSimscapeValueFromText("1", MaxTextLength=1);
+      x = mus2.CodeUtil.getDoubleOrSimscapeValueFromText("1", MaxTextLength=1);
       verifyEqual(testcase, x, 1)
     end  % function
 
     function Test_MaxTextLength_2(testcase)
       verifyError(testcase, @test_target, "getDoubleOrSimscapeValueFromText:TextIsTooLong")
       function test_target()
-        mus1.CodeUtil.getDoubleOrSimscapeValueFromText("12", MaxTextLength=1);  % !test-target
+        mus2.CodeUtil.getDoubleOrSimscapeValueFromText("12", MaxTextLength=1);  % !test-target
       end  % nested function
     end  % function
 
     function Test_MaxTextLength_3(testcase)
-      x = mus1.CodeUtil.getDoubleOrSimscapeValueFromText("12345", MaxTextLength=5);
+      x = mus2.CodeUtil.getDoubleOrSimscapeValueFromText("12345", MaxTextLength=5);
       verifyEqual(testcase, x, 12345)
     end  % function
 
     function Test_MaxTextLength_4(testcase)
       verifyError(testcase, @test_target, "getDoubleOrSimscapeValueFromText:TextIsTooLong")
       function test_target()
-        mus1.CodeUtil.getDoubleOrSimscapeValueFromText("123456", MaxTextLength=5);  % !test-target
+        mus2.CodeUtil.getDoubleOrSimscapeValueFromText("123456", MaxTextLength=5);  % !test-target
       end  % nested function
     end  % function
 
     % -------------------------------------------------------------------------
 
     function Test_simscapeValue_1(testcase)
-      x = mus1.CodeUtil.getDoubleOrSimscapeValueFromText("simscape.Value");
+      x = mus2.CodeUtil.getDoubleOrSimscapeValueFromText("simscape.Value");
       verifyEqual(testcase, x, simscape.Value)
     end  % function
 
     function Test_simscapeValue_2(testcase)
-      x = mus1.CodeUtil.getDoubleOrSimscapeValueFromText("simscape.Value(2, ""s"")");
+      x = mus2.CodeUtil.getDoubleOrSimscapeValueFromText("simscape.Value(2, ""s"")");
       verifyEqual(testcase, x, simscape.Value(2, "s"))
     end  % function
 
     function Test_simscapeValue_3(testcase)
-      x = mus1.CodeUtil.getDoubleOrSimscapeValueFromText("simscape.Value([2 4 6], ""m/s"")");
+      x = mus2.CodeUtil.getDoubleOrSimscapeValueFromText("simscape.Value([2 4 6], ""m/s"")");
       verifyEqual(testcase, x, simscape.Value([2 4 6], "m/s"))
     end  % function
 
@@ -103,7 +103,7 @@ classdef unittest_getDoubleOrSimscapeValueFromText < matlab.unittest.TestCase
 
     function Test_double_1(testcase)
       verifyEqual(testcase, double("1.2"), 1.2)
-      x = mus1.CodeUtil.getDoubleOrSimscapeValueFromText("1.2");
+      x = mus2.CodeUtil.getDoubleOrSimscapeValueFromText("1.2");
       verifyEqual(testcase, x, 1.2)
     end  % function
 
@@ -113,17 +113,17 @@ classdef unittest_getDoubleOrSimscapeValueFromText < matlab.unittest.TestCase
       % Calling double("pi") returns nan, but getDoubleOrSimscapeValueFromText evaluates
       % if the double function returns nan.
       verifyEqual(testcase, double("pi"), nan)
-      x = mus1.CodeUtil.getDoubleOrSimscapeValueFromText("pi");
+      x = mus2.CodeUtil.getDoubleOrSimscapeValueFromText("pi");
       verifyEqual(testcase, x, pi)
     end  % function
 
     function Test_evaluated_2(testcase)
-      x = mus1.CodeUtil.getDoubleOrSimscapeValueFromText("1 + 1");
+      x = mus2.CodeUtil.getDoubleOrSimscapeValueFromText("1 + 1");
       verifyEqual(testcase, x, 2)
     end  % function
 
     function Test_evaluated_3(testcase)
-      x = mus1.CodeUtil.getDoubleOrSimscapeValueFromText("[1, sqrt(4)].^2");
+      x = mus2.CodeUtil.getDoubleOrSimscapeValueFromText("[1, sqrt(4)].^2");
       verifyEqual(testcase, x, [1, 4])
     end  % function
 
@@ -132,7 +132,7 @@ classdef unittest_getDoubleOrSimscapeValueFromText < matlab.unittest.TestCase
     function Test_workspace_1(testcase)
       evalin("base", "test_base_workspace = struct;")
       evalin("base", "test_base_workspace.a = 1;")
-      x = mus1.CodeUtil.getDoubleOrSimscapeValueFromText("test_base_workspace.a");
+      x = mus2.CodeUtil.getDoubleOrSimscapeValueFromText("test_base_workspace.a");
       verifyEqual(testcase, x, 1)
       evalin("base", "clear test_base_workspace")
     end  % function

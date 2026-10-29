@@ -3,7 +3,7 @@ function runTestForCoverage_PhysicalUnitLabel
 
 % Copyright 2026 The MathWorks, Inc.
 
-source_file_1 = fullfile(pwd, "..", "..", "+mus1.AppUtil", "+Component", "PhysicalUnitLabel.m");
+source_file_1 = fullfile(pwd, "..", "..", "+mus2.AppUtil", "+Component", "PhysicalUnitLabel.m");
 assert(isfile(source_file_1))
 
 test_file_1 = fullfile(pwd, "uiTest_PhysicalUnitLabel.m");

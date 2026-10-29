@@ -12,7 +12,7 @@ varnames = [
 "Elevation"
 ];
 for k = 1 : numel(varnames) %[output:group:1f10e945]
-  mus1.SignalUtil.plotTimedData(TimedData=result, SignalName=varnames(k), FigureHeight=150); %[output:78550a30] %[output:018d03c1] %[output:188af010] %[output:79e9c6ff] %[output:288f1e62]
+  mus2.SignalUtil.plotTimedData(TimedData=result, SignalName=varnames(k), FigureHeight=150); %[output:78550a30] %[output:018d03c1] %[output:188af010] %[output:79e9c6ff] %[output:288f1e62]
 end  % for %[output:group:1f10e945]
 %[text] 
 %[text] *Copyright 2026 The MathWorks, Inc.*

@@ -20,7 +20,7 @@ main_layout.RowSpacing = 0;
 %% ----------------------------------------------------------------------------
 % !test-target
 
-dropdown_ui_1 = mus1.AppUtil.Component.DropDown(main_layout);
+dropdown_ui_1 = mus2.AppUtil.Component.DropDown(main_layout);
 
 %% ----------------------------------------------------------------------------
 movegui(main_figure, "center")

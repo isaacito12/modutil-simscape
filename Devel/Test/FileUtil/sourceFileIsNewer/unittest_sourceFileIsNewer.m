@@ -38,7 +38,7 @@ classdef unittest_sourceFileIsNewer < matlab.unittest.TestCase
     function Test_error_1(testcase)
       verifyError(testcase, @() test_target, "MATLAB:minrhs")
       function test_target
-        mus1.FileUtil.getFileFullPath
+        mus2.FileUtil.getFileFullPath
       end  % nested function
     end  % function
 
@@ -47,10 +47,10 @@ classdef unittest_sourceFileIsNewer < matlab.unittest.TestCase
       verifyTrue(testcase, not(isfile(filename0)))
       writelines("Safe to delete this file.", filename0)
 
-      src = mus1.FileUtil.getFileFullPath("unittest_sourceFileIsNewer");
+      src = mus2.FileUtil.getFileFullPath("unittest_sourceFileIsNewer");
       dst = filename0;
 
-      is_newer = mus1.FileUtil.sourceFileIsNewer(Source=src, Destination=dst);  %!test-target
+      is_newer = mus2.FileUtil.sourceFileIsNewer(Source=src, Destination=dst);  %!test-target
 
       verifyFalse(testcase, is_newer)
 
@@ -63,9 +63,9 @@ classdef unittest_sourceFileIsNewer < matlab.unittest.TestCase
       writelines("Safe to delete this file.", filename0)
 
       src = filename0;
-      dst = mus1.FileUtil.getFileFullPath("unittest_sourceFileIsNewer");
+      dst = mus2.FileUtil.getFileFullPath("unittest_sourceFileIsNewer");
 
-      is_newer = mus1.FileUtil.sourceFileIsNewer(Source=src, Destination=dst, DisplayInfo=true);  %!test-target
+      is_newer = mus2.FileUtil.sourceFileIsNewer(Source=src, Destination=dst, DisplayInfo=true);  %!test-target
 
       verifyTrue(testcase, is_newer)
 

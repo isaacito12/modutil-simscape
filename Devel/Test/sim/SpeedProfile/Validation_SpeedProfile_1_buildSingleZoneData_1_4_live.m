@@ -4,7 +4,7 @@ vx = [4 4 4 4 0];  % Validate vx(end)==0.
 t_ini = 4;
 num_interp = 5*(numel(x) - 1) + 1;
 %[text] 
-data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+data = mus2.sim.SpeedProfile.buildSingleZoneData( ...
   HorizontalPosition = x, ...
   SpeedProfile = vx, ...
   InitialTime = t_ini, ...
@@ -19,7 +19,7 @@ xlabel(f_ax, "Horizontal position, x") %[output:188efa00]
 fig = figure;  fig.Position(3:4) = [600 200]; %[output:6d3be3da]
 f_ax = axes(fig);  axis(f_ax, "padded");  hold(f_ax, "on");  grid(f_ax, "on");  title(f_ax, "dt") %[output:6d3be3da]
 scatter(f_ax, data.Table1.XRefined(1:end-1), data.Table2.DTRefined, 30, "filled", "o") %[output:6d3be3da]
-mus1.SignalUtil.setMinimumYRange(f_ax, data.Table2.DTRefined, dy_threshold=0.1)
+mus2.SignalUtil.setMinimumYRange(f_ax, data.Table2.DTRefined, dy_threshold=0.1)
 xlabel(f_ax, "Horizontal position, x") %[output:6d3be3da]
 
 fig = figure;  fig.Position(3:4) = [600 200]; %[output:4cabd0e3]

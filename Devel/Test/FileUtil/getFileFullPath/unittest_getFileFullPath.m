@@ -38,21 +38,21 @@ classdef unittest_getFileFullPath < matlab.unittest.TestCase
     function Test_error_1(testcase)
       verifyError(testcase, @() test_target, "MATLAB:minrhs")
       function test_target
-        mus1.FileUtil.getFileFullPath
+        mus2.FileUtil.getFileFullPath
       end  % nested function
     end  % function
 
     function Test_error_2(testcase)
       verifyError(testcase, @() test_target, "getFileFullPath:InvalidFileName")
       function test_target
-        mus1.FileUtil.getFileFullPath("")
+        mus2.FileUtil.getFileFullPath("")
       end  % nested function
     end  % function
 
     function Test_error_3(testcase)
       verifyError(testcase, @() test_target, "getFileFullPath:FileNotFound")
       function test_target
-        mus1.FileUtil.getFileFullPath("test-test-test")
+        mus2.FileUtil.getFileFullPath("test-test-test")
       end  % nested function
     end  % function
 
@@ -61,7 +61,7 @@ classdef unittest_getFileFullPath < matlab.unittest.TestCase
 
     function SingleMatch_PassingTest_1(~)
       % There is only 1 match.
-      mus1.FileUtil.getFileFullPath("unittest_getFileFullPath");
+      mus2.FileUtil.getFileFullPath("unittest_getFileFullPath");
     end  % function
 
     % -------------------------------------------------------------------------
@@ -71,7 +71,7 @@ classdef unittest_getFileFullPath < matlab.unittest.TestCase
       % There are 2 matches, for which generate an error.
       verifyError(testcase, @() test_target, "getFileFullPath:TwoOrMoreMatches")
       function test_target
-        mus1.FileUtil.getFileFullPath("sample file getFileFullPath.txt")  % !test-target
+        mus2.FileUtil.getFileFullPath("sample file getFileFullPath.txt")  % !test-target
       end  % nested function
     end  % function
 
@@ -79,13 +79,13 @@ classdef unittest_getFileFullPath < matlab.unittest.TestCase
       % There are 2 matches, for which issue a warning.
       verifyWarning(testcase, @test_target, "getFileFullPath:TwoOrMoreMatches")
       function test_target
-        mus1.FileUtil.getFileFullPath("sample file getFileFullPath.txt", WarningOnMultipleMatch=true)  % !test-target
+        mus2.FileUtil.getFileFullPath("sample file getFileFullPath.txt", WarningOnMultipleMatch=true)  % !test-target
       end  % nested function
     end  % function
 
     function MultipleMatch_1(testcase)
       % There are 2 matches. Get them normally.
-      result = mus1.FileUtil.getFileFullPath("sample file getFileFullPath.txt", ReturnMultipleMatches=true);
+      result = mus2.FileUtil.getFileFullPath("sample file getFileFullPath.txt", ReturnMultipleMatches=true);
       verifyTrue(testcase, numel(result) > 1)  % !test-target
     end  % function
 

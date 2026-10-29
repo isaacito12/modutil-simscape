@@ -22,7 +22,7 @@ repo_top_folder = repo.WorkingFolder;
 source_folder = fullfile(repo_top_folder, "Devel", "AppsForPhysicalSystems", "AbstractMotorEfficiency");
 assert(isfolder(source_folder))
 
-destination_top_folder = fullfile(repo_top_folder, "Release-mus1", "ModelingUtilityForSimscape");
+destination_top_folder = fullfile(repo_top_folder, "Release-mus2", "ModelingUtilityForSimscape");
 safe_mkdir(destination_top_folder, NameValuePair.DryRun)
 
 destination_media_folder = fullfile(destination_top_folder, "media");
@@ -31,12 +31,12 @@ safe_mkdir(destination_media_folder, NameValuePair.DryRun)
 % -----------------------------------------------------------------------------
 % Copy releasing files.
 
-safe_copyfile(fullfile(source_folder, "mus1", "media", "screenshot-AbstractMotorEfficiencyApp-light.png"), destination_media_folder, NameValuePair.DryRun)
+safe_copyfile(fullfile(source_folder, "mus2", "media", "screenshot-AbstractMotorEfficiencyApp-light.png"), destination_media_folder, NameValuePair.DryRun)
 
 %{
 % Description media folder
-src_desc_media = fullfile(source_folder, "mus1", "media", "AbstractMotorEfficiencyApp_Description_mus1_media");
-dst_desc_media = fullfile(destination_media_folder, "AbstractMotorEfficiencyApp_Description_mus1_media");
+src_desc_media = fullfile(source_folder, "mus2", "media", "AbstractMotorEfficiencyApp_Description_mus2_media");
+dst_desc_media = fullfile(destination_media_folder, "AbstractMotorEfficiencyApp_Description_mus2_media");
 safe_mkdir(dst_desc_media, NameValuePair.DryRun)
 safe_copyfile(fullfile(src_desc_media, "image_0.png"), dst_desc_media, NameValuePair.DryRun)
 safe_copyfile(fullfile(src_desc_media, "figure_0.png"), dst_desc_media, NameValuePair.DryRun)
@@ -46,8 +46,8 @@ safe_copyfile(fullfile(src_desc_media, "figure_2.png"), dst_desc_media, NameValu
 
 % ---
 
-safe_copyfile(fullfile(source_folder, "mus1", "mus1_AbstractMotorEfficiencyApp.m"), destination_top_folder, NameValuePair.DryRun)
-safe_copyfile(fullfile(source_folder, "mus1", "AbstractMotorEfficiencyApp_Description_mus1.html"), destination_top_folder, NameValuePair.DryRun)
+safe_copyfile(fullfile(source_folder, "mus2", "mus2_AbstractMotorEfficiencyApp.m"), destination_top_folder, NameValuePair.DryRun)
+safe_copyfile(fullfile(source_folder, "mus2", "AbstractMotorEfficiencyApp_Description_mus2.html"), destination_top_folder, NameValuePair.DryRun)
 safe_copyfile(fullfile(source_folder, "AbstractMotorEfficiency_SampleModel_refsub_24b.mdl"), destination_top_folder, NameValuePair.DryRun)
 safe_copyfile(fullfile(source_folder, "AbstractMotorEfficiency_SampleParams1.m"), destination_top_folder, NameValuePair.DryRun)
 safe_copyfile(fullfile(source_folder, "AbstractMotorEfficiency_SampleParams2.m"), destination_top_folder, NameValuePair.DryRun)

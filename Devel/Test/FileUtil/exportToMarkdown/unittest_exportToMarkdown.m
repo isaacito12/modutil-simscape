@@ -38,14 +38,14 @@ classdef unittest_exportToMarkdown < matlab.unittest.TestCase
     function Test_error_1(testcase)
       verifyError(testcase, @() test_target, "MATLAB:minrhs")
       function test_target
-        mus1.FileUtil.exportToMarkdown
+        mus2.FileUtil.exportToMarkdown
       end  % nested function
     end  % function
 
     function Test_error_2(testcase)
       verifyError(testcase, @() test_target, "isLiveScript:NotFile")
       function test_target
-        mus1.FileUtil.exportToMarkdown("")
+        mus2.FileUtil.exportToMarkdown("")
       end  % nested function
     end  % function
 
@@ -57,14 +57,14 @@ classdef unittest_exportToMarkdown < matlab.unittest.TestCase
       % This creates "markdown" folder and move generated files in there.
       % The newly created folder is not deleted after this test
       % so that it can be inspected later.
-      mus1.FileUtil.exportToMarkdown(target_fullpath);  % !test-target
+      mus2.FileUtil.exportToMarkdown(target_fullpath);  % !test-target
 
     end  % function
 
     function PassingTest_2(testcase)
       if isMATLABReleaseOlderThan("R2025a")
         % R2024b or older
-        mus1.FileUtil.displayTimeAndFileLocation("Plain-text Live Script is supported in R2025a or newer.");
+        mus2.FileUtil.displayTimeAndFileLocation("Plain-text Live Script is supported in R2025a or newer.");
         disp("!Skipping")
 
         return
@@ -78,14 +78,14 @@ classdef unittest_exportToMarkdown < matlab.unittest.TestCase
       % This creates "markdown" folder and move generated files in there.
       % The newly created folder is not deleted after this test
       % so that it can be inspected later.
-      mus1.FileUtil.exportToMarkdown(target_fullpath);
+      mus2.FileUtil.exportToMarkdown(target_fullpath);
 
     end  % function
 
     function PassingTest_3(testcase)
       if isMATLABReleaseOlderThan("R2025a")
         % R2024b or older
-        mus1.FileUtil.displayTimeAndFileLocation("Plain-text Live Script is supported in R2025a or newer.");
+        mus2.FileUtil.displayTimeAndFileLocation("Plain-text Live Script is supported in R2025a or newer.");
         disp("!Skipping")
 
         return
@@ -99,7 +99,7 @@ classdef unittest_exportToMarkdown < matlab.unittest.TestCase
       % This creates "test-markdown" folder and move generated files in there.
       % The newly created folder is not deleted after this test
       % so that it can be inspected later.
-      mus1.FileUtil.exportToMarkdown(target_fullpath, MarkdownFolderPath="test-markdown", ...
+      mus2.FileUtil.exportToMarkdown(target_fullpath, MarkdownFolderPath="test-markdown", ...
         MediaFolderName="test-media", DisplayInfo=false);
 
     end  % function

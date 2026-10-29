@@ -15,7 +15,7 @@ if not(isMATLABReleaseOlderThan("R2025a"))
   main_figure.Theme = "light";
 end  % if
 
-main_v_container = mus1.AppUtil.VerticalContainer(main_figure);
+main_v_container = mus2.AppUtil.VerticalContainer(main_figure);
 
 % -----------------------------------------------------------------------------
 % !test-target
@@ -23,7 +23,7 @@ main_v_container = mus1.AppUtil.VerticalContainer(main_figure);
 
 v_layout = addVerticalGridLayout(main_v_container);
 
-dropdown_1 = mus1.AppUtil.Component.PhysicalUnitDropDown(v_layout);
+dropdown_1 = mus2.AppUtil.Component.PhysicalUnitDropDown(v_layout);
 dropdown_1.UnitItems = ["m/s", "mph"];
 dropdown_1.UnitChangedCallback = @() callback1();
 

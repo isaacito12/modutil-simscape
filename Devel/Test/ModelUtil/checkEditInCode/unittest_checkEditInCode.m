@@ -34,7 +34,7 @@ classdef unittest_checkEditInCode < matlab.unittest.TestCase
       verifyError(testcase, @test_target, "MATLAB:minrhs")
       function test_target()
         % The function requires an argument to be passed.
-        mus1.ModelUtil.checkEditInCode  % !test-target
+        mus2.ModelUtil.checkEditInCode  % !test-target
       end  % nested function
     end  % function
 
@@ -42,7 +42,7 @@ classdef unittest_checkEditInCode < matlab.unittest.TestCase
       verifyError(testcase, @test_target, "checkEditInCode:EmptyCode")
       function test_target()
         % The passed argument must not be zero-length text.
-        mus1.ModelUtil.checkEditInCode("")  % !test-target
+        mus2.ModelUtil.checkEditInCode("")  % !test-target
       end  % nested function
     end  % function
 
@@ -50,7 +50,7 @@ classdef unittest_checkEditInCode < matlab.unittest.TestCase
       verifyError(testcase, @test_target, "checkEditInCode:TooMany")
       function test_target()
         % There are more code lines than the threshold.
-        mus1.ModelUtil.checkEditInCode( ...
+        mus2.ModelUtil.checkEditInCode( ...
           "edit(""line1"")" + newline + "edit(""line2"")" + newline + "edit(""line3"")", ... !test-target
           MaxThreshold = 2, ...  !test-target
           DisplayInfo = true);
@@ -58,21 +58,21 @@ classdef unittest_checkEditInCode < matlab.unittest.TestCase
     end  % function
 
     function Test_1(testcase)
-      result = mus1.ModelUtil.checkEditInCode(repmat("This code text has no matching lines.", 3, 1));
+      result = mus2.ModelUtil.checkEditInCode(repmat("This code text has no matching lines.", 3, 1));
       verifyTrue(testcase, isempty(result))
     end  % function
 
     function Test_2(testcase)
       % name-value pair, double quotes
-      result = mus1.ModelUtil.checkEditInCode("edit(""demo_checkEditInCode"")");
+      result = mus2.ModelUtil.checkEditInCode("edit(""demo_checkEditInCode"")");
       verifyEqual(testcase, result.ArgumentPassedToEdit, "demo_checkEditInCode")
       verifyEqual(testcase, result.Found, true)
     end  % function
 
     function Test_3(testcase)
       % name-value pair, double quotes
-      result = mus1.ModelUtil.checkEditInCode("edit(""mus1.ModelUtil.checkEditInCode"")");
-      verifyEqual(testcase, result.ArgumentPassedToEdit, "mus1.ModelUtil.checkEditInCode")
+      result = mus2.ModelUtil.checkEditInCode("edit(""mus2.ModelUtil.checkEditInCode"")");
+      verifyEqual(testcase, result.ArgumentPassedToEdit, "mus2.ModelUtil.checkEditInCode")
       verifyEqual(testcase, result.Found, true)
     end  % function
 

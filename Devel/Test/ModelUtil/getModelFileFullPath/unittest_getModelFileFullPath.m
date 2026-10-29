@@ -40,21 +40,21 @@ classdef unittest_getModelFileFullPath < matlab.unittest.TestCase
     function Test_error_1(testcase)
       verifyError(testcase, @() test_target, "MATLAB:minrhs")
       function test_target
-        mus1.ModelUtil.getModelFileFullPath
+        mus2.ModelUtil.getModelFileFullPath
       end  % nested function
     end  % function
 
     function Test_error_2(testcase)
       verifyError(testcase, @() test_target, "getModelFileFullPath:InvalidModelName")
       function test_target
-        mus1.ModelUtil.getModelFileFullPath("")
+        mus2.ModelUtil.getModelFileFullPath("")
       end  % nested function
     end  % function
 
     function Test_error_3(testcase)
       verifyError(testcase, @() test_target, "getModelFileFullPath:ModelFileNotFound")
       function test_target
-        mus1.ModelUtil.getModelFileFullPath("test-test-test")
+        mus2.ModelUtil.getModelFileFullPath("test-test-test")
       end  % nested function
     end  % function
 
@@ -62,26 +62,26 @@ classdef unittest_getModelFileFullPath < matlab.unittest.TestCase
       % This error is issued by getFileFullPath, not getModelFileFullPath.
       verifyError(testcase, @() test_target, "getFileFullPath:TwoOrMoreMatches")
       function test_target
-        mus1.ModelUtil.getModelFileFullPath("getModelFileFullPath_SampleModel_3")
+        mus2.ModelUtil.getModelFileFullPath("getModelFileFullPath_SampleModel_3")
       end  % nested function
     end  % function
 
     % Regular cases
 
     function PassingTest_1(~)
-      mus1.ModelUtil.getModelFileFullPath("getModelFileFullPath_SampleModel_1");
+      mus2.ModelUtil.getModelFileFullPath("getModelFileFullPath_SampleModel_1");
     end  % function
 
     function PassingTest_2(~)
-      mus1.ModelUtil.getModelFileFullPath("getModelFileFullPath_SampleModel_1.mdl");
+      mus2.ModelUtil.getModelFileFullPath("getModelFileFullPath_SampleModel_1.mdl");
     end  % function
 
     function PassingTest_3(~)
-      mus1.ModelUtil.getModelFileFullPath("SampleModel_getModelFileFullPath_2");
+      mus2.ModelUtil.getModelFileFullPath("SampleModel_getModelFileFullPath_2");
     end  % function
 
     function PassingTest_4(~)
-      mus1.ModelUtil.getModelFileFullPath("SampleModel_getModelFileFullPath_2.slx");
+      mus2.ModelUtil.getModelFileFullPath("SampleModel_getModelFileFullPath_2.slx");
     end  % function
 
   end  % methods

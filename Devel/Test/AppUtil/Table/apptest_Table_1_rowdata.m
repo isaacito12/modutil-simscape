@@ -25,7 +25,7 @@ main_layout.RowSpacing = 0;
 % -----------------------------------------------------------------------------
 % !test-target
 
-table_ui_1 =  mus1.AppUtil.Component.Table(main_layout);  % !test-target
+table_ui_1 =  mus2.AppUtil.Component.Table(main_layout);  % !test-target
 table_ui_1.MainTable.SelectionType = "row";
 table_ui_1.MainTable.Multiselect = "off";
 % The second argument of the uitable's SelectionChangedFcn callback is TableSelectionChangedData object.

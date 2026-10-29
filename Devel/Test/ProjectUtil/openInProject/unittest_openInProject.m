@@ -35,7 +35,7 @@ classdef unittest_openInProject < matlab.unittest.TestCase
     %% Tests
 
     function Error_1(testcase)
-      verifyError(testcase, @mus1.ProjectUtil.openInProject, "MATLAB:minrhs")
+      verifyError(testcase, @mus2.ProjectUtil.openInProject, "MATLAB:minrhs")
     end  % function
 
     function Error_2(testcase)
@@ -52,7 +52,7 @@ classdef unittest_openInProject < matlab.unittest.TestCase
       verifyError(testcase, @test_target, "openInProject:NoProjectIsOpen")
 
       function test_target
-        mus1.ProjectUtil.openInProject(target_script)  % !test-target
+        mus2.ProjectUtil.openInProject(target_script)  % !test-target
       end  % nested function
     end  % function
 

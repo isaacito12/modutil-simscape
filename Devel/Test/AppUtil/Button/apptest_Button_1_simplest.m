@@ -19,7 +19,7 @@ layout.RowSpacing = 0;
 
 %%
 
-button_ui_1 = mus1.AppUtil.Component.Button(layout);  % !test-target
+button_ui_1 = mus2.AppUtil.Component.Button(layout);  % !test-target
 button_ui_1.MainFigure = main_figure;
 button_ui_1.ButtonPushedCallback = @() disp("Testing button");
 

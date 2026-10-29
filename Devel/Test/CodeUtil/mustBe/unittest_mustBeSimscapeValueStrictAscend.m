@@ -36,11 +36,11 @@ classdef unittest_mustBeSimscapeValueStrictAscend < matlab.unittest.TestCase
     % Check that models, scripts, functions, and classes run right out of the box.
 
     function PassingTest_1(~)
-      mus1.CodeUtil.mustBeSimscapeValueStrictAscend(simscape.Value([1,2]))
+      mus2.CodeUtil.mustBeSimscapeValueStrictAscend(simscape.Value([1,2]))
     end  % function
 
     function PassingTest_2(~)
-      mus1.CodeUtil.mustBeSimscapeValueStrictAscend(simscape.Value(1))
+      mus2.CodeUtil.mustBeSimscapeValueStrictAscend(simscape.Value(1))
     end  % function
 
     %% Tests
@@ -48,7 +48,7 @@ classdef unittest_mustBeSimscapeValueStrictAscend < matlab.unittest.TestCase
     function Test_1(testcase)
       verifyError(testcase, @() test_target, "mustBeStrictAscend:NotStrictAscend")
       function test_target
-        mus1.CodeUtil.mustBeSimscapeValueStrictAscend(simscape.Value([2,1]))
+        mus2.CodeUtil.mustBeSimscapeValueStrictAscend(simscape.Value([2,1]))
       end  % nested function
     end  % function
 

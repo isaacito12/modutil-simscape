@@ -18,7 +18,7 @@ Road.LeftElevation = 0;
 % -----------------------------------------------------------------------------
 % Speed over position, v(x) (Speed Profile App)
 
-SpeedParams = mus1.sim.SpeedProfile.SpeedProfileAppParameters;
+SpeedParams = mus2.sim.SpeedProfile.SpeedProfileAppParameters;
 
 % The speed of 0 at 21 km ends the first zone. The road is flat there.
 SpeedParams.HorizontalPosition = Road.HorizontalPosition;

@@ -25,7 +25,7 @@ main_layout.Scrollable = "on";
 
 % -----------------------------------------------------------------------------
 
-panel_ui = mus1.AppUtil.Graphics.Panel(main_layout);  % !test-target
+panel_ui = mus2.AppUtil.Graphics.Panel(main_layout);  % !test-target
 
 % Make the panel taller than the app window.
 % A vertical scrollbar must appear in the window.

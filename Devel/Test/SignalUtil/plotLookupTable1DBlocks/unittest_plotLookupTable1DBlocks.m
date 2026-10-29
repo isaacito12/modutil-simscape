@@ -53,7 +53,7 @@ classdef unittest_plotLookupTable1DBlocks < matlab.unittest.TestCase
     % Check that models, scripts, functions, and classes run right out of the box.
 
     function ErrorCase_1(testcase)
-      verifyError(testcase, @mus1.SignalUtil.plotLookupTable1DBlocks, "plotLookupTable1DBlocks:ModelIsNotSpecified")
+      verifyError(testcase, @mus2.SignalUtil.plotLookupTable1DBlocks, "plotLookupTable1DBlocks:ModelIsNotSpecified")
     end  % function
 
     function PassingTest_1(~)

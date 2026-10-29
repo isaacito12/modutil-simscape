@@ -60,7 +60,7 @@ classdef unittest_ElevationProfile_buildProfileTableFromBlock < matlab.unittest.
         ];
       for k = 1:numel(dialog_values)
         set_param(testcase.BlockPath, "profile_interp_method", dialog_values(k))
-        result = mus1.sim.ElevationProfile.buildProfileTableFromBlock(testcase.BlockPath);
+        result = mus2.sim.ElevationProfile.buildProfileTableFromBlock(testcase.BlockPath);
         verifyProfileTable(testcase, result, expected_methods(k))
       end  % for
     end  % function
@@ -73,14 +73,14 @@ classdef unittest_ElevationProfile_buildProfileTableFromBlock < matlab.unittest.
       addTeardown(testcase, @() evalin("base", "clear " + var_name))
 
       set_param(testcase.BlockPath, "profile_interp_method", var_name)
-      result = mus1.sim.ElevationProfile.buildProfileTableFromBlock(testcase.BlockPath);
+      result = mus2.sim.ElevationProfile.buildProfileTableFromBlock(testcase.BlockPath);
       verifyProfileTable(testcase, result, simscape.enum.interpolation.smooth)
     end  % function
 
     function test_interpolationInterval(testcase)
       %%
       % InterpolationInterval sets the maximum spacing of the refined points.
-      result = mus1.sim.ElevationProfile.buildProfileTableFromBlock(testcase.BlockPath, ...
+      result = mus2.sim.ElevationProfile.buildProfileTableFromBlock(testcase.BlockPath, ...
         InterpolationInterval = simscape.Value(0.01, "km"));
       x = value(result.HorizontalDistance, "m");
       verifyEqual(testcase, x([1 end]), [0; 200])
@@ -94,7 +94,7 @@ classdef unittest_ElevationProfile_buildProfileTableFromBlock < matlab.unittest.
       set_param(testcase.BlockPath, ...
         "x_vector", mat2str(testcase.XVec / 1000), "x_vector_unit", "km", ...
         "left_elevation", "500", "left_elevation_unit", "cm")
-      result = mus1.sim.ElevationProfile.buildProfileTableFromBlock(testcase.BlockPath);
+      result = mus2.sim.ElevationProfile.buildProfileTableFromBlock(testcase.BlockPath);
       verifyEqual(testcase, string(unit(result.HorizontalDistance)), "km")
       verifyEqual(testcase, string(unit(result.Elevation)), "cm")
 
@@ -107,7 +107,7 @@ classdef unittest_ElevationProfile_buildProfileTableFromBlock < matlab.unittest.
       % The table does not depend on the initial position, so it is not evaluated: a value
       % that the base workspace cannot evaluate (e.g. a model workspace variable) is fine.
       set_param(testcase.BlockPath, "initial_position", "ut_undefined_initial_position")
-      result = mus1.sim.ElevationProfile.buildProfileTableFromBlock(testcase.BlockPath);
+      result = mus2.sim.ElevationProfile.buildProfileTableFromBlock(testcase.BlockPath);
       verifyProfileTable(testcase, result, simscape.enum.interpolation.smooth)
       verifyFalse(testcase, any(startsWith(fieldnames(result.Properties.CustomProperties), "InitialHorizontalPosition")))
     end  % function
@@ -117,14 +117,14 @@ classdef unittest_ElevationProfile_buildProfileTableFromBlock < matlab.unittest.
       % rawbuildElevationProfile checks the horizontal positions.
       set_param(testcase.BlockPath, "x_vector", "[0 100 50 200]")
       verifyError(testcase, ...
-        @() mus1.sim.ElevationProfile.buildProfileTableFromBlock(testcase.BlockPath), ...
+        @() mus2.sim.ElevationProfile.buildProfileTableFromBlock(testcase.BlockPath), ...
         "mustBeStrictAscend:InvalidData")
     end  % function
 
     function errorcase_emptyBlockPath(testcase)
       %%
       verifyError(testcase, ...
-        @() mus1.sim.ElevationProfile.buildProfileTableFromBlock(""), ...
+        @() mus2.sim.ElevationProfile.buildProfileTableFromBlock(""), ...
         "buildProfileTableFromBlock:InvalidBlockPath")
     end  % function
 
@@ -134,7 +134,7 @@ classdef unittest_ElevationProfile_buildProfileTableFromBlock < matlab.unittest.
       % Before, any value other than "simscape.enum.interpolation.linear" was taken as smooth.
       set_param(testcase.BlockPath, "profile_interp_method", "3")
       verifyError(testcase, ...
-        @() mus1.sim.ElevationProfile.buildProfileTableFromBlock(testcase.BlockPath), ...
+        @() mus2.sim.ElevationProfile.buildProfileTableFromBlock(testcase.BlockPath), ...
         "MATLAB:class:InvalidEnum")
     end  % function
 
@@ -155,7 +155,7 @@ classdef unittest_ElevationProfile_buildProfileTableFromBlock < matlab.unittest.
       verifyEqual(testcase, result.GradePercent, interp1(testcase.XVec, testcase.GradeVec, x, interp_name), ...
         AbsTol=1e-12)
       verifyEqual(testcase, value(result.Elevation, "m"), ...
-        mus1.sim.ElevationProfile.rawintegrateGrade(testcase.XVec, testcase.GradeVec, expected_method, 5, x), ...
+        mus2.sim.ElevationProfile.rawintegrateGrade(testcase.XVec, testcase.GradeVec, expected_method, 5, x), ...
         AbsTol=1e-9)
     end  % function
 

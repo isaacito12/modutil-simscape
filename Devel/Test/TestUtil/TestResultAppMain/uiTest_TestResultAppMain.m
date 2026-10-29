@@ -48,14 +48,14 @@ classdef uiTest_TestResultAppMain < matlab.uitest.TestCase
     function app_launches_without_warnings_1(testcase)
       verifyWarningFree(testcase, @() test_target())
       function test_target()
-        mus1.TestUtil.TestResultAppMain  % !test-target
+        mus2.TestUtil.TestResultAppMain  % !test-target
       end  % nested function
     end  % function
 
     function app_launches_without_warnings_2(testcase)
       verifyWarningFree(testcase, @() test_target())
       function test_target()
-        mus1.TestUtil.TestResultAppMain(TestResultFileName="")  % !test-target
+        mus2.TestUtil.TestResultAppMain(TestResultFileName="")  % !test-target
       end  % nested function
     end  % function
 
@@ -64,7 +64,7 @@ classdef uiTest_TestResultAppMain < matlab.uitest.TestCase
     function ErrorCase_1(testcase)
       verifyError(testcase, @() test_target(), "TestResultAppMain:InvalidFile")
       function test_target()
-        mus1.TestUtil.TestResultAppMain(TestResultFileName="dummy_dummy_dummy")  % !test-target
+        mus2.TestUtil.TestResultAppMain(TestResultFileName="dummy_dummy_dummy")  % !test-target
       end  % nested function
     end  % function
 
@@ -72,14 +72,14 @@ classdef uiTest_TestResultAppMain < matlab.uitest.TestCase
 
     function PassingTest_1(~)
       % Launch the app with the TestResultFileName option.
-      result_file = mus1.SearchUtil.searchFiles("sample-test-result-TestResultAppMain-1.xml");
-      mus1.TestUtil.TestResultAppMain(TestResultFileName=result_file)  % !test-target
+      result_file = mus2.SearchUtil.searchFiles("sample-test-result-TestResultAppMain-1.xml");
+      mus2.TestUtil.TestResultAppMain(TestResultFileName=result_file)  % !test-target
     end  % function
 
     function PassingTest_2(~)
       % Load a test result file to the drop down and the table.
-      result_file_1 = mus1.SearchUtil.searchFiles("sample-test-result-TestResultAppMain-1.xml");
-      app = mus1.TestUtil.TestResultAppMain;
+      result_file_1 = mus2.SearchUtil.searchFiles("sample-test-result-TestResultAppMain-1.xml");
+      app = mus2.TestUtil.TestResultAppMain;
 
       % This updates the drop down.
       app.TestResultFileDropDownUI.Items = result_file_1;  % !test-target
@@ -92,10 +92,10 @@ classdef uiTest_TestResultAppMain < matlab.uitest.TestCase
 
     function GestureTest_1(testcase)
       % Load multiple test result files to the drop down and the table.
-      result_file_1 = mus1.SearchUtil.searchFiles("sample-test-result-TestResultAppMain-1.xml");
-      result_file_2 = mus1.SearchUtil.searchFiles("sample-test-result-TestResultAppMain-2.xml");
+      result_file_1 = mus2.SearchUtil.searchFiles("sample-test-result-TestResultAppMain-1.xml");
+      result_file_2 = mus2.SearchUtil.searchFiles("sample-test-result-TestResultAppMain-2.xml");
 
-      app = mus1.TestUtil.TestResultAppMain;
+      app = mus2.TestUtil.TestResultAppMain;
 
       % Set the items in the drop down.
       app.TestResultFileDropDownUI.Items = result_file_1;  % !test-target

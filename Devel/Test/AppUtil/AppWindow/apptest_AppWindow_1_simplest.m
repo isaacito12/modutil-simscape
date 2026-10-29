@@ -8,8 +8,8 @@ end  % arguments
 
 main_figure = uifigure(Visible="off");
 
-app_window = mus1.AppUtil.AppWindow(main_figure);  % !test-target
-app_window.Name = mus1.CodeUtil.i18n("Test");
+app_window = mus2.AppUtil.AppWindow(main_figure);  % !test-target
+app_window.Name = mus2.CodeUtil.i18n("Test");
 app_window.Width = 800;
 app_window.Height = 400;
 

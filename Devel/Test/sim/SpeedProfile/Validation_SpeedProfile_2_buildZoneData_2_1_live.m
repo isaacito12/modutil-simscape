@@ -5,7 +5,7 @@ speed_threshold = 1e-6;
 zone_start_time = [0, 3];
 max_step = 1/3;
 %[text] 
-zones = mus1.sim.SpeedProfile.buildZoneData( ...
+zones = mus2.sim.SpeedProfile.buildZoneData( ...
   HorizontalPosition = x, ...
   SpeedProfile = vx, ...
   ZeroSpeedThreshold = speed_threshold, ...
@@ -28,13 +28,13 @@ xlabel(f_ax, "Horizontal position, x") %[output:9047c411]
 fig = figure;  fig.Position(3:4) = [600 200]; %[output:98a5c51a]
 f_ax = axes(fig);  axis(f_ax, "padded");  hold(f_ax, "on");  grid(f_ax, "on");  title(f_ax, "dt") %[output:98a5c51a]
 scatter(f_ax, zones(1).Table1.XRefined(1:end-1), zones(1).Table2.DTRefined, 30, "filled", "o") %[output:98a5c51a]
-mus1.SignalUtil.setMinimumYRange(f_ax, zones(1).Table2.DTRefined, dy_threshold=0.1)
+mus2.SignalUtil.setMinimumYRange(f_ax, zones(1).Table2.DTRefined, dy_threshold=0.1)
 xlabel(f_ax, "Horizontal position, x") %[output:98a5c51a]
 %
 fig = figure;  fig.Position(3:4) = [600 200]; %[output:35c8e769]
 f_ax = axes(fig);  axis(f_ax, "padded");  hold(f_ax, "on");  grid(f_ax, "on");  title(f_ax, "dt") %[output:35c8e769]
 scatter(f_ax, zones(2).Table1.XRefined(1:end-1), zones(2).Table2.DTRefined, 30, "filled", "o") %[output:35c8e769]
-mus1.SignalUtil.setMinimumYRange(f_ax, zones(2).Table2.DTRefined, dy_threshold=0.1)
+mus2.SignalUtil.setMinimumYRange(f_ax, zones(2).Table2.DTRefined, dy_threshold=0.1)
 xlabel(f_ax, "Horizontal position, x") %[output:35c8e769]
 %[text] 
 fig = figure;  fig.Position(3:4) = [600 200]; %[output:429d34e0]
@@ -61,7 +61,7 @@ scatter(f_ax, zones(2).Table1.TDerived, zones(2).Table1.VRefined, 30, "filled", 
 scatter(f_ax, zones(2).Table3.TIdentified, zones(2).Table3.V, 200, "x", LineWidth=1.4) %[output:8d1d0468]
 xlabel(f_ax, "Time, t") %[output:8d1d0468]
 %[text] 
-spliced_data = mus1.sim.SpeedProfile.spliceZones(zones(1).Table1, zones(2).Table1);
+spliced_data = mus2.sim.SpeedProfile.spliceZones(zones(1).Table1, zones(2).Table1);
 
 fig = figure;  fig.Position(3:4) = [600 200]; %[output:45b22c5e]
 f_ax = axes(fig);  axis(f_ax, "padded");  hold(f_ax, "on");  grid(f_ax, "on");  title(f_ax, "Speed, v(t)") %[output:45b22c5e]

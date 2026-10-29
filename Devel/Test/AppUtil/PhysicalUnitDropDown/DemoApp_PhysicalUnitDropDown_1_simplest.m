@@ -22,7 +22,7 @@ main_layout.RowSpacing = 0;
 % !test-target
 % Just create a component with all defaults.
 
-dropdown_1 = mus1.AppUtil.Component.PhysicalUnitDropDown(main_layout);
+dropdown_1 = mus2.AppUtil.Component.PhysicalUnitDropDown(main_layout);
 
 % (optional) Highlight the background of the component to see the area which the component occupies.
 dropdown_1.HighlightBackground = "on";

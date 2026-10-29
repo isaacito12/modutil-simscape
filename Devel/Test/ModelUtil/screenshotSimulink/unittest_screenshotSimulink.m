@@ -31,7 +31,7 @@ classdef unittest_screenshotSimulink < matlab.unittest.TestCase
   methods (Test)
 
     function PassingTest_1(~)
-      mus1.ModelUtil.screenshotSimulink( ...
+      mus2.ModelUtil.screenshotSimulink( ...
         StandaloneTest = true, ...
         PaddingHorizontal_px = 10, ...
         PaddingVertical_px = 10)
@@ -40,7 +40,7 @@ classdef unittest_screenshotSimulink < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_2(~)
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         model_name = "testmodel_screenshotSimulink_24b";
         output_name = "test-result-screenshotSimulink-1-24b.png";
       else
@@ -52,14 +52,14 @@ classdef unittest_screenshotSimulink < matlab.unittest.TestCase
       % To show the Unit information overlay, the model must be updated.
       set_param(model_name, SimulationCommand = "update")
 
-      mus1.ModelUtil.screenshotSimulink( ...
+      mus2.ModelUtil.screenshotSimulink( ...
         OutputFileName = output_name, ...
         SimulinkModelName = model_name, ...
         SaveFolder = pwd );
     end  % function
 
     function PassingTest_3(~)
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         model_name = "testmodel_screenshotSimulink_24b";
         output_name = "test-result-screenshotSimulink-2-subsystem-without-padding-24b.png";
       else
@@ -72,7 +72,7 @@ classdef unittest_screenshotSimulink < matlab.unittest.TestCase
       % To show the Unit information overlay, the model must be updated.
       set_param(model_name, SimulationCommand = "update")
 
-      mus1.ModelUtil.screenshotSimulink( ...
+      mus2.ModelUtil.screenshotSimulink( ...
         OutputFileName = output_name, ...
         SimulinkModelName = model_name, ...
         SubsystemPath = "/Subsystem1", ...
@@ -83,7 +83,7 @@ classdef unittest_screenshotSimulink < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_4(~)
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         model_name = "testmodel_screenshotSimulink_24b";
         output_name = "test-result-screenshotSimulink-3-subsystem-with-padding-vertical-20px-24b.png";
       else
@@ -96,7 +96,7 @@ classdef unittest_screenshotSimulink < matlab.unittest.TestCase
       % To show the Unit information overlay, the model must be updated.
       set_param(model_name, SimulationCommand = "update")
 
-      mus1.ModelUtil.screenshotSimulink( ...
+      mus2.ModelUtil.screenshotSimulink( ...
         OutputFileName = output_name, ...
         SimulinkModelName = model_name, ...
         SubsystemPath = "/Subsystem1", ...
@@ -107,7 +107,7 @@ classdef unittest_screenshotSimulink < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_5(~)
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         model_name = "testmodel_screenshotSimulink_24b";
         output_name = "test-result-screenshotSimulink-4-subsystem-with-padding-horizontal-20px-24b.png";
       else
@@ -120,7 +120,7 @@ classdef unittest_screenshotSimulink < matlab.unittest.TestCase
       % To show the Unit information overlay, the model must be updated.
       set_param(model_name, SimulationCommand = "update")
 
-      mus1.ModelUtil.screenshotSimulink( ...
+      mus2.ModelUtil.screenshotSimulink( ...
         OutputFileName = output_name, ...
         SimulinkModelName = model_name, ...
         SubsystemPath = "/Subsystem1", ...
@@ -131,7 +131,7 @@ classdef unittest_screenshotSimulink < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_6(~)
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         setupLogging_testmodel_screenshotSimulink_24b
       else
         setupLogging_testmodel_screenshotSimulink
@@ -139,7 +139,7 @@ classdef unittest_screenshotSimulink < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_7(~)
-      if mus1.TestUtil.isR2024bOrOlder
+      if mus2.TestUtil.isR2024bOrOlder
         setupProbe_testmodel_screenshotSimulink_24b
       else
         setupProbe_testmodel_screenshotSimulink

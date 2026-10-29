@@ -22,7 +22,7 @@ repo_top_folder = repo.WorkingFolder;
 source_folder = fullfile(repo_top_folder, "Devel", "AppsForModeling", "LookupTable1DBlockPlot");
 assert(isfolder(source_folder))
 
-destination_top_folder = fullfile(repo_top_folder, "Release-mus1", "ModelingUtilityForSimscape");
+destination_top_folder = fullfile(repo_top_folder, "Release-mus2", "ModelingUtilityForSimscape");
 safe_mkdir(destination_top_folder, NameValuePair.DryRun)
 
 destination_media_folder = fullfile(destination_top_folder, "media");
@@ -31,12 +31,12 @@ safe_mkdir(destination_media_folder, NameValuePair.DryRun)
 % -----------------------------------------------------------------------------
 % Copy releasing files.
 
-file_to_copy = fullfile(source_folder, "mus1", "media", "screenshot-LookupTable1DBlockPlotApp-light.png");
+file_to_copy = fullfile(source_folder, "mus2", "media", "screenshot-LookupTable1DBlockPlotApp-light.png");
 safe_copyfile(file_to_copy, destination_media_folder, NameValuePair.DryRun)
 
 % ---
 
-releasing_file = fullfile(source_folder, "mus1", "mus1_LookupTable1DBlockPlotApp.m");
+releasing_file = fullfile(source_folder, "mus2", "mus2_LookupTable1DBlockPlotApp.m");
 safe_copyfile(releasing_file, destination_top_folder, NameValuePair.DryRun)
 
 releasing_file = fullfile(source_folder, "LookupTable1DBlockPlotApp_SampleModel_24b.mdl");

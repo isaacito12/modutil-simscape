@@ -8,10 +8,10 @@ end  % arguments
 
 main_figure = uifigure(Visible="off");
 
-app_window = mus1.AppUtil.AppWindow(main_figure, SourceFile=mfilename);
+app_window = mus2.AppUtil.AppWindow(main_figure, SourceFile=mfilename);
 app_window.Width = 500;
 app_window.Height = 400;
-app_window.Name = mus1.CodeUtil.i18n("Monitor Info");
+app_window.Name = mus2.CodeUtil.i18n("Monitor Info");
 
 build_gui(app_window)
 
@@ -31,7 +31,7 @@ end  % function
 function build_gui(app_window)
 %%
 arguments (Input)
-  app_window (1,1) mus1.AppUtil.AppWindow
+  app_window (1,1) mus2.AppUtil.AppWindow
 end  % arguments
 
   function react_ButtonPushed()
@@ -59,18 +59,18 @@ monitor_positions = table(MonitorLeft, MonitorBottom, MonitorWidth, MonitorHeigh
 app_vertical_container = app_window.MainVerticalContainer;
 
 column_grid = addVerticalGridLayout(app_vertical_container);
-monitor_info_ui = mus1.AppUtil.Component.Table(column_grid);
+monitor_info_ui = mus2.AppUtil.Component.Table(column_grid);
 monitor_info_ui.MainTable.Data = monitor_positions;
 
 column_grid = addVerticalGridLayout(app_vertical_container);
-button_ui = mus1.AppUtil.Component.Button(column_grid);
-button_ui.Text = mus1.CodeUtil.i18n("Record app position");
+button_ui = mus2.AppUtil.Component.Button(column_grid);
+button_ui.Text = mus2.CodeUtil.i18n("Record app position");
 button_ui.ButtonWidth = 200;
 button_ui.HorizontalAlignment = "center";
 button_ui.ButtonPushedCallback = @() react_ButtonPushed();
 
 column_grid = addVerticalGridLayout(app_vertical_container);
-app_position_ui = mus1.AppUtil.Component.Table(column_grid);
+app_position_ui = mus2.AppUtil.Component.Table(column_grid);
 app_position_ui.MainTable.Data = getAppPositionTable;
 
 end  % function

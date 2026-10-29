@@ -50,13 +50,13 @@ xlabel(ax, "Horizontal distance, x (" + length_unit + ")") %[output:1dbdb129]
 model_name = "HarnessModel_CustomRoadGradeProfile";
 load_system(model_name)
 sim_in = Simulink.SimulationInput(model_name);
-sim_in = setModelParameter(sim_in, StopTime=mus1.CodeUtil.stringify(refined_x(end)));
+sim_in = setModelParameter(sim_in, StopTime=mus2.CodeUtil.stringify(refined_x(end)));
 setb = @setBlockParameter;
 sim_in = setb(sim_in, model_name+"/Curvilinear Speed", "constant", "1");
 sim_in = setb(sim_in, model_name+"/Curvilinear Speed", "constant_unit", length_unit+"/s");
-sim_in = setb(sim_in, model_name+"/Road", "x_vector", mus1.CodeUtil.stringify(refined_x));
+sim_in = setb(sim_in, model_name+"/Road", "x_vector", mus2.CodeUtil.stringify(refined_x));
 sim_in = setb(sim_in, model_name+"/Road", "x_vector_unit", length_unit);
-sim_in = setb(sim_in, model_name+"/Road", "grade_vector", mus1.CodeUtil.stringify(refined_grade_pct));
+sim_in = setb(sim_in, model_name+"/Road", "grade_vector", mus2.CodeUtil.stringify(refined_grade_pct));
 sim_in = setb(sim_in, model_name+"/Road", "profile_interp_method", "simscape.enum.interpolation.smooth");
 sim_in = setb(sim_in, model_name+"/Road", "initial_position", "0");
 sim_in = setb(sim_in, model_name+"/Road", "initial_position_unit", length_unit);

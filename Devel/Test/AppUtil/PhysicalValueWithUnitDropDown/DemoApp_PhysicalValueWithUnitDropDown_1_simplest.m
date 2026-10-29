@@ -24,7 +24,7 @@ main_layout.RowSpacing = 0;
 
 % In this component's case, do not specify UnitText.
 % The unit defaults to "1".
-physval_ui_1 = mus1.AppUtil.Component.PhysicalValueWithUnitDropDown(main_layout);
+physval_ui_1 = mus2.AppUtil.Component.PhysicalValueWithUnitDropDown(main_layout);
 
 % (optional) Highlight the background of the component to visually inspect the area which
 % the component occupies. This is for debugging purpose.

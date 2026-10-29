@@ -9,7 +9,7 @@ end  % arguments
 main_figure = uifigure(Visible="off");
 main_figure.Theme = "light";
 
-app_window = mus1.AppUtil.AppWindow(main_figure, SourceFile=mfilename);
+app_window = mus2.AppUtil.AppWindow(main_figure, SourceFile=mfilename);
 app_window.Name = "Test";
 app_window.Width = 500;
 app_window.Height = 200;
@@ -24,7 +24,7 @@ app_v_container = app_window.MainVerticalContainer;
 
 v_layout = addVerticalGridLayout(app_v_container);
 
-dropdown_ui = mus1.AppUtil.Component.DropDown(v_layout);
+dropdown_ui = mus2.AppUtil.Component.DropDown(v_layout);
 dropdown_ui.Items = ["A", "B", "C"];
 dropdown_ui.Value = "A";
 dropdown_ui.ValueChangedCallback = @react_DropDown_ValueChanged;
@@ -34,36 +34,36 @@ dropdown_ui.ValueChangedCallback = @react_DropDown_ValueChanged;
 
 v_layout = addVerticalGridLayout(app_v_container);
 
-dvalue_ui_1 = mus1.AppUtil.Component.DoubleValueUI(v_layout);
-dvalue_ui_1.NameText = mus1.CodeUtil.i18n("Double value A");
+dvalue_ui_1 = mus2.AppUtil.Component.DoubleValueUI(v_layout);
+dvalue_ui_1.NameText = mus2.CodeUtil.i18n("Double value A");
 dvalue_ui_1.ValueText = "1.2";
 dvalue_ui_1.AlertIconMode = "checkbox";
 dvalue_ui_1.CheckboxClickedCallback = @() select_item("A");
-dvalue_ui_1.CheckboxTooltip = mus1.CodeUtil.i18n("Click to select A.");
+dvalue_ui_1.CheckboxTooltip = mus2.CodeUtil.i18n("Click to select A.");
 
 % -----------------------------------------------------------------------------
 % !test-target
 
 v_layout = addVerticalGridLayout(app_v_container);
 
-dvalue_ui_2 = mus1.AppUtil.Component.DoubleValueUI(v_layout);
-dvalue_ui_2.NameText = mus1.CodeUtil.i18n("Double value B");
+dvalue_ui_2 = mus2.AppUtil.Component.DoubleValueUI(v_layout);
+dvalue_ui_2.NameText = mus2.CodeUtil.i18n("Double value B");
 dvalue_ui_2.ValueText = "[0, 2*pi]";
 dvalue_ui_2.AlertIconMode = "checkbox";
 dvalue_ui_2.CheckboxClickedCallback = @() select_item("B");
-dvalue_ui_2.CheckboxTooltip = mus1.CodeUtil.i18n("Click to select B.");
+dvalue_ui_2.CheckboxTooltip = mus2.CodeUtil.i18n("Click to select B.");
 
 % -----------------------------------------------------------------------------
 % !test-target
 
 v_layout = addVerticalGridLayout(app_v_container);
 
-dvalue_ui_3 = mus1.AppUtil.Component.DoubleValueUI(v_layout);
-dvalue_ui_3.NameText = mus1.CodeUtil.i18n("Double value C");
+dvalue_ui_3 = mus2.AppUtil.Component.DoubleValueUI(v_layout);
+dvalue_ui_3.NameText = mus2.CodeUtil.i18n("Double value C");
 dvalue_ui_3.ValueText = "magic(2)";
 dvalue_ui_3.AlertIconMode = "checkbox";
 dvalue_ui_3.CheckboxClickedCallback = @() select_item("C");
-dvalue_ui_3.CheckboxTooltip = mus1.CodeUtil.i18n("Click to select C.");
+dvalue_ui_3.CheckboxTooltip = mus2.CodeUtil.i18n("Click to select C.");
 
 % -----------------------------------------------------------------------------
 dvalue_uis = [dvalue_ui_1, dvalue_ui_2, dvalue_ui_3];

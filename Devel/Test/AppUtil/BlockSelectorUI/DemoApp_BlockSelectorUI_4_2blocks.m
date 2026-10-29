@@ -16,9 +16,9 @@ target_blockname = [
   ];
 
 if isMATLABReleaseOlderThan("R2025a")
-  modelfile_fullpath = mus1.FileUtil.getFileFullPath("BlockSelectorUI_SampleModel_test_3_motor_24b.mdl");
+  modelfile_fullpath = mus2.FileUtil.getFileFullPath("BlockSelectorUI_SampleModel_test_3_motor_24b.mdl");
 else
-  modelfile_fullpath = mus1.FileUtil.getFileFullPath("BlockSelectorUI_SampleModel_test_3_motor.mdl");
+  modelfile_fullpath = mus2.FileUtil.getFileFullPath("BlockSelectorUI_SampleModel_test_3_motor.mdl");
 end
 
 main_figure = uifigure(Visible="off");
@@ -35,7 +35,7 @@ main_layout.RowSpacing = 0;
 % -----------------------------------------------------------------------------
 % !test-target
 
-block_selector_ui = mus1.AppUtil.Component.BlockSelectorUI(main_layout);
+block_selector_ui = mus2.AppUtil.Component.BlockSelectorUI(main_layout);
 
 block_selector_ui.MainFigure = main_figure;
 block_selector_ui.TargetSimscapeBlockNames = target_blockname;  % !test-target

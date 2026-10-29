@@ -19,7 +19,7 @@ main_grid.RowSpacing = 0;
 
 %%
 
-ef = mus1.AppUtil.Component.EditField(main_grid);  % !test-target
+ef = mus2.AppUtil.Component.EditField(main_grid);  % !test-target
 ef.MainFigure = main_figure;
 
 ef.ValueChangedCallback = @() disp(ef.Value);

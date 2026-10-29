@@ -21,7 +21,7 @@ main_layout.RowSpacing = 0;
 % -----------------------------------------------------------------------------
 % !test-target
 
-physical_unit_label_ui = mus1.AppUtil.Component.PhysicalUnitLabel(main_layout);
+physical_unit_label_ui = mus2.AppUtil.Component.PhysicalUnitLabel(main_layout);
 
 % Highlight the background of the component to see the area which the component occupies.
 physical_unit_label_ui.HighlightBackground = "on";

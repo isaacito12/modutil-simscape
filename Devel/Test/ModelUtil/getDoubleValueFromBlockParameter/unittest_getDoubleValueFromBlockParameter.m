@@ -55,14 +55,14 @@ classdef unittest_getDoubleValueFromBlockParameter < matlab.unittest.TestCase
     function ErrorTest_1(testcase)
       verifyError(testcase, @test_target, "getDoubleValueFromBlockParameter:EmptyBlockPath")
       function test_target()
-        mus1.ModelUtil.getDoubleValueFromBlockParameter
+        mus2.ModelUtil.getDoubleValueFromBlockParameter
       end  % nested function
     end  % function
 
     function ErrorTest_2(testcase)
       verifyError(testcase, @test_target, "getDoubleValueFromBlockParameter:EmptyBlockParameterName")
       function test_target()
-        mus1.ModelUtil.getDoubleValueFromBlockParameter("dummy_model_name")
+        mus2.ModelUtil.getDoubleValueFromBlockParameter("dummy_model_name")
       end  % nested function
     end  % function
 
@@ -74,7 +74,7 @@ classdef unittest_getDoubleValueFromBlockParameter < matlab.unittest.TestCase
       model_name = "ModelForTesting_getDoubleValueFromBlockParameter_24b";
       load_system(model_name)
       block_path = model_name + "/Constant1";
-      actual = mus1.ModelUtil.getDoubleValueFromBlockParameter(block_path, "Value");
+      actual = mus2.ModelUtil.getDoubleValueFromBlockParameter(block_path, "Value");
       expected = 1.23;
       verifyEqual(testcase, actual, expected)
     end  % function
@@ -84,11 +84,11 @@ classdef unittest_getDoubleValueFromBlockParameter < matlab.unittest.TestCase
       load_system(model_name)
       block_path = model_name + "/1-D Lookup Table1";
 
-      actual = mus1.ModelUtil.getDoubleValueFromBlockParameter(block_path, "BreakpointsForDimension1");
+      actual = mus2.ModelUtil.getDoubleValueFromBlockParameter(block_path, "BreakpointsForDimension1");
       expected = -5 : 5;
       verifyEqual(testcase, actual, expected)
 
-      actual = mus1.ModelUtil.getDoubleValueFromBlockParameter(block_path, "Table");
+      actual = mus2.ModelUtil.getDoubleValueFromBlockParameter(block_path, "Table");
       expected = tanh(-5 : 5);
       verifyEqual(testcase, actual, expected)
     end  % function
@@ -97,7 +97,7 @@ classdef unittest_getDoubleValueFromBlockParameter < matlab.unittest.TestCase
       model_name = "ModelForTesting_getDoubleValueFromBlockParameter_24b";
       load_system(model_name)
       block_path = model_name + "/Motor & Drive (System Level)1";
-      actual = mus1.ModelUtil.getDoubleValueFromBlockParameter(block_path, "eff");
+      actual = mus2.ModelUtil.getDoubleValueFromBlockParameter(block_path, "eff");
       expected = 100;
       verifyEqual(testcase, actual, expected)
     end  % function

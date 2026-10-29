@@ -8,8 +8,8 @@ end  % arguments
 
 main_figure = uifigure(Visible="off");
 
-app_window = mus1.AppUtil.AppWindow(main_figure, SourceFile=mfilename);  % !test-target
-app_window.Name = mus1.CodeUtil.i18n("Test");
+app_window = mus2.AppUtil.AppWindow(main_figure, SourceFile=mfilename);  % !test-target
+app_window.Name = mus2.CodeUtil.i18n("Test");
 app_window.Width = 400;
 app_window.Height = 140;
 
@@ -17,7 +17,7 @@ main_vertical_container = app_window.MainVerticalContainer;
 
 v_gridlayout = addVerticalGridLayout(main_vertical_container);
 
-label_ui = mus1.AppUtil.Component.Label(v_gridlayout);
+label_ui = mus2.AppUtil.Component.Label(v_gridlayout);
 label_ui.MainFigure = main_figure;
 label_ui.ComponentHeight = 200;
 label_ui.VerticalAlignment = "top";

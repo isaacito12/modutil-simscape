@@ -38,21 +38,21 @@ classdef unittest_getFolderFullPath < matlab.unittest.TestCase
     function Test_error_1(testcase)
       verifyError(testcase, @() test_target, "MATLAB:minrhs")
       function test_target
-        mus1.FileUtil.getFolderFullPath
+        mus2.FileUtil.getFolderFullPath
       end  % nested function
     end  % function
 
     function Test_error_2(testcase)
       verifyError(testcase, @() test_target, "getFolderFullPath:InvalidFolderName")
       function test_target
-        mus1.FileUtil.getFolderFullPath("")
+        mus2.FileUtil.getFolderFullPath("")
       end  % nested function
     end  % function
 
     function Test_error_3(testcase)
       verifyError(testcase, @() test_target, "getFolderFullPath:FolderNotFound")
       function test_target
-        mus1.FileUtil.getFolderFullPath("test-test-test")
+        mus2.FileUtil.getFolderFullPath("test-test-test")
       end  % nested function
     end  % function
 
@@ -70,7 +70,7 @@ classdef unittest_getFolderFullPath < matlab.unittest.TestCase
           % !todo: Identify the root cause of the FolderNotFound error in the CI runner.
 
           % Many individual components have their own "sample folder" for testing.
-          mus1.FileUtil.getFolderFullPath("sample folder", WarningOnMultipleMatch=true)
+          mus2.FileUtil.getFolderFullPath("sample folder", WarningOnMultipleMatch=true)
 
         catch exception
           msg = exception.message;
@@ -90,7 +90,7 @@ classdef unittest_getFolderFullPath < matlab.unittest.TestCase
         % This passes locally but fails in GitHub Actions for some reason.
         % For now, run this test locally only.
         % !todo: Identify the root cause of the FolderNotFound error in the CI runner.
-        mus1.FileUtil.getFolderFullPath("sample folder getFolderFullPath");
+        mus2.FileUtil.getFolderFullPath("sample folder getFolderFullPath");
       catch exception
         msg = exception.message;
         disp("An exception from getFolderFullPath was caught: " + msg)
@@ -103,12 +103,12 @@ classdef unittest_getFolderFullPath < matlab.unittest.TestCase
 
     function namespace_1(~)
       %%
-      mus1.FileUtil.getFolderFullPath("+SampleFolder_getFolderFullPath");
+      mus2.FileUtil.getFolderFullPath("+SampleFolder_getFolderFullPath");
     end  % function
 
     function namespace_2(testcase)
       %%
-      folder_path = mus1.FileUtil.getFolderFullPath(fullfile("+SampleFolder_getFolderFullPath", "+Sample1"));
+      folder_path = mus2.FileUtil.getFolderFullPath(fullfile("+SampleFolder_getFolderFullPath", "+Sample1"));
       verifyTrue(testcase, isfolder(folder_path))
     end  % function
 
@@ -116,7 +116,7 @@ classdef unittest_getFolderFullPath < matlab.unittest.TestCase
       %%
       verifyError(testcase, @test_target, "getFolderFullPath:FolderNotFound")
       function test_target
-        mus1.FileUtil.getFolderFullPath("+dummy_folder_for_namespace");
+        mus2.FileUtil.getFolderFullPath("+dummy_folder_for_namespace");
       end  % function
     end  % function
 

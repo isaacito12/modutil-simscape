@@ -14,7 +14,7 @@ if not(isMATLABReleaseOlderThan("R2025a"))
   main_figure.Theme = "light";
 end  % if
 
-main_v_container = mus1.AppUtil.VerticalContainer(main_figure);
+main_v_container = mus2.AppUtil.VerticalContainer(main_figure);
 
 % -----------------------------------------------------------------------------
 
@@ -33,24 +33,24 @@ end  % function
 function build_gui(v_container)
 %%
 arguments (Input)
-  v_container (1,1) mus1.AppUtil.VerticalContainer
+  v_container (1,1) mus2.AppUtil.VerticalContainer
 end  % arguments
 
 common_height = 190;
 
 % -----------------------------------------------------------------------------
 column_grid = addVerticalGridLayout(v_container);
-horizontal_container = mus1.AppUtil.HorizontalContainer(column_grid);
+horizontal_container = mus2.AppUtil.HorizontalContainer(column_grid);
 
 v_layout = addHorizontalGridLayout(horizontal_container);
-graphics_panel_ui_1 = mus1.AppUtil.Graphics.Panel(v_layout);  % !test-target
+graphics_panel_ui_1 = mus2.AppUtil.Graphics.Panel(v_layout);  % !test-target
 graphics_panel_ui_1.ComponentHeight = common_height;
 graphics_panel_ui_1.HighlightBackground = "on";
 p = piechart(graphics_panel_ui_1.MainPanel, [1 2 3 4]);  % !test-target
 title(p, "Pie in panel 1")
 
 v_layout = addHorizontalGridLayout(horizontal_container);
-graphics_panel_ui_2 = mus1.AppUtil.Graphics.Panel(v_layout);  % !test-target
+graphics_panel_ui_2 = mus2.AppUtil.Graphics.Panel(v_layout);  % !test-target
 graphics_panel_ui_2.ComponentHeight = common_height;
 graphics_panel_ui_2.HighlightBackground = "off";
 p = donutchart(graphics_panel_ui_2.MainPanel, [10 3 1 5 6 4]);  % !test-target
@@ -58,12 +58,12 @@ title(p, "Donut in panel 2")
 
 % -----------------------------------------------------------------------------
 column_grid = addVerticalGridLayout(v_container);
-horizontal_container = mus1.AppUtil.HorizontalContainer(column_grid);
+horizontal_container = mus2.AppUtil.HorizontalContainer(column_grid);
 
 % charts in tiledlayout
 
 v_layout = addHorizontalGridLayout(horizontal_container);
-graphics_panel_ui_3 = mus1.AppUtil.Graphics.Panel(v_layout);  % !test-target
+graphics_panel_ui_3 = mus2.AppUtil.Graphics.Panel(v_layout);  % !test-target
 graphics_panel_ui_3.ComponentHeight = common_height;
 
 tile = tiledlayout(graphics_panel_ui_3.MainPanel, 1, 2);

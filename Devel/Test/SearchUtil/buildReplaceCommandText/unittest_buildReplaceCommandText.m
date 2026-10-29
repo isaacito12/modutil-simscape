@@ -52,14 +52,14 @@ classdef unittest_buildReplaceCommandText < matlab.unittest.TestCase
     function Error_1(testcase)
       verifyError(testcase, @test_target, "buildReplaceCommandText:MissingFilePaths")
       function test_target()
-        mus1.SearchUtil.buildReplaceCommandText()  % !test-target
+        mus2.SearchUtil.buildReplaceCommandText()  % !test-target
       end  % function
     end  % function
 
     function Error_2(testcase)
       verifyError(testcase, @test_target, "MATLAB:validators:mustBeFile")
       function test_target()
-        mus1.SearchUtil.buildReplaceCommandText(FilePaths="/test/path")  % !test-target
+        mus2.SearchUtil.buildReplaceCommandText(FilePaths="/test/path")  % !test-target
       end  % function
     end  % function
 
@@ -68,7 +68,7 @@ classdef unittest_buildReplaceCommandText < matlab.unittest.TestCase
       verifyTrue(testcase, isfile(file_path))
       verifyError(testcase, @test_target, "buildReplaceCommandText:MissingTextPattern")
       function test_target()
-        mus1.SearchUtil.buildReplaceCommandText(FilePaths=file_path)  % !test-target
+        mus2.SearchUtil.buildReplaceCommandText(FilePaths=file_path)  % !test-target
       end  % function
     end  % function
 
@@ -77,7 +77,7 @@ classdef unittest_buildReplaceCommandText < matlab.unittest.TestCase
       verifyTrue(testcase, isfile(file_path))
       verifyError(testcase, @test_target, "buildReplaceCommandText:MissingIgnoreCase")
       function test_target()
-        mus1.SearchUtil.buildReplaceCommandText(FilePaths=file_path, TextPattern="test")  % !test-target
+        mus2.SearchUtil.buildReplaceCommandText(FilePaths=file_path, TextPattern="test")  % !test-target
       end  % function
     end  % function
 
@@ -86,7 +86,7 @@ classdef unittest_buildReplaceCommandText < matlab.unittest.TestCase
       verifyTrue(testcase, isfile(file_path))
       verifyError(testcase, @test_target, "buildReplaceCommandText:MissingMatchWholeWord")
       function test_target()
-        mus1.SearchUtil.buildReplaceCommandText(FilePaths=file_path, TextPattern="test", ...
+        mus2.SearchUtil.buildReplaceCommandText(FilePaths=file_path, TextPattern="test", ...
           IgnoreCase=true)  % !test-target
       end  % function
     end  % function
@@ -96,7 +96,7 @@ classdef unittest_buildReplaceCommandText < matlab.unittest.TestCase
       verifyTrue(testcase, isfile(file_path))
       verifyError(testcase, @test_target, "buildReplaceCommandText:MissingNewText")
       function test_target()
-        mus1.SearchUtil.buildReplaceCommandText(FilePaths=file_path, TextPattern="test", ...
+        mus2.SearchUtil.buildReplaceCommandText(FilePaths=file_path, TextPattern="test", ...
           IgnoreCase=true, MatchWholeWord=false)  % !test-target
       end  % function
     end  % function
@@ -106,7 +106,7 @@ classdef unittest_buildReplaceCommandText < matlab.unittest.TestCase
       verifyTrue(testcase, isfile(file_path))
       verifyError(testcase, @test_target, "buildReplaceCommandText:InvalidCommandName")
       function test_target()
-        mus1.SearchUtil.buildReplaceCommandText(FilePaths=file_path, TextPattern="test", ...
+        mus2.SearchUtil.buildReplaceCommandText(FilePaths=file_path, TextPattern="test", ...
           IgnoreCase=true, MatchWholeWord=false, NewText="test", CommandName="dummy_command_name")  % !test-target: CommandName
       end  % function
     end  % function

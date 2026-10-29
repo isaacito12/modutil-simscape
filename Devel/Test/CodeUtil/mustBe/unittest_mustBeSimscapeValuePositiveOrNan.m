@@ -33,24 +33,24 @@ classdef unittest_mustBeSimscapeValuePositiveOrNan < matlab.unittest.TestCase
     % Before each function in this section runs, functions defined in the TestMethodSetup section run.
 
     function PassingTest_1(~)
-      mus1.CodeUtil.mustBeSimscapeValuePositiveOrNan(simscape.Value(0.1))  % !test-target
+      mus2.CodeUtil.mustBeSimscapeValuePositiveOrNan(simscape.Value(0.1))  % !test-target
     end  % function
 
     function PassingTest_2(~)
-      mus1.CodeUtil.mustBeSimscapeValuePositiveOrNan(simscape.Value(nan))  % !test-target
+      mus2.CodeUtil.mustBeSimscapeValuePositiveOrNan(simscape.Value(nan))  % !test-target
     end  % function
 
     function Error_1(testcase)
       verifyError(testcase, @() test_target, "mustBeSimscapeValuePositiveOrNan:InvalidType")
       function test_target
-        mus1.CodeUtil.mustBeSimscapeValuePositiveOrNan(0.1)  % !test-target
+        mus2.CodeUtil.mustBeSimscapeValuePositiveOrNan(0.1)  % !test-target
       end  % nested function
     end  % function
 
     function Error_2(testcase)
       verifyError(testcase, @() test_target, "mustBeSimscapeValuePositiveOrNan:InvalidValue")
       function test_target
-        mus1.CodeUtil.mustBeSimscapeValuePositiveOrNan(simscape.Value(-0.1))  % !test-target
+        mus2.CodeUtil.mustBeSimscapeValuePositiveOrNan(simscape.Value(-0.1))  % !test-target
       end  % nested function
     end  % function
 

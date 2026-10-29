@@ -36,7 +36,7 @@ classdef unittest_getVectorsFromSignalDesignMatrix < matlab.unittest.TestCase
     % Check that models, scripts, functions, and classes run right out of the box.
 
     function PassingTest_1(~)
-      mus1.SignalUtil.getVectorsFromSignalDesignMatrix();
+      mus2.SignalUtil.getVectorsFromSignalDesignMatrix();
     end  % function
 
     function PassingTest_2(~)

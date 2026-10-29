@@ -42,7 +42,7 @@ classdef unittest_saveModels < matlab.unittest.TestCase
     %% Tests
 
     function Test_FolderTree_1(testcase)
-      [num_files_to_be_saved, tbl] = mus1.ModelUtil.saveModels( DryRun=true );
+      [num_files_to_be_saved, tbl] = mus2.ModelUtil.saveModels( DryRun=true );
       verifyTrue(testcase, num_files_to_be_saved <= height(tbl))
     end  % function
 
@@ -52,7 +52,7 @@ classdef unittest_saveModels < matlab.unittest.TestCase
         return
 
       end  % if
-      [num_files_to_be_saved, tbl] = mus1.ModelUtil.saveModels( DryRun=true, Target="Project" );
+      [num_files_to_be_saved, tbl] = mus2.ModelUtil.saveModels( DryRun=true, Target="Project" );
       verifyTrue(testcase, num_files_to_be_saved <= height(tbl))
     end  % function
 
@@ -62,7 +62,7 @@ classdef unittest_saveModels < matlab.unittest.TestCase
         return
 
       end  % if
-      [num_files_to_be_saved, tbl] = mus1.ModelUtil.saveModels( ...
+      [num_files_to_be_saved, tbl] = mus2.ModelUtil.saveModels( ...
         DryRun = true, ...
         DisplayInfo = false, ...
         Target = "Project", ...

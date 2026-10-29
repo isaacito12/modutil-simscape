@@ -33,28 +33,28 @@ classdef unittest_mustBeSimscapeValueNonnegativeOrNan < matlab.unittest.TestCase
     % Before each function in this section runs, functions defined in the TestMethodSetup section run.
 
     function PassingTest_1(~)
-      mus1.CodeUtil.mustBeSimscapeValueNonnegativeOrNan(simscape.Value(0))  % !test-target
+      mus2.CodeUtil.mustBeSimscapeValueNonnegativeOrNan(simscape.Value(0))  % !test-target
     end  % function
 
     function PassingTest_2(~)
-      mus1.CodeUtil.mustBeSimscapeValueNonnegativeOrNan(simscape.Value(0.1))  % !test-target
+      mus2.CodeUtil.mustBeSimscapeValueNonnegativeOrNan(simscape.Value(0.1))  % !test-target
     end  % function
 
     function PassingTest_3(~)
-      mus1.CodeUtil.mustBeSimscapeValueNonnegativeOrNan(simscape.Value(nan))  % !test-target
+      mus2.CodeUtil.mustBeSimscapeValueNonnegativeOrNan(simscape.Value(nan))  % !test-target
     end  % function
 
     function Test_1(testcase)
       verifyError(testcase, @() test_target, "mustBeSimscapeValueNonnegativeOrNan:InvalidType")
       function test_target
-        mus1.CodeUtil.mustBeSimscapeValueNonnegativeOrNan(0.1)  % !test-target
+        mus2.CodeUtil.mustBeSimscapeValueNonnegativeOrNan(0.1)  % !test-target
       end  % nested function
     end  % function
 
     function Test_2(testcase)
       verifyError(testcase, @() test_target, "mustBeSimscapeValueNonnegativeOrNan:InvalidValue")
       function test_target
-        mus1.CodeUtil.mustBeSimscapeValueNonnegativeOrNan(simscape.Value(-0.1))  % !test-target
+        mus2.CodeUtil.mustBeSimscapeValueNonnegativeOrNan(simscape.Value(-0.1))  % !test-target
       end  % nested function
     end  % function
 

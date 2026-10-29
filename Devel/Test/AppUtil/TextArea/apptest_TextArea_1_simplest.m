@@ -25,7 +25,7 @@ main_layout.RowSpacing = 0;
 % -----------------------------------------------------------------------------
 % !test-target
 
-textarea_ui_1 = mus1.AppUtil.Component.TextArea(main_layout);
+textarea_ui_1 = mus2.AppUtil.Component.TextArea(main_layout);
 
 textarea_ui_1.ComponentHeight = main_figure.Position(4) - 20;
 
