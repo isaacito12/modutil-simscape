@@ -710,6 +710,23 @@ classdef RotationalFrictionTorqueAppMain < handle
 
       end  % if
 
+      % The same check as the Abstract Motor Efficiency and Vehicle 1D Force apps.
+      if contains(struct_name, ".")
+        % Get "a" from  "a.b", "a.b.c", etc.
+        var_base_name = extractBefore(struct_name, ".");
+      else
+        var_base_name = struct_name;
+      end  % if
+      base_workspace_vars = evalin("base", "whos");
+      var_names = string({base_workspace_vars.name}');
+      if not(ismember(var_base_name, var_names))
+        id = App.errorID + "StructNotFoundInBaseWorkspace";
+        msg = mus2.CodeUtil.i18n("Specified struct was not found in the base workspace: ") + var_base_name;
+
+        throw(MException(id, msg))
+
+      end  % if
+
       App.AppParameterStructName = struct_name;
       % The specified struct must have the struct fields as coded below.
 

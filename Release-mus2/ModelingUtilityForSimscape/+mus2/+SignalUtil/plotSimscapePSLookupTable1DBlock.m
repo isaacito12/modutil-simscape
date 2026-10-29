@@ -8,9 +8,19 @@ arguments (Input)
   NameValuePair.DivisionType {mustBeMember(NameValuePair.DivisionType, ["Divisions", "InterpolationInterval"])} = "Divisions"
   NameValuePair.Divisions (1,:) {mustBeInteger, mustBePositive} = 200
   NameValuePair.InterpolationInterval (1,:) {mustBePositive}
-  NameValuePair.Title (1,:) string
+
   NameValuePair.PlotXLowerBound (1,1) double
   NameValuePair.PlotXUpperBound (1,1) double
+
+  NameValuePair.Title (1,:) string
+
+  NameValuePair.XLabel (1,1) string = ""
+  NameValuePair.YLabel (1,1) string = ""
+  NameValuePair.Interpreter (1,1) string {mustBeMember(NameValuePair.Interpreter, ["latex", "tex", "none"])} = "tex"
+
+  % X and Y unit texts are used in xlabel and ylabel, respectively.
+  NameValuePair.XUnitText (1,1) string = ""
+  NameValuePair.YUnitText (1,1) string = ""
 end  % arguments
 
 arguments (Output)
@@ -30,8 +40,12 @@ if not(mus2.ModelUtil.isSimscapePSLookupTable1DBlock(BlockPath))
 
 end  % if
 
-x_data = get_param(BlockPath, "value@x");
-y_data = get_param(BlockPath, "value@f");
+% x_data = eval(get_param(BlockPath, "x"));  % !todo: avoid eval
+% y_data = eval(get_param(BlockPath, "f"));  % !todo: avoid eval
+x_cmd_text = evalin("base", "get_param(""" + BlockPath + """, ""x"")");  % !todo: avoid eval
+y_cmd_text = evalin("base", "get_param(""" + BlockPath + """, ""f"")");  % !todo: avoid eval
+x_data = evalin("base", x_cmd_text);  % !todo: avoid eval
+y_data = evalin("base", y_cmd_text);  % !todo: avoid eval
 
 interp_method = extractAfter(get_param(BlockPath, "interp_method"), asManyOfPattern(alphanumericsPattern + "."));
 interp_method = [upper(interp_method(1)) interp_method(2:end)];  % Capitalize
@@ -75,7 +89,12 @@ fig = mus2.SignalUtil.plotLookupTable1D(x_data, y_data, ...
   Interpolation = interp_method, Extrapolation = extrap_method, ...
   InterpolationInterval = dx, ...
   ParentAxes = ax, ...
-  Title = title_text);
+  Title = title_text, ...
+  XLabel = NameValuePair.XLabel, ...
+  YLabel = NameValuePair.YLabel, ...
+  Interpreter = NameValuePair.Interpreter, ...
+  XUnitText = NameValuePair.XUnitText, ...
+  YUnitText = NameValuePair.YUnitText );
 
 if nargout > 0
   ReturnFigure = fig;

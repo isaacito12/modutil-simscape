@@ -17,7 +17,8 @@ function ReturnFigure = plotLookupTable1D(x_data, y_data, NameValuePair)
 % The function supports nearest or linear extrapolation.
 % Extrapolation option is ignored if the Interpolation option is Flat.
 %
-% The Interpreter option for the tile, xlabel, and ylabel is "latex".
+% The Interpreter option for title is "none".
+% That for xlabel, and ylabel is "tex".
 % See the documentation for the supported LaTeX commands.
 % https://www.mathworks.com/help/matlab/matlab_prog/insert-equations.html#bvak56c-1
 
@@ -32,9 +33,10 @@ arguments (Input)
   NameValuePair.ParentAxes (1,:) matlab.graphics.axis.Axes {mustBeScalarOrEmpty}
 
   NameValuePair.Title (1,1) string = ""
+
   NameValuePair.XLabel (1,1) string = ""
   NameValuePair.YLabel (1,1) string = ""
-  NameValuePair.Interpreter (1,1) string {mustBeMember(NameValuePair.Interpreter, ["latex", "none"])} = "latex"
+  NameValuePair.Interpreter (1,1) string {mustBeMember(NameValuePair.Interpreter, ["latex", "tex", "none"])} = "tex"
 
   % X and Y unit texts are used in xlabel and ylabel, respectively.
   NameValuePair.XUnitText (1,1) string = ""
@@ -174,7 +176,7 @@ if NameValuePair.Title ~= ""
 end  % if
 
 if NameValuePair.XLabel ~= "" && NameValuePair.XUnitText ~= ""
-  x_label_string = NameValuePair.XLabel + " /(" + NameValuePair.XUnitText + ")";
+  x_label_string = NameValuePair.XLabel + " (" + NameValuePair.XUnitText + ")";
 elseif NameValuePair.XLabel ~= "" && NameValuePair.XUnitText == ""
   x_label_string = NameValuePair.XLabel;
 elseif NameValuePair.XLabel == "" && NameValuePair.XUnitText ~= ""
@@ -185,7 +187,7 @@ end  % if
 xlabel(ax, x_label_string, Interpreter=NameValuePair.Interpreter)
 
 if NameValuePair.YLabel ~= "" && NameValuePair.YUnitText ~= ""
-  y_label_string = NameValuePair.YLabel + " /(" + NameValuePair.YUnitText + ")";
+  y_label_string = NameValuePair.YLabel + " (" + NameValuePair.YUnitText + ")";
 elseif NameValuePair.YLabel ~= "" && NameValuePair.YUnitText == ""
   y_label_string = NameValuePair.YLabel;
 elseif NameValuePair.YLabel == "" && NameValuePair.YUnitText ~= ""
