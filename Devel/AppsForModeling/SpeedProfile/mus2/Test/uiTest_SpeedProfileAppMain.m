@@ -106,7 +106,11 @@ classdef uiTest_SpeedProfileAppMain < matlab.uitest.TestCase
         HorizontalPosition="0:4", SpeedProfile="[0 2 2 2 0]", MaxStep="1/6");
 
       verifyEqual(testcase, app.ZoneData.Table3.X', 0:4)
-      verifyNumElements(testcase, app.ZoneData.Table1.XRefined, 25)
+      % The same refined points as with the evaluated numbers. (The grid has 4/(1/6) + 1 = 25
+      % points; the first and the last segments add points equally spaced in time.)
+      expected = mus2.sim.SpeedProfile.buildZoneData( ...
+        HorizontalPosition=0:4, SpeedProfile=[0 2 2 2 0], MaxStep=1/6);
+      verifyEqual(testcase, app.ZoneData.Table1.XRefined, expected.Table1.XRefined)
 
     end  % function
 
