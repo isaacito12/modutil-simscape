@@ -88,14 +88,14 @@ classdef unittest_SpeedProfile_getTimedProfile < matlab.unittest.TestCase
     function test_backToBackZones_noGap(testcase)
       %%
       % With the defaults (StopDuration = 0), zone 2 starts when zone 1 ends. Its first row
-      % duplicates the last row of zone 1, so it is removed: 25 + 25 - 1 = 49 rows.
+      % duplicates the last row of zone 1, so it is removed: one row less than the two zones.
 
       timed_profile = getTwoZoneProfile();
       zone_1 = getZone1Profile();
 
       is_junction = abs(timed_profile.XRefined - 4) < 1e-12;
 
-      verifyEqual(testcase, height(timed_profile), 49)
+      verifyEqual(testcase, height(timed_profile), height(zone_1) + height(getZone2Profile()) - 1)
       verifyEqual(testcase, nnz(is_junction), 1)
       verifyEqual(testcase, timed_profile.TDerived(is_junction), zone_1.TDerived(end), AbsTol=1e-12)
 
@@ -104,14 +104,14 @@ classdef unittest_SpeedProfile_getTimedProfile < matlab.unittest.TestCase
     function test_stopBetweenZones(testcase)
       %%
       % StopDuration = 5: the vehicle rests at x = 4 for 5 s. Both rows at x = 4 are kept, and
-      % a mid row is inserted halfway between them (plan 2), so 25 + 25 + 1 = 51 rows. All three
-      % have v = 0, and they are 2.5 apart.
+      % a mid row is inserted halfway between them (plan 2), so one row more than the two zones.
+      % All three have v = 0, and they are 2.5 apart.
 
       timed_profile = getTwoZoneProfile(StopDuration = 5);
 
       is_junction = abs(timed_profile.XRefined - 4) < 1e-12;
 
-      verifyEqual(testcase, height(timed_profile), 51)
+      verifyEqual(testcase, height(timed_profile), height(getZone1Profile()) + height(getZone2Profile()) + 1)
       verifyEqual(testcase, timed_profile.VRefined(is_junction), [0; 0; 0])
       verifyEqual(testcase, diff(timed_profile.TDerived(is_junction)), [2.5; 2.5], AbsTol=1e-12)
 
@@ -120,7 +120,8 @@ classdef unittest_SpeedProfile_getTimedProfile < matlab.unittest.TestCase
     function test_stopDuration_scalarAppliesToEveryGap(testcase)
       %%
       % Three zones: a scalar StopDuration gives the same result as one value per gap.
-      % 3*25 - 2 + 2 = 75 rows before plan 2; each of the 2 stops now has a mid row: 77.
+      % The three zones have the same rows as the zones alone; each of the 2 stops adds a mid
+      % row.
       x  = 0:12;
       vx = [0 2 2 2 0 3 4 3 0 1 1 1 0];
 
@@ -132,7 +133,13 @@ classdef unittest_SpeedProfile_getTimedProfile < matlab.unittest.TestCase
         MaxStep = 1/6, StopDuration = [2 2] );
 
       verifyEqual(testcase, timed_scalar, timed_vector)
-      verifyEqual(testcase, height(timed_scalar), 77)
+      num_zone_rows = 0;
+      for zone_x = {0:4, 4:8, 8:12}
+        zone_alone = mus1.sim.SpeedProfile.getTimedProfile( ...
+          HorizontalPosition = zone_x{1}, SpeedProfile = vx(zone_x{1} + 1), MaxStep = 1/6 );
+        num_zone_rows = num_zone_rows + height(zone_alone);
+      end  % for
+      verifyEqual(testcase, height(timed_scalar), num_zone_rows + 2)
 
     end  % function
 
@@ -259,14 +266,19 @@ classdef unittest_SpeedProfile_getTimedProfile < matlab.unittest.TestCase
       %%
       % Plan 2 covers only stops at v = 0. If the joint speed is not 0, the two rows are kept
       % without a mid row, as before (out of scope: the position does not change during the gap).
+      % So the rows are those of the two zones.
 
       timed_profile = mus1.sim.SpeedProfile.getTimedProfile( ...
         HorizontalPosition = {0:4, 4:8}, SpeedProfile = {[0 2 2 2 2], [2 2 3 2 0]}, ...
         MaxStep = 1/6, StopDuration = 5 );
+      zone_1 = mus1.sim.SpeedProfile.getTimedProfile( ...
+        HorizontalPosition = 0:4, SpeedProfile = [0 2 2 2 2], MaxStep = 1/6 );
+      zone_2 = mus1.sim.SpeedProfile.getTimedProfile( ...
+        HorizontalPosition = 4:8, SpeedProfile = [2 2 3 2 0], MaxStep = 1/6 );
 
       is_junction = abs(timed_profile.XRefined - 4) < 1e-12;
 
-      verifyEqual(testcase, height(timed_profile), 50)
+      verifyEqual(testcase, height(timed_profile), height(zone_1) + height(zone_2))
       verifyEqual(testcase, timed_profile.VRefined(is_junction), [2; 2], AbsTol=1e-12)
       verifyEqual(testcase, diff(timed_profile.TDerived(is_junction)), 5, AbsTol=1e-12)
 
@@ -320,7 +332,7 @@ end  % classdef
 
 function timed_profile = getTwoZoneProfile(varargin)
 % Two zones: x = 0..4 and x = 4..8, joined at x = 4 where v = 0.
-% MaxStep = 1/6 gives 4/(1/6) + 1 = 25 points per zone.
+% MaxStep = 1/6 gives a grid of 4/(1/6) + 1 = 25 points per zone; the caps add points.
 % The name=value syntax cannot be used before varargin{:}.
 timed_profile = mus1.sim.SpeedProfile.getTimedProfile( ...
   "HorizontalPosition", 0:8, ...
@@ -334,5 +346,13 @@ function timed_profile = getZone1Profile()
 timed_profile = mus1.sim.SpeedProfile.getTimedProfile( ...
   HorizontalPosition = 0:4, ...
   SpeedProfile = [0 2 2 2 0], ...
+  MaxStep = 1/6 );
+end  % function
+
+function timed_profile = getZone2Profile()
+% Standalone run of zone 2 of getTwoZoneProfile.
+timed_profile = mus1.sim.SpeedProfile.getTimedProfile( ...
+  HorizontalPosition = 4:8, ...
+  SpeedProfile = [0 3 4 3 0], ...
   MaxStep = 1/6 );
 end  % function

@@ -62,7 +62,12 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
 
       verifyNumElements(testcase, zoned_data, 1)
       verifyGreaterThanOrEqual(testcase, zoned_data.Table1.VRefined, 0)
-      verifyGreaterThanOrEqual(testcase, min(zoned_data.Table1.VRefined(2:end-1)), 0.1)
+      % The cap points are equally spaced in time, so the points next to rest have small but
+      % positive speeds. On the moving segments, the speed stays well above zero.
+      verifyGreaterThan(testcase, zoned_data.Table1.VRefined(2:end-1), 0)
+      x_refined = zoned_data.Table1.XRefined;
+      is_moving = (x_refined >= 50) & (x_refined <= 770);
+      verifyGreaterThanOrEqual(testcase, min(zoned_data.Table1.VRefined(is_moving)), 0.1)
 
     end  % function
 
@@ -110,7 +115,10 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
       %%
       % Start and stop at rest. The middle segments run at constant speed 1 (makima is flat
       % there) and take 1 each. The end caps meet a flat makima, so each takes 2*dx/v = 2
-      % (sigma = 0 in solveEndCap). So t = [0 2 3 4 6].
+      % (sigma = 0 in solveEndCap). So t = [0 2 3 4 6] at the specified points.
+      % The cap speed is v = 3s^2 - 2s^3 with s = t/2, and the distance is 2(s^3 - s^4/2).
+      % The largest cap speed 1 times the duration 2 is 2 grid steps, so each cap has 3 points
+      % equally spaced in time: s = 0, 1/2, 1, at the distances 0, 0.1875, 1 and the speeds 0, 0.5, 1.
       x  = [1 2 3 4 5];
       vx = [0 1 1 1 0];
 
@@ -119,12 +127,12 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
 
       verifyNumElements(testcase, zoned_data, 1)
 
-      verifyEqual(testcase, zoned_data.Table1.XRefined, [1 2 3 4 5]', AbsTol=1e-12)
-      verifyEqual(testcase, zoned_data.Table1.VRefined, [0 1 1 1 0]', AbsTol=1e-12)
-      verifyEqual(testcase, zoned_data.Table1.TDerived, [0 2 3 4 6]', AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table1.XRefined, [1 1.1875 2 3 4 4.8125 5]', AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table1.VRefined, [0 0.5 1 1 1 0.5 0]', AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table1.TDerived, (0:6)', AbsTol=1e-12)
 
-      verifyEqual(testcase, zoned_data.Table2.DXRefined, [1 1 1 1]', AbsTol=1e-12)
-      verifyEqual(testcase, zoned_data.Table2.DTRefined, [2 1 1 2]', AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table2.DXRefined, [0.1875 0.8125 1 1 0.8125 0.1875]', AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table2.DTRefined, ones(6, 1), AbsTol=1e-12)
 
       verifyEqual(testcase, zoned_data.Table3.X, x')
       verifyEqual(testcase, zoned_data.Table3.V, vx')
@@ -143,8 +151,8 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
         ZoneTiming = "ZoneStartTime", ...
         ZoneStartTime = 3 );
 
-      verifyEqual(testcase, zoned_data.Table1.TDerived, [0 2 3 4 6]' + 3, AbsTol=1e-12)
-      verifyEqual(testcase, zoned_data.Table2.DTRefined, [2 1 1 2]', AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table1.TDerived, (0:6)' + 3, AbsTol=1e-12)
+      verifyEqual(testcase, zoned_data.Table2.DTRefined, ones(6, 1), AbsTol=1e-12)
       verifyEqual(testcase, zoned_data.Table3.TIdentified, [0 2 3 4 6]' + 3, AbsTol=1e-12)
 
     end  % function
@@ -222,7 +230,9 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
 
     function test_unevenZones_sameSpacing(testcase)
       %%
-      % Zones of length 1 and 100 with MaxStep = 0.5 get 3 and 201 points, both with dx = 0.5.
+      % Zones of length 1 and 100 with MaxStep = 0.5 both have the grid step 0.5: the points are
+      % at most 0.5 apart, and the moving segments of zone 2 (26 to 76) are on the grid. The caps
+      % have more points, equally spaced in time.
 
       zoned_data = mus1.sim.SpeedProfile.buildZoneData( ...
         HorizontalPosition = [0 0.5 1 26 51 76 101], ...
@@ -230,10 +240,11 @@ classdef unittest_SpeedProfile_buildZoneData < matlab.unittest.TestCase
         MaxStep = 0.5 );
 
       verifyNumElements(testcase, zoned_data, 2)
-      verifyEqual(testcase, height(zoned_data(1).Table1), 3)
-      verifyEqual(testcase, height(zoned_data(2).Table1), 201)
-      verifyEqual(testcase, diff(zoned_data(1).Table1.XRefined), 0.5 * ones(2, 1), AbsTol=1e-12)
-      verifyEqual(testcase, diff(zoned_data(2).Table1.XRefined), 0.5 * ones(200, 1), AbsTol=1e-12)
+      for zone_k = 1:2
+        verifyLessThanOrEqual(testcase, zoned_data(zone_k).Table2.DXRefined, 0.5 + 1e-12)
+      end  % for
+      x_refined = zoned_data(2).Table1.XRefined;
+      verifyEqual(testcase, x_refined(x_refined >= 26 & x_refined <= 76), (26 : 0.5 : 76)', AbsTol=1e-12)
 
     end  % function
 

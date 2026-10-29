@@ -4,7 +4,11 @@ function Data = buildSingleZoneData(NameValuePair)
 %   Data = mus1.sim.SpeedProfile.buildSingleZoneData(HorizontalPosition=x, SpeedProfile=v)
 %   returns Table1 (XRefined, VRefined, TDerived), Table2 (DXRefined, DTRefined), and Table3
 %   (the specified X and V, and their times TIdentified) for one zone. The zone starts at
-%   InitialTime and has NumInterp equally spaced refined points.
+%   InitialTime.
+%
+%   NumInterp sets the grid of the refined points: NumInterp points equally spaced in x over the
+%   zone. On the first and the last segments, the refined points are instead equally spaced in
+%   time, and at most the grid step apart in x, so the zone can have more than NumInterp points.
 %
 %   The speed may be 0 only at the first and the last points (the zone starts from or stops at
 %   rest, exactly at v = 0). Inside the zone, it must be positive. A zone with two points must
@@ -23,7 +27,7 @@ arguments (Input)
 
   NameValuePair.InitialTime (1,1) double {mustBeNonnegative} = 0
 
-  % Number of interpolation points
+  % Number of points of the grid of the refined points
   NameValuePair.NumInterp (1,1) {mustBeInteger, mustBePositive} = 200
 end  % arguments
 
@@ -80,11 +84,9 @@ if num_points == 2 && starts_at_rest && stops_at_rest
 
 end  % if
 
+% Grid of the refined points, equally spaced in x. The points of the cap segments are replaced
+% below by points equally spaced in time.
 x_refined = linspace(x(1), x(end), num_interp);
-XRefined = x_refined';
-
-dx_refined = diff(x_refined);
-DXRefined = dx_refined';
 
 % The speed profile v(x) is the makima interpolation of the specified points. It passes
 % through every specified (x, v) point and makes v(t) smooth, because the acceleration
@@ -154,18 +156,49 @@ t_identified = t_ini + [0, cumsum(dt_identified)];
 TIdentified = t_identified';
 
 t_derived = t_identified(segment_index) + dt_from_knot;
+
+% The refined points of the cap segments are equally spaced in time, not in x. A lookup table
+% interpolates v(t) between the refined points: near rest, points equally spaced in x would be
+% far apart in time where the speed changes fastest, and the integral of the interpolated v(t)
+% would miss the distance. The cap points are also at most the grid step apart in x.
+% The points of the moving segments stay on the grid. The knots next to the caps are always
+% refined points; a grid point very close to such a knot is dropped, so that the times stay
+% distinct after rounding.
+grid_step = (x(end) - x(1)) / max(num_interp - 1, 1);
+is_on_grid = ~is_cap_segment(segment_index);
 if has_start_cap
-  is_in_cap = segment_index == 1;
-  [t_in_cap, vx_in_cap] = evaluateEndCap(cap_start, x_refined(is_in_cap) - x(1));
-  t_derived(is_in_cap) = t_identified(1) + t_in_cap;
-  vx_refined(is_in_cap) = vx_in_cap;
+  is_on_grid = is_on_grid & (x_refined > x(2) + 1e-9 * grid_step);
 end  % if
 if has_stop_cap
-  is_in_cap = segment_index == num_points - 1;
-  [t_in_cap, vx_in_cap] = evaluateEndCap(cap_stop, x(end) - x_refined(is_in_cap));
-  t_derived(is_in_cap) = t_identified(end) - t_in_cap;
-  vx_refined(is_in_cap) = vx_in_cap;
+  is_on_grid = is_on_grid & (x_refined < x(end-1) - 1e-9 * grid_step);
 end  % if
+x_refined = x_refined(is_on_grid);
+t_derived = t_derived(is_on_grid);
+vx_refined = vx_refined(is_on_grid);
+
+if has_start_cap
+  [t_in_cap, x_in_cap, vx_in_cap] = sampleEndCap(cap_start, dx(1), grid_step);
+  x_refined = [x(1) + x_in_cap, x_refined];
+  t_derived = [t_identified(1) + t_in_cap, t_derived];
+  vx_refined = [vx_in_cap, vx_refined];
+end  % if
+if has_stop_cap
+  [t_in_cap, x_in_cap, vx_in_cap] = sampleEndCap(cap_stop, dx(end), grid_step);
+  % With three points, the start cap already ends at the shared knot x(2).
+  if has_start_cap && num_points == 3
+    t_in_cap(end) = [];
+    x_in_cap(end) = [];
+    vx_in_cap(end) = [];
+  end  % if
+  x_refined = [x_refined, fliplr(x(end) - x_in_cap)];
+  t_derived = [t_derived, fliplr(t_identified(end) - t_in_cap)];
+  vx_refined = [vx_refined, fliplr(vx_in_cap)];
+end  % if
+% The ends of the zone are exactly the specified points.
+x_refined([1 end]) = x([1 end]);
+
+XRefined = x_refined';
+DXRefined = diff(x_refined)';
 TDerived = t_derived';
 VRefined = vx_refined';
 
@@ -276,30 +309,28 @@ end  % if
 
 end  % function
 
-function [Time, Speed] = evaluateEndCap(Cap, Distance)
-% Time from the end point and speed at the distances from the end point, by bisection in s
-% (the distance increases with s because the speed is nonnegative).
+function [Time, Distance, Speed] = sampleEndCap(Cap, Length, GridStep)
+% Points of a cap equally spaced in time, from the end point (s = 0) to the inner knot (s = 1),
+% as time, distance, and speed from the end point. There are enough points that consecutive
+% points are at most GridStep apart: the distance between them is at most the largest speed
+% times the time step.
 
 u0 = Cap.Coefficients(1);
 p = Cap.Coefficients(2);
 q = Cap.Coefficients(3);
 r = Cap.Coefficients(4);
-distance_at = @(s) Cap.Duration * Cap.Speed * (u0*s + p*s.^2/2 + q*s.^3/3 + r*s.^4/4);
 
-s_low = zeros(size(Distance));
-s_high = ones(size(Distance));
-for iteration = 1:60
-  s_mid = (s_low + s_high) / 2;
-  is_below = distance_at(s_mid) < Distance;
-  s_low(is_below) = s_mid(is_below);
-  s_high(~is_below) = s_mid(~is_below);
-end  % for
-s = (s_low + s_high) / 2;
-% The end point itself has exactly zero time and the specified speed.
-s(Distance <= 0) = 0;
+max_speed = -Cap.Speed * minCubic(-[r q p u0], 1);
+num_points = max(2, ceil(Cap.Duration * max_speed / GridStep - 1e-9) + 1);
+s = linspace(0, 1, num_points);
 
 Time = Cap.Duration * s;
+Distance = Cap.Duration * Cap.Speed * (u0*s + p*s.^2/2 + q*s.^3/3 + r*s.^4/4);
+% The inner knot is exactly at the length of the segment.
+Distance(end) = Length;
 Speed = Cap.Speed * (u0 + p*s + q*s.^2 + r*s.^3);
+% Both ends have exactly the specified speeds.
+Speed([1 end]) = Cap.Speed * [u0, 1];
 
 end  % function
 

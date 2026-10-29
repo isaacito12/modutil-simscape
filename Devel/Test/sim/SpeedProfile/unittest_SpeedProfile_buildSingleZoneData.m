@@ -142,8 +142,11 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
         InitialTime = 0, ...
         NumInterp = 3 );
 
-      verifyEqual(testcase, data.Table1.VRefined, [0 2 2]', AbsTol=1e-12)
-      verifyEqual(testcase, data.Table1.TDerived, [0 4-2*sqrt(2) 1.660178060989715]', AbsTol=1e-9)
+      % The caps have more refined points than the grid (equally spaced in time); check the knots.
+      [is_knot, knot_index] = ismembertol([0 1 2], data.Table1.XRefined, 1e-12);
+      verifyTrue(testcase, all(is_knot))
+      verifyEqual(testcase, data.Table1.VRefined(knot_index), [0 2 2]', AbsTol=1e-12)
+      verifyEqual(testcase, data.Table1.TDerived(knot_index), [0 4-2*sqrt(2) 1.660178060989715]', AbsTol=1e-9)
       verifyEqual(testcase, data.Table3.V, [0 2 2]')
 
     end  % function
@@ -216,8 +219,8 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       %%
       % Step 4b. On the moving segments (all but the first and the last), every refined time is
       % the integral of 1/v(x) from x(2), with v(x) the makima interpolation of the specified
-      % points, derived here independently. N = 7 puts most specified points between refined
-      % points.
+      % points, derived here independently. N = 7 puts most specified points between the grid
+      % points. The knots x(2) and x(end-1), where the caps end, are refined points too.
       x = 0:4;
       vx = [1 5 3 4 2];
 
@@ -229,7 +232,8 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
         @(xi) 1 ./ interp1(x, vx, xi, "makima"), x(2), x_end, RelTol=1e-13, AbsTol=1e-14), ...
         data.Table1.XRefined(is_moving));
 
-      verifyEqual(testcase, nnz(is_moving), 3)
+      % 3 grid points (4/3, 2, 8/3) and the knots 1 and 3.
+      verifyEqual(testcase, nnz(is_moving), 5)
       verifyEqual(testcase, data.Table1.TDerived(is_moving), t_expected, AbsTol=1e-9)
 
     end  % function
@@ -344,9 +348,89 @@ classdef unittest_SpeedProfile_buildSingleZoneData < matlab.unittest.TestCase
       v_refined = data.Table1.VRefined;
       is_cap = data.Table1.XRefined <= 1;
       verifyGreaterThanOrEqual(testcase, v_refined, 0)
-      verifyEqual(testcase, v_refined([1 1001 end]), [0 1 30]', AbsTol=1e-9)
+      [is_knot, knot_index] = ismembertol([0 1 2], data.Table1.XRefined, 1e-12);
+      verifyTrue(testcase, all(is_knot))
+      verifyEqual(testcase, v_refined(knot_index), [0 1 30]', AbsTol=1e-9)
       verifyEqual(testcase, max(v_refined(is_cap)), 2.059, AbsTol=1e-3)
       verifyEqual(testcase, data.Table1.TDerived(end), 1.093220, AbsTol=1e-6)
+
+    end  % function
+
+    function test_capPoints_equallySpacedInTime(testcase)
+      %%
+      % The refined points of the caps (the first and the last segments) are equally spaced in
+      % time, and all refined points are at most the grid step apart in x. The points of the
+      % moving segments are on the grid.
+      x = [4 5 6 7 8];
+      num_interp = 41;
+      grid_step = (x(end) - x(1)) / (num_interp - 1);
+
+      data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+        HorizontalPosition = x, SpeedProfile = [0 3 4 3 0], NumInterp = num_interp );  % !test-target
+
+      x_refined = data.Table1.XRefined;
+      t_refined = data.Table1.TDerived;
+      for is_cap = {x_refined <= x(2), x_refined >= x(end-1)}
+        dt = diff(t_refined(is_cap{1}));
+        verifyGreaterThan(testcase, numel(dt), 1)
+        verifyEqual(testcase, dt, dt(1) * ones(size(dt)), RelTol=1e-9)
+      end  % for
+      verifyLessThanOrEqual(testcase, data.Table2.DXRefined, grid_step * (1 + 1e-9))
+      is_moving = (x_refined > x(2)) & (x_refined < x(end-1));
+      verifyEqual(testcase, x_refined(is_moving), (5 + grid_step : grid_step : 7 - grid_step)', AbsTol=1e-12)
+
+    end  % function
+
+    function test_interpolatedSpeedIntegratesToPosition(testcase)
+      %%
+      % A lookup table interpolates v(t) between the refined points with makima (Akima). Its
+      % integral reaches the refined positions: the difference is below 1 % of the grid step.
+      % With the cap points equally spaced in x, it was 11 % to 37 % of the grid step, because
+      % near rest such points are far apart in time.
+      cases = {
+        {[4 5 6 7 8], [0 3 4 3 0], 41}
+        {0:5, [0 3 4 2 3 0], 51}
+        {[0 8], [0 4], 9}
+        {[0 1 2], [0 2 0], 21}
+        };
+      for case_k = 1 : numel(cases)
+        [x, vx, num_interp] = cases{case_k}{:};
+        data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+          HorizontalPosition = x, SpeedProfile = vx, NumInterp = num_interp );  % !test-target
+
+        t_refined = data.Table1.TDerived;
+        t_fine = linspace(t_refined(1), t_refined(end), 1e6)';
+        x_fine = x(1) + cumtrapz(t_fine, interp1(t_refined, data.Table1.VRefined, t_fine, "makima"));
+        grid_step = (x(end) - x(1)) / (num_interp - 1);
+        verifyEqual(testcase, interp1(t_fine, x_fine, t_refined), data.Table1.XRefined, ...
+          "Case " + case_k, AbsTol=0.01*grid_step)
+      end  % for
+
+    end  % function
+
+    function test_specifiedTimes_regression(testcase)
+      %%
+      % The times at the specified points do not depend on where the refined points are: the
+      % values from before the cap points were equally spaced in time.
+      cases = {
+        {[0 1 2 3 4], [1 5 2 3 0], 200, [0 0.30988628372271243 0.6268666730471224 1.0388759724357139 1.7407280965386525]}
+        {[4 5 6 7 8], [0 3 4 3 0], 41, [0 0.84529946162073699 1.1232634514782811 1.4012274413358252 2.2465269029565622]}
+        {0:5, [0 3 4 2 3 0], 51, [0 0.90238438855655223 1.1752957450333448 1.5241837581756177 1.9428186120644779 2.6186194131871043]}
+        {0:4, [1 5 3 4 2], 7, [0 0.31493878520948593 0.57647888125890845 0.86474778590866808 1.1891444285368047]}
+        {[0 8], [0 4], 9, [0 5.4891252930760022]}
+        {[0 10], [2 2], 5, [0 5]}
+        };
+      for case_k = 1 : numel(cases)
+        [x, vx, num_interp, t_expected] = cases{case_k}{:};
+        data = mus1.sim.SpeedProfile.buildSingleZoneData( ...
+          HorizontalPosition = x, SpeedProfile = vx, NumInterp = num_interp );  % !test-target
+
+        verifyEqual(testcase, data.Table3.TIdentified, t_expected', "Case " + case_k, AbsTol=1e-12)
+        [is_knot, knot_index] = ismembertol(x([1 2 end-1 end]), data.Table1.XRefined, 1e-12);
+        verifyTrue(testcase, all(is_knot), "Case " + case_k)
+        verifyEqual(testcase, data.Table1.TDerived(knot_index), t_expected([1 2 end-1 end])', ...
+          "Case " + case_k, AbsTol=1e-12)
+      end  % for
 
     end  % function
 
