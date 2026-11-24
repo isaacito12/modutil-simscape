@@ -18,7 +18,7 @@ main_v_container = mus2.AppUtil.VerticalContainer(main_figure);
 
 % -----------------------------------------------------------------------------
 
-build_gui(main_v_container);
+demo_data = build_gui(main_v_container);
 
 % -----------------------------------------------------------------------------
 movegui(main_figure, "center")
@@ -27,13 +27,19 @@ drawnow
 if nargout > 0
   App = struct;
   App.MainFigure = main_figure;
+  App.Data = demo_data;
 end  % if
 end  % function
 
-function build_gui(v_container)
+function Y = build_gui(v_container)
 %%
 arguments (Input)
   v_container (1,1) mus2.AppUtil.VerticalContainer
+end  % arguments
+
+arguments (Output)
+  % The plotted data. This is for the test to check that the data are repeatable.
+  Y (:,:) double
 end  % arguments
 
 v_layout = addVerticalGridLayout(v_container);
@@ -43,7 +49,10 @@ panel_ui.HighlightBackground = "on";
 
 main_panel = panel_ui.MainPanel;
 
-hm = heatmap(main_panel, randi(100,5,3), Interpreter="latex");  % !test-target
+% Fixed values, not random, so that the screenshots are repeatable.
+Y = [20 28 36; 63 28 51; 44 81 69; 79 96 72; 78 88 38];
+
+hm = heatmap(main_panel, Y, Interpreter="latex");  % !test-target
 
 title(hm, "Using heatmap in Panel")
 end  % function

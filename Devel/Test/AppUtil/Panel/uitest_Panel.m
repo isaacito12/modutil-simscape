@@ -113,6 +113,29 @@ classdef uitest_Panel < matlab.uitest.TestCase
       end  % nested function
     end  % function
 
+    %% Repeatability
+    % The plotted data must not be random, so that the screenshots below are repeatable.
+
+    function Data_is_repeatable(testcase)
+      demo_functions = {
+        @apptest_Panel_3_heatmap
+        @apptest_Panel_5_stackedplot
+        @apptest_Panel_6_parallelplot
+        };
+
+      for demo_k = 1 : numel(demo_functions)
+        app_1 = demo_functions{demo_k}();
+        data_1 = app_1.Data;
+        delete(app_1.MainFigure)
+
+        app_2 = demo_functions{demo_k}();
+        data_2 = app_2.Data;
+        delete(app_2.MainFigure)
+
+        verifyEqual(testcase, data_2, data_1, "The data of " + func2str(demo_functions{demo_k}) + " are not repeatable.")
+      end  % for
+    end  % function
+
     %% Color theme
     % Take screenshots of the app. Visually inspect the saved images.
 
