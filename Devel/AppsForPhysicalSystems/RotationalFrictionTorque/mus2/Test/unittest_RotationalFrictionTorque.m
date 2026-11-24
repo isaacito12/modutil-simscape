@@ -164,8 +164,10 @@ classdef unittest_RotationalFrictionTorque < matlab.unittest.TestCase
       save_system(model_name)
       addTeardown(testcase, @() cleanup())
       function cleanup
+        % save_system writes the default format (.slx), not the extension of model_filename.
+        saved_filename = get_param(model_name, "FileName");
         bdclose(model_name)
-        if isfile(model_filename), delete(model_filename); end
+        if isfile(saved_filename), delete(saved_filename); end
       end  % nested function
       block_path = model_name + "/Spring";
       verifyError(testcase, ...
