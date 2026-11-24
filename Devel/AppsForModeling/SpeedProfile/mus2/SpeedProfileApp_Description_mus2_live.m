@@ -1,8 +1,8 @@
 %[text] # Speed Profile App
-%[text] Use the speed profile app to convert a speed profile over position, $v(x)$, to a speed profile over time, $v(t)$. The app shows both profiles next to the parameters and updates them when a parameter changes. The computation is that of `mus2.sim.SpeedProfile.getTimedProfile`.
+%[text] Use the speed profile app to define a speed profile as a function of horizontal position, $v(x)$. The app converts it to a speed profile over time, $v(t)$, visualizes both profiles, and updates the plots when a parameter changes. The app is a graphical interface for `mus2.sim.SpeedProfile.getTimedProfile`. The **Get** button reads a base workspace variable specified in the **Variable name** and loads the fields to the parameters. The **Set** button transfers computed time-based speed profile data to a lookup table block in a model.
 %[text]{"align":"center"} ![](text:image:a7c3)
 %[text] ## Parameters
-%[text] - **Horizontal position, x** and **Speed, v**: the specified points of the profile. The positions must be strictly ascending. Where the speed is zero, the profile is split into zones: the vehicle stops there.
+%[text] - **Horizontal position, x** and **Speed, v**: the specified points of the profile. The positions must be strictly ascending. Where the speed is zero, the profile is split into ***zones***.
 %[text] - **Zero speed threshold**: a speed whose magnitude is below this value counts as a stop.
 %[text] - **Maximum step**: the largest distance between two refined points. It sets only where the profile is sampled, not the times of the specified points.
 %[text] - **Zone timing**: how the zones are placed in time. With **Stop duration**, each zone starts the stop duration after the previous zone ends. With **Zone start time**, each zone starts at the given time. The checkbox icon next to the field of the selected mode is checked, and only that field is used. To select a mode, choose it in the drop down or click the checkbox icon of its field. The other field stays editable, so you can prepare its value before you switch the mode. If the value of a field is invalid, its icon shows the error instead of the checkbox. \
@@ -10,7 +10,7 @@
 %[text] ## Derived parameters
 %[text] - **Number of zones**, **Zone start times**, **Zone end times**, and **Total time**: the zones of the profile over time.
 %[text] - **Number of time points**: the number of points of the refined profile.
-%[text] - **Maximum speed** and **Average speed**: the maximum speed of the refined profile, and the distance divided by the total time (stops included).
+%[text] - **Maximum speed** and **Average speed**: the maximum speed of the refined profile, and the distance divided by the total time (stops included). \
 %[text] ## Plots
 %[text] - **Speed over position, v(x)**: the refined profile, the specified points, and the boundaries between zones.
 %[text] - **Speed over time, v(t)**: the refined profile, the specified points at their times, and the stops between zones (shaded). \
@@ -18,13 +18,15 @@
 %[text] ## Status
 %[text] The **Status** area shows the result of the last update: OK, or an error message. You can select and copy the text. If the parameters are invalid, for example if the interpolated speed becomes negative between two specified points, the plots and the derived parameters keep the last valid result. The limitations are listed in the help of `mus2.sim.SpeedProfile.getTimedProfile`.
 %[text] ## Parameters from the base workspace
-%[text] The app can get all parameters at once from a struct, or an object, in the base workspace. The field names are those of the class `mus2.sim.SpeedProfile.SpeedProfileAppParameters`, which also provides the default values and tab completion. The sample script `SpeedProfile_SampleParams1.m` creates the variable `SpeedParams` of this class.
-%[text] - **Parameter file**: click **Select file...** to choose a script that defines the parameters. The script runs in the base workspace when it is selected. Click **Edit** to open it.
-%[text] - **Variable name**: the name of the struct or object, such as `SpeedParams`, or a field path such as `Params.Speed`. Click **Get** to load the parameters, or **Open** to open the variable in the Variables Editor. \
-%[text] After **Get**, each field refers to the base workspace, for example **Maximum step** shows `SpeedParams.MaxStep`. A struct with only some of the fields loads only these fields, and the other fields keep their values. Unknown fields are ignored. **Zone timing** accepts the value in any letter case and a unique partial name, such as `"stop"`. The **Status** area reports what was loaded and lists the fields that were not found. **Get** always updates the plots, also when **Auto update** is off.
-%[text] To open the app with a parameter file and a struct, use for example `mus2_SpeedProfileApp(AppParameterFileName="SpeedProfile_SampleParams1.m", AppParameterStructName="SpeedParams")`. A file name without a folder is searched in the current folder, then on the MATLAB path. The app always opens. If the file is not found, cannot run, or is given without a struct name, the app shows a warning in the Command Window and the message in the **Status** area.
+%[text] The app can get parameters from a struct, or an object, in the base workspace if the field names match those of the class `mus2.sim.SpeedProfile.SpeedProfileAppParameters`, which also provides the default values and tab completion. The sample script `SpeedProfile_SampleParams1.m` creates the variable `SpeedParams` of this class.
+%[text] - **Parameter file**: click **Select file...** to choose a script that defines the parameters. The script runs in the base workspace when it is selected. Click **Edit** to open it in the editor.
+%[text] - **Variable name**: the name of the struct or object, such as `SpeedParams`, or a field path such as `Params.Speed` in the base workspace. Click **Get** to load the parameters, or **Open** to open the variable in the Variables Editor. \
+%[text] After **Get**, each field refers to the base workspace, for example **Maximum step** shows `SpeedParams.MaxStep`. A struct with only some of the fields loads only these fields, and the other fields keep their values. Unknown fields are ignored. **Zone timing** accepts the value in any letter case and a unique partial name, such as `"stop"`. The **Status** area reports what was loaded and lists the fields that were not found. **Get** always updates the plots regardless of **Auto update**.
+%[text] To open the app with a parameter file and a struct, use `mus2_SpeedProfileApp` for example as follows.
+mus2_SpeedProfileApp(AppParameterFileName="SpeedProfile_SampleParams1.m", AppParameterStructName="SpeedParams")
+%[text] A file name without a folder is first searched in the current folder, then on the MATLAB path. If the file is not found, cannot run, or is given without a struct name, the app opens with a warning in the Command Window and the message in the **Status** area.
 %[text] ## Write v(t) to a block
-%[text] Use the block selector at the bottom of the app to write the profile over time to a lookup table block of a model.
+%[text] Use the block selector in the app to write the profile over time to a lookup table block of a model.
 %[text] - **Model file**: the model. Click **Open model...** to choose a model file.
 %[text] - **Block path**: a Simscape **PS Lookup Table (1D)** block or a Simulink **1-D Lookup Table** block of the model. Click **Highlight** to show the block in the model.
 %[text] - **Set**: write the times, $t$, as the breakpoints and the speeds, $v(t)$, as the table values of the block. The block interpolates smoothly between the points and keeps the speed of the first or last point outside them.
@@ -32,9 +34,9 @@
 %[text] - **1-D Lookup Table** block: **Breakpoints for dimension 1** is $t$, **Table data** is $v(t)$, **Interpolation method** is Akima spline, and **Extrapolation method** is Clip. \
 %[text] **Set** first updates, as the **Update** button, so that the block gets the profile that the plots show, also when **Auto update** is off. If a parameter is invalid, nothing is written, and the **Status** area starts with "Not set to the block". After a successful **Set**, the **Status** area starts with "Set to the block" and the block path. The units of the block are not changed: set them to match the parameters, for example `s` and `m/s` in the PS Lookup Table (1D) block for positions in meters.
 %[text] The numbers are written into the block as text with 15 significant digits, so that the model does not depend on the base workspace. With a small **Maximum step**, the profile has many points, and the text is long. For large data, a variable in the base workspace is the better choice: compute the profile with `mus2.sim.SpeedProfile.getTimedProfile`, store the columns `TDerived` and `VRefined` in variables, and use the variable names in the block.
-%[text] To open the app with a block selected, use for example `mus2_SpeedProfileApp(BlockPath="SpeedProfileApp_SampleModel/PS Lookup Table (1D)")`. The model is searched on the MATLAB path. Opening the app does not change the block; click **Set** to write to it. If the model or the block is not found, the app opens without a selected block and shows a warning in the Command Window and the message in the **Status** area.
-%[text] The sample model `SpeedProfileApp_SampleModel` contains both block types, driven by the simulation time, and a scope to show the speed over time.
-%[text]
+%[text] To open the app with a block selected, use `mus2_SpeedProfileApp` for example as follows.
+mus2_SpeedProfileApp(BlockPath="SpeedProfileApp_SampleModel/PS Lookup Table (1D)")
+%[text] The model is searched on the MATLAB path. Opening the app does not change the block. If the model or the block is not found, the app opens without a selected block and shows a warning in the Command Window and the message in the **Status** area.
 %[text] *Copyright 2026 The MathWorks, Inc.*
 
 %[appendix]{"version":"1.0"}
