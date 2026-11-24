@@ -137,91 +137,9 @@ classdef uiUptodateTest_TestUtil < matlab.uitest.TestCase
     end  % function
 
     % -------------------------------------------------------------------------
-    % mus2.TestUtil.TestResultAppMain
-    % Save the screenshot image file outside of the namespace.
-
-    function app_screenshot_2_dark(testcase)
-      %%
-      if mus2.TestUtil.isR2024bOrOlder || mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
-        disp("!Skipping")
-
-        return
-
-      end  % if
-      % R2025a or newer
-      source_fullpath = mus2.FileUtil.getFileFullPath("mus2.TestUtil.TestResultAppMain");
-
-      destination_folder = fileparts(source_fullpath);
-      destination_folder = extractBefore(destination_folder, ("/"|"\") + "+mus2.TestUtil");
-      destination_folder = fullfile(destination_folder, "media");
-      [~, ~] = mkdir(destination_folder);  % Assign return value to suppress warning.
-
-      destination_fullpath = fullfile(destination_folder, "screenshot-TestResultAppMain-dark-1.png");
-
-      if isfile(destination_fullpath)
-        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
-      else
-        needs_update = true;
-      end  % if
-
-      if needs_update
-        app = mus2.TestUtil.TestResultAppMain;  % !screenshot-target
-        app.Window.MainFigure.Theme = "dark";
-        drawnow
-        exportapp(app.Window.MainFigure, destination_fullpath)
-      else
-        disp("The screenshot is up to date.")
-      end  % if
-
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
-      verifyTrue(testcase, destination_is_newer)
-    end  % function
-
-    function app_screenshot_2_light(testcase)
-      %%
-      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
-        disp("!Skipping")
-
-        return
-
-      end  %if
-
-      source_fullpath = mus2.FileUtil.getFileFullPath("mus2.TestUtil.TestResultAppMain");
-
-      destination_folder = fileparts(source_fullpath);
-      destination_folder = extractBefore(destination_folder, ("/"|"\") + "+mus2.TestUtil");
-      destination_folder = fullfile(destination_folder, "media");
-      [~, ~] = mkdir(destination_folder);  % Assign return value to suppress warning.
-
-      if mus2.TestUtil.isR2024bOrOlder
-        destination_fullpath = fullfile(destination_folder, "screenshot-TestResultAppMain-24b-1.png");
-      else
-        destination_fullpath = fullfile(destination_folder, "screenshot-TestResultAppMain-light-1.png");
-      end  % if
-
-      if isfile(destination_fullpath)
-        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
-      else
-        needs_update = true;
-      end  % if
-
-      if needs_update
-        app = mus2.TestUtil.TestResultAppMain;  % !screenshot-target
-        app.Window.MainFigure.Theme = "light";
-        drawnow
-        exportapp(app.Window.MainFigure, destination_fullpath)
-      else
-        disp("The screenshot is up to date.")
-      end  % if
-
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
-      verifyTrue(testcase, destination_is_newer)
-    end  % function
-
-    % -------------------------------------------------------------------------
     % TestResultApp
 
-    function app_screenshot_3_dark(testcase)
+    function app_screenshot_2_dark(testcase)
       %%
       if mus2.TestUtil.isR2024bOrOlder || mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
@@ -257,7 +175,7 @@ classdef uiUptodateTest_TestUtil < matlab.uitest.TestCase
       verifyTrue(testcase, destination_is_newer)
     end  % function
 
-    function app_screenshot_3_light(testcase)
+    function app_screenshot_2_light(testcase)
       %%
       if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
