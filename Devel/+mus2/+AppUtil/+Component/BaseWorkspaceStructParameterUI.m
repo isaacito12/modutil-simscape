@@ -405,7 +405,7 @@ classdef BaseWorkspaceStructParameterUI < mus2.AppUtil.Component.ComponentBase
       component.OpenVariablesEditorButtonUI.Text = mus2.CodeUtil.i18n("Open");
       component.OpenVariablesEditorButtonUI.MainButton.Enable = "off";
       component.OpenVariablesEditorButtonUI.ButtonPushedCallback = @() openvar(component.StructNameDropDownUI.Value);
-      component.OpenVariablesEditorButtonUI.MainButton.Tooltip = mus2.CodeUtil.i18n("Open the Variables Editor.");
+      component.OpenVariablesEditorButtonUI.MainButton.Tooltip = mus2.CodeUtil.i18n("Open the variable in the Variables Editor.");
 
     end  % function
 
