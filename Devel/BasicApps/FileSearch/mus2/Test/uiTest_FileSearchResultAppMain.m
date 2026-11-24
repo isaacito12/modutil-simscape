@@ -66,6 +66,14 @@ classdef uiTest_FileSearchResultAppMain < matlab.uitest.TestCase
       end  % nested function
     end  % function
 
+    function Test_search_name_without_top_folder_1(testcase)
+      % The top folder is the current folder by default.
+      app = mus2.SearchUtil.FileSearchResultAppMain(SearchFileName="test");
+
+      verifyEqual(testcase, app.TopFolder, string(pwd))
+      verifyEqual(testcase, string(app.RefreshButtonUI.MainButton.Enable), "on")
+    end  % function
+
     %% Gesture test
 
     function Gesture_1(testcase)

@@ -34,11 +34,13 @@ classdef FileSearchResultAppMain < handle
     function App = FileSearchResultAppMain(NameValuePair)
       %%
       % SearchResult can be optionally specified.
-      % If SearchResult is not specified, search is run using the searchFiles command.
+      % If SearchResult is not specified, the window opens with an empty result; no search runs at start.
+      % If SearchFileName is specified, the Refresh button runs the searchFiles command
+      % in TopFolder, which is the current folder by default.
       arguments (Input)
         NameValuePair.SearchResult (:,1) string
         NameValuePair.SearchFileName (1,1) string = ""
-        NameValuePair.TopFolder (:,1) string {mustBeFolder}
+        NameValuePair.TopFolder (:,1) string {mustBeFolder} = pwd
       end  % arguments
 
       % -----------------------------------------------------------------------
