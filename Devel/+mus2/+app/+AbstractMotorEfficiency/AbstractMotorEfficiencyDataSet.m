@@ -64,7 +64,7 @@ classdef AbstractMotorEfficiencyDataSet
     % The maximum power P is divided by a value of the max motor torque T multiplied by this rate k,
     % which yields the maximum angular speed w; w = P/(k*T).
     % For example, if k=0.25, the max speed is a speed at 25 % of the max torque on the max power curve.
-    MaxAngularSpeedRate (1,1) double { mustBeInRange(MaxAngularSpeedRate, 0, 1) } = 0  %#ok<MUSTINRANGE>
+    MaxAngularSpeedRate (1,1) double { mustBeBetween(MaxAngularSpeedRate, 0, 1) } = 0
 
     % Plot upper bound of angular speed
     PlotAngularSpeedUpperBound simscape.Value ...

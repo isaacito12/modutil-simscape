@@ -57,8 +57,8 @@ arguments (Input)
   % Contour levels need 3 or more points for lower bound, upper bound,
   % and one or more points in between.
   NameValuePair.PlotContourLevelsPercent (1,:) double ...
-    {mustBeInRange(NameValuePair.PlotContourLevelsPercent, 0, 100, "exclude-lower")} ...
-    = [1 60 80 90 92 94 96 97 98 99]  %#ok<MUSTINRANGE>
+    {mustBeBetween(NameValuePair.PlotContourLevelsPercent, 0, 100, "openleft")} ...
+    = [1 60 80 90 92 94 96 97 98 99]
 
   NameValuePair.ShowContourText (1,1) matlab.lang.OnOffSwitchState = "on"
 
@@ -84,7 +84,7 @@ arguments (Input)
   % The maximum power P is divided by a value of the max motor torque T multiplied by this rate k,
   % which yields the maximum angular speed w; w = P/(k*T).
   % For example, if k=0.25, the max speed is a speed at 25 % of the max torque on the max power curve.
-  NameValuePair.MaxAngularSpeedRate (1,1) double { mustBeInRange(NameValuePair.MaxAngularSpeedRate, 0, 1) } = 0.25  %#ok<MUSTINRANGE>
+  NameValuePair.MaxAngularSpeedRate (1,1) double { mustBeBetween(NameValuePair.MaxAngularSpeedRate, 0, 1) } = 0.25
 
   % MaxAngularSpeed is ignored if MaxAngularSpeedMode is "auto".
   % MaxAngularSpeed is used if MaxAngularSpeedMode is "specify".
@@ -110,10 +110,10 @@ arguments (Input)
   % Electrical losses parameters
 
   NameValuePair.ElectricalEfficiencyPercent (1,1) double ...
-    { mustBeInRange(NameValuePair.ElectricalEfficiencyPercent, 0, 100) } = 95  %#ok<MUSTINRANGE>
+    { mustBeBetween(NameValuePair.ElectricalEfficiencyPercent, 0, 100) } = 95
 
   NameValuePair.IdealMotorThresholdPercent (1,1) double ...
-    { mustBeInRange(NameValuePair.IdealMotorThresholdPercent, 0, 100) } = 99.8  %#ok<MUSTINRANGE>
+    { mustBeBetween(NameValuePair.IdealMotorThresholdPercent, 0, 100) } = 99.8
 
   NameValuePair.MeasuredAngularSpeed (1,1) simscape.Value ...
     { simscape.mustBeCommensurateUnit(NameValuePair.MeasuredAngularSpeed, "rpm"), mus2.CodeUtil.mustBeSimscapeValuePositiveOrNan } ...
