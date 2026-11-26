@@ -54,11 +54,13 @@ classdef unittest_exportToMarkdown < matlab.unittest.TestCase
       target_fullpath = which(target_file);
       verifyTrue(testcase, not(isempty(target_fullpath)))
 
-      % This creates "markdown" folder and move generated files in there.
-      % The newly created folder is not deleted after this test
-      % so that it can be inspected later.
-      mus2.FileUtil.exportToMarkdown(target_fullpath);  % !test-target
+      % The generated files are in a temporary folder, not in the folder under version control.
+      % The folder is not deleted after this test so that the files can be inspected later.
+      markdown_folder = prepareOutputFolder(testcase, "markdown-1");
+      mus2.FileUtil.exportToMarkdown(target_fullpath, MarkdownFolderPath=markdown_folder, DisplayInfo=false);  % !test-target
 
+      verifyTrue(testcase, isfile(fullfile(markdown_folder, target_file + ".md")))
+      verifyTrue(testcase, isfile(fullfile(markdown_folder, "media", target_file + "_media", "figure_0.png")))
     end  % function
 
     function PassingTest_2(testcase)
@@ -67,11 +69,13 @@ classdef unittest_exportToMarkdown < matlab.unittest.TestCase
       target_fullpath = which(target_file);
       verifyTrue(testcase, not(isempty(target_fullpath)))
 
-      % This creates "markdown" folder and move generated files in there.
-      % The newly created folder is not deleted after this test
-      % so that it can be inspected later.
-      mus2.FileUtil.exportToMarkdown(target_fullpath);
+      % The generated files are in a temporary folder, not in the folder under version control.
+      % The folder is not deleted after this test so that the files can be inspected later.
+      markdown_folder = prepareOutputFolder(testcase, "markdown-2");
+      mus2.FileUtil.exportToMarkdown(target_fullpath, MarkdownFolderPath=markdown_folder, DisplayInfo=false);
 
+      verifyTrue(testcase, isfile(fullfile(markdown_folder, target_file + ".md")))
+      verifyTrue(testcase, isfile(fullfile(markdown_folder, "media", target_file + "_media", "figure_0.png")))
     end  % function
 
     function PassingTest_3(testcase)
@@ -80,13 +84,25 @@ classdef unittest_exportToMarkdown < matlab.unittest.TestCase
       target_fullpath = which(target_file);
       verifyTrue(testcase, not(isempty(target_fullpath)))
 
-      % This creates "test-markdown" folder and move generated files in there.
-      % The newly created folder is not deleted after this test
-      % so that it can be inspected later.
-      mus2.FileUtil.exportToMarkdown(target_fullpath, MarkdownFolderPath="test-markdown", ...
+      % The generated files are in a temporary folder, not in the folder under version control.
+      % The folder is not deleted after this test so that the files can be inspected later.
+      markdown_folder = prepareOutputFolder(testcase, "test-markdown");
+      mus2.FileUtil.exportToMarkdown(target_fullpath, MarkdownFolderPath=markdown_folder, ...
         MediaFolderName="test-media", DisplayInfo=false);
 
+      verifyTrue(testcase, isfile(fullfile(markdown_folder, target_file + ".md")))
+      verifyTrue(testcase, isfile(fullfile(markdown_folder, "test-media", target_file + "_media", "figure_0.png")))
     end  % function
 
   end  % methods
 end  % classdef
+
+function folder = prepareOutputFolder(testcase, name)
+% Return the path of an empty folder for the generated files in the temporary output folder
+% of this test class. The folder is created by the export function.
+folder = fullfile(mus2.TestUtil.getTestOutputFolder("unittest_exportToMarkdown"), name);
+if isfolder(folder)
+  rmdir(folder, "s")
+end  % if
+verifyFalse(testcase, isfolder(folder))
+end  % local function

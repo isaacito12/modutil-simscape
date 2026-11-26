@@ -52,8 +52,10 @@ classdef unittest_generateMarkdownsFromLiveScripts < matlab.unittest.TestCase
     function PassingTest_1(testcase)
       % Create 2 new markdown files from live scripts.
 
-      if isfolder("markdown")
-        rmdir("markdown", "s")
+      % The generated files are in a temporary folder, not in the folder under version control.
+      markdown_folder = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "markdown");
+      if isfolder(markdown_folder)
+        rmdir(markdown_folder, "s")
       end  % if
 
       target_file_1 = "sampleScript_generateMarkdownsFromLiveScripts_1";
@@ -64,13 +66,14 @@ classdef unittest_generateMarkdownsFromLiveScripts < matlab.unittest.TestCase
       target_fullpath_2 = string(which(target_file_2));
       verifyTrue(testcase, not(isempty(target_fullpath_2)))
 
-      % This creates "markdown" folder and move generated files in there.
-      % The newly created folder is not deleted after this test
-      % so that it can be inspected later.
-      tf = mus2.FileUtil.generateMarkdownsFromLiveScripts([target_fullpath_1, target_fullpath_2]);
+      % The folder is not deleted after this test so that the files can be inspected later.
+      tf = mus2.FileUtil.generateMarkdownsFromLiveScripts( ...
+        [target_fullpath_1, target_fullpath_2], MarkdownFolderPath=markdown_folder, DisplayInfo=false);
 
       verifyTrue(testcase, numel(tf) == 2)
       verifyTrue(testcase, all(tf))
+      verifyTrue(testcase, isfile(fullfile(markdown_folder, target_file_1 + ".md")))
+      verifyTrue(testcase, isfile(fullfile(markdown_folder, target_file_2 + ".md")))
     end  % function
 
   end  % methods
