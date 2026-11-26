@@ -78,6 +78,12 @@ classdef uptodateTest_Vehicle1DForce < matlab.unittest.TestCase
       [folder, file_base_name, ~] = fileparts(source_fullpath);
       destination_fullpath = fullfile(folder, file_base_name + ".html");
       if isfile(destination_fullpath)
+        if not(mus2.TestUtil.canUpdateTrackedFiles)
+          disp("This file is not regenerated on this platform. Skipping.")
+
+          return
+
+        end  % if
         destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
         if destination_is_newer
           disp("The HTML file is up to date. Skipping.")
@@ -113,18 +119,17 @@ classdef uptodateTest_Vehicle1DForce < matlab.unittest.TestCase
       destination_folder = fullfile(description_folder, "media");
       destination_fullpath = fullfile(destination_folder, image_filename);
 
-      source_is_newer = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
-      if source_is_newer
+      if mus2.TestUtil.needsRegeneration(destination_fullpath)
         fig = mus2.app.Vehicle1DForce.plotVehicle1DForce;
         fig.Position(3:4) = [600 500];  % width height
-        exportgraphics(fig, destination_fullpath)
-        disp("Saved: " + destination_fullpath)
+        generated_fullpath = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), image_filename);
+        exportgraphics(fig, generated_fullpath)
+        mus2.TestUtil.updateFileIfDifferent(generated_fullpath, destination_fullpath);
       else
-        disp("Skipping. Screenshot is up to date.")
+        disp("Skipping. This file is not regenerated on this platform.")
       end  % if
 
-      source_is_newer = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
-      verifyFalse(testcase, source_is_newer)
+      verifyTrue(testcase, isfile(destination_fullpath))
 
     end  % function
 

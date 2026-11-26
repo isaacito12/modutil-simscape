@@ -68,11 +68,7 @@ classdef uiUptodateTest_TestUtil < matlab.uitest.TestCase
 
       destination_fullpath = fullfile(destination_folder, "screenshot-CodeCoverageApp-dark-1.png");
 
-      if isfile(destination_fullpath)
-        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
-      else
-        needs_update = true;
-      end  % if
+      needs_update = mus2.TestUtil.needsRegeneration(destination_fullpath);
 
       if needs_update
         file_fullpath = mus2.SearchUtil.searchFiles("sample-code-coverage-1.xml");
@@ -82,13 +78,13 @@ classdef uiUptodateTest_TestUtil < matlab.uitest.TestCase
         app = CodeCoverageApp(file_fullpath);  % !screenshot-target
         app.Window.MainFigure.Theme = "dark";
         drawnow
-        exportapp(app.Window.MainFigure, destination_fullpath)
+        mus2.TestUtil.exportAppIfDifferent(app.Window.MainFigure, destination_fullpath)
       else
         disp("The screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
-      verifyTrue(testcase, destination_is_newer)
+      destination_exists = isfile(destination_fullpath);
+      verifyTrue(testcase, destination_exists)
     end  % function
 
     function app_screenshot_1_light(testcase)
@@ -108,11 +104,7 @@ classdef uiUptodateTest_TestUtil < matlab.uitest.TestCase
 
       destination_fullpath = fullfile(destination_folder, "screenshot-CodeCoverageApp-light-1.png");
 
-      if isfile(destination_fullpath)
-        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
-      else
-        needs_update = true;
-      end  % if
+      needs_update = mus2.TestUtil.needsRegeneration(destination_fullpath);
 
       if needs_update
         file_fullpath = mus2.SearchUtil.searchFiles("sample-code-coverage-1.xml");
@@ -122,13 +114,13 @@ classdef uiUptodateTest_TestUtil < matlab.uitest.TestCase
         app = CodeCoverageApp(file_fullpath);  % !screenshot-target
         app.Window.MainFigure.Theme = "light";
         drawnow
-        exportapp(app.Window.MainFigure, destination_fullpath)
+        mus2.TestUtil.exportAppIfDifferent(app.Window.MainFigure, destination_fullpath)
       else
         disp("The screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
-      verifyTrue(testcase, destination_is_newer)
+      destination_exists = isfile(destination_fullpath);
+      verifyTrue(testcase, destination_exists)
     end  % function
 
     % -------------------------------------------------------------------------
@@ -150,23 +142,19 @@ classdef uiUptodateTest_TestUtil < matlab.uitest.TestCase
 
       destination_fullpath = fullfile(destination_folder, "screenshot-TestResultApp-dark-1.png");
 
-      if isfile(destination_fullpath)
-        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
-      else
-        needs_update = true;
-      end  % if
+      needs_update = mus2.TestUtil.needsRegeneration(destination_fullpath);
 
       if needs_update
         app = TestResultApp;  % !screenshot-target
         app.Window.MainFigure.Theme = "dark";
         drawnow
-        exportapp(app.Window.MainFigure, destination_fullpath)
+        mus2.TestUtil.exportAppIfDifferent(app.Window.MainFigure, destination_fullpath)
       else
         disp("The screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
-      verifyTrue(testcase, destination_is_newer)
+      destination_exists = isfile(destination_fullpath);
+      verifyTrue(testcase, destination_exists)
     end  % function
 
     function app_screenshot_2_light(testcase)
@@ -186,23 +174,19 @@ classdef uiUptodateTest_TestUtil < matlab.uitest.TestCase
 
       destination_fullpath = fullfile(destination_folder, "screenshot-TestResultApp-light-1.png");
 
-      if isfile(destination_fullpath)
-        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
-      else
-        needs_update = true;
-      end  % if
+      needs_update = mus2.TestUtil.needsRegeneration(destination_fullpath);
 
       if needs_update
         app = TestResultApp;  % !screenshot-target
         app.Window.MainFigure.Theme = "light";
         drawnow
-        exportapp(app.Window.MainFigure, destination_fullpath)
+        mus2.TestUtil.exportAppIfDifferent(app.Window.MainFigure, destination_fullpath)
       else
         disp("The screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
-      verifyTrue(testcase, destination_is_newer)
+      destination_exists = isfile(destination_fullpath);
+      verifyTrue(testcase, destination_exists)
     end  % function
 
   end  % methods

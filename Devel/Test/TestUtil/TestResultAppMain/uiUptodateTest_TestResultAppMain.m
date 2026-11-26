@@ -60,20 +60,20 @@ classdef uiUptodateTest_TestResultAppMain < matlab.uitest.TestCase
       source = mus2.FileUtil.getFileFullPath("mus2.TestUtil.TestResultAppMain");
       destination = fullfile(pwd, "screenshot-TestResultAppMain-dark-1.png");
 
-      if not(isfile(destination)) || mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
+      if mus2.TestUtil.needsRegeneration(destination)
         app = mus2.TestUtil.TestResultAppMain;  % !screenshot-target
         app.Window.MainFigure.Theme = "dark";
         result_file_1 = mus2.SearchUtil.searchFiles("sample-test-result-TestResultAppMain-1.xml");
         app.TestResultFileDropDownUI.Items = result_file_1;
         app.TestResultFileDropDownUI.Value = result_file_1;
         drawnow
-        exportapp(app.Window.MainFigure, destination)
+        mus2.TestUtil.exportAppIfDifferent(app.Window.MainFigure, destination)
       else
         disp("Screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
-      verifyTrue(testcase, destination_is_newer)
+      destination_exists = isfile(destination);
+      verifyTrue(testcase, destination_exists)
     end  % function
 
     function app_screenshot_light_1(testcase)
@@ -87,20 +87,20 @@ classdef uiUptodateTest_TestResultAppMain < matlab.uitest.TestCase
       source = mus2.FileUtil.getFileFullPath("mus2.TestUtil.TestResultAppMain");
       destination = fullfile(pwd, "screenshot-TestResultAppMain-light-1.png");
 
-      if not(isfile(destination)) || mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
+      if mus2.TestUtil.needsRegeneration(destination)
         app = mus2.TestUtil.TestResultAppMain;  % !screenshot-target
         app.Window.MainFigure.Theme = "light";
         result_file_1 = mus2.SearchUtil.searchFiles("sample-test-result-TestResultAppMain-1.xml");
         app.TestResultFileDropDownUI.Items = result_file_1;
         app.TestResultFileDropDownUI.Value = result_file_1;
         drawnow
-        exportapp(app.Window.MainFigure, destination)
+        mus2.TestUtil.exportAppIfDifferent(app.Window.MainFigure, destination)
       else
         disp("Screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
-      verifyTrue(testcase, destination_is_newer)
+      destination_exists = isfile(destination);
+      verifyTrue(testcase, destination_exists)
     end  % function
 
   end  % methods

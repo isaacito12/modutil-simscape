@@ -81,18 +81,14 @@ classdef uiUptodateTest_Vehicle1DForce < matlab.uitest.TestCase
 
       destination_fullpath = fullfile(destination_folder, "screenshot-Vehicle1DForceAppMain-dark-1.png");
 
-      if isfile(destination_fullpath)
-        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
-      else
-        needs_update = true;
-      end  % if
+      needs_update = mus2.TestUtil.needsRegeneration(destination_fullpath);
 
       if needs_update
         disp("Generating: " + destination_fullpath)
         app = mus2.app.Vehicle1DForce.Vehicle1DForceAppMain;  % !screenshot-target
         app.Window.MainFigure.Theme = "dark";
         drawnow
-        exportapp(app.Window.MainFigure, destination_fullpath)
+        mus2.TestUtil.exportAppIfDifferent(app.Window.MainFigure, destination_fullpath)
       else
         disp("The screenshot is up to date.")
       end  % if
@@ -100,8 +96,8 @@ classdef uiUptodateTest_Vehicle1DForce < matlab.uitest.TestCase
       verifyTrue(testcase, contains(source_fullpath, keyword))
       verifyTrue(testcase, contains(destination_fullpath, keyword))
 
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
-      verifyTrue(testcase, destination_is_newer)
+      destination_exists = isfile(destination_fullpath);
+      verifyTrue(testcase, destination_exists)
     end  % function
 
     function app_screenshot_1_light(testcase)
@@ -127,18 +123,14 @@ classdef uiUptodateTest_Vehicle1DForce < matlab.uitest.TestCase
 
       destination_fullpath = fullfile(destination_folder, "screenshot-Vehicle1DForceAppMain-light-1.png");
 
-      if isfile(destination_fullpath)
-        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
-      else
-        needs_update = true;
-      end  % if
+      needs_update = mus2.TestUtil.needsRegeneration(destination_fullpath);
 
       if needs_update
         disp("Generating: " + destination_fullpath)
         app = mus2.app.Vehicle1DForce.Vehicle1DForceAppMain;  % !screenshot-target
         app.Window.MainFigure.Theme = "light";
         drawnow
-        exportapp(app.Window.MainFigure, destination_fullpath)
+        mus2.TestUtil.exportAppIfDifferent(app.Window.MainFigure, destination_fullpath)
       else
         disp("The screenshot is up to date.")
       end  % if
@@ -146,8 +138,8 @@ classdef uiUptodateTest_Vehicle1DForce < matlab.uitest.TestCase
       verifyTrue(testcase, contains(source_fullpath, keyword))
       verifyTrue(testcase, contains(destination_fullpath, keyword))
 
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
-      verifyTrue(testcase, destination_is_newer)
+      destination_exists = isfile(destination_fullpath);
+      verifyTrue(testcase, destination_exists)
     end  % function
 
     % -------------------------------------------------------------------------
@@ -169,18 +161,14 @@ classdef uiUptodateTest_Vehicle1DForce < matlab.uitest.TestCase
 
       destination_fullpath = fullfile(destination_folder, "screenshot-Vehicle1DForceApp-dark-1.png");
 
-      if isfile(destination_fullpath)
-        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
-      else
-        needs_update = true;
-      end  % if
+      needs_update = mus2.TestUtil.needsRegeneration(destination_fullpath);
 
       if needs_update
         disp("Generating: " + destination_fullpath)
         app = mus2_Vehicle1DForceApp;  % !screenshot-target
         app.Window.MainFigure.Theme = "dark";
         drawnow
-        exportapp(app.Window.MainFigure, destination_fullpath)
+        mus2.TestUtil.exportAppIfDifferent(app.Window.MainFigure, destination_fullpath)
       else
         disp("The screenshot is up to date.")
       end  % if
@@ -188,8 +176,8 @@ classdef uiUptodateTest_Vehicle1DForce < matlab.uitest.TestCase
       verifyTrue(testcase, contains(source_fullpath, keyword))
       verifyTrue(testcase, contains(destination_fullpath, keyword))
 
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
-      verifyTrue(testcase, destination_is_newer)
+      destination_exists = isfile(destination_fullpath);
+      verifyTrue(testcase, destination_exists)
     end  % function
 
     function app_screenshot_2_light(testcase)
@@ -209,18 +197,14 @@ classdef uiUptodateTest_Vehicle1DForce < matlab.uitest.TestCase
 
       destination_fullpath = fullfile(destination_folder, "screenshot-Vehicle1DForceApp-light-1.png");
 
-      if isfile(destination_fullpath)
-        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
-      else
-        needs_update = true;
-      end  % if
+      needs_update = mus2.TestUtil.needsRegeneration(destination_fullpath);
 
       if needs_update
         disp("Generating: " + destination_fullpath)
         app = mus2_Vehicle1DForceApp;  % !screenshot-target
         app.Window.MainFigure.Theme = "light";
         drawnow
-        exportapp(app.Window.MainFigure, destination_fullpath)
+        mus2.TestUtil.exportAppIfDifferent(app.Window.MainFigure, destination_fullpath)
       else
         disp("The screenshot is up to date.")
       end  % if
@@ -228,8 +212,8 @@ classdef uiUptodateTest_Vehicle1DForce < matlab.uitest.TestCase
       verifyTrue(testcase, contains(source_fullpath, keyword))
       verifyTrue(testcase, contains(destination_fullpath, keyword))
 
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
-      verifyTrue(testcase, destination_is_newer)
+      destination_exists = isfile(destination_fullpath);
+      verifyTrue(testcase, destination_exists)
     end  % function
 
   end  % methods

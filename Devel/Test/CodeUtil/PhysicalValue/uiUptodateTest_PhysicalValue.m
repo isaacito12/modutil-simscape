@@ -70,17 +70,17 @@ classdef uiUptodateTest_PhysicalValue < matlab.uitest.TestCase
       source = mus2.FileUtil.getFileFullPath("DemoApp_PhysicalValue_1_workspace");
       destination = fullfile(pwd, "screenshot-DemoApp_PhysicalValue_1_workspace-dark.png");
 
-      if not(isfile(destination)) || mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
+      if mus2.TestUtil.needsRegeneration(destination)
         app = DemoApp_PhysicalValue_1_workspace;  % !screenshot-target
         app.Window.MainFigure.Theme = "dark";
         drawnow
-        exportapp(app.Window.MainFigure, destination)
+        mus2.TestUtil.exportAppIfDifferent(app.Window.MainFigure, destination)
       else
         disp("Screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
-      verifyTrue(testcase, destination_is_newer)
+      destination_exists = isfile(destination);
+      verifyTrue(testcase, destination_exists)
     end  % function
 
     function app_screenshot_light_1(testcase)
@@ -94,17 +94,17 @@ classdef uiUptodateTest_PhysicalValue < matlab.uitest.TestCase
       source = mus2.FileUtil.getFileFullPath("DemoApp_PhysicalValue_1_workspace");
       destination = fullfile(pwd, "screenshot-DemoApp_PhysicalValue_1_workspace-light.png");
 
-      if not(isfile(destination)) || mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
+      if mus2.TestUtil.needsRegeneration(destination)
         app = DemoApp_PhysicalValue_1_workspace;  % !screenshot-target
         app.Window.MainFigure.Theme = "light";
         drawnow
-        exportapp(app.Window.MainFigure, destination)
+        mus2.TestUtil.exportAppIfDifferent(app.Window.MainFigure, destination)
       else
         disp("Screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
-      verifyTrue(testcase, destination_is_newer)
+      destination_exists = isfile(destination);
+      verifyTrue(testcase, destination_exists)
     end  % function
 
     % -------------------------------------------------------------------------
@@ -120,17 +120,17 @@ classdef uiUptodateTest_PhysicalValue < matlab.uitest.TestCase
       source = mus2.FileUtil.getFileFullPath("DemoApp_PhysicalValue_2_listener");
       destination = fullfile(pwd, "screenshot-DemoApp_PhysicalValue_2_listener-dark.png");
 
-      if not(isfile(destination)) || mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
+      if mus2.TestUtil.needsRegeneration(destination)
         app = DemoApp_PhysicalValue_2_listener;  % !screenshot-target
         app.Window.MainFigure.Theme = "dark";
         drawnow
-        exportapp(app.Window.MainFigure, destination)
+        mus2.TestUtil.exportAppIfDifferent(app.Window.MainFigure, destination)
       else
         disp("Screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
-      verifyTrue(testcase, destination_is_newer)
+      destination_exists = isfile(destination);
+      verifyTrue(testcase, destination_exists)
     end  % function
 
     function app_screenshot_light_2(testcase)
@@ -144,17 +144,17 @@ classdef uiUptodateTest_PhysicalValue < matlab.uitest.TestCase
       source = mus2.FileUtil.getFileFullPath("DemoApp_PhysicalValue_2_listener");
       destination = fullfile(pwd, "screenshot-DemoApp_PhysicalValue_2_listener-light.png");
 
-      if not(isfile(destination)) || mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
+      if mus2.TestUtil.needsRegeneration(destination)
         app = DemoApp_PhysicalValue_2_listener;  % !screenshot-target
         app.Window.MainFigure.Theme = "light";
         drawnow
-        exportapp(app.Window.MainFigure, destination)
+        mus2.TestUtil.exportAppIfDifferent(app.Window.MainFigure, destination)
       else
         disp("Screenshot is up to date.")
       end  % if
 
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination));
-      verifyTrue(testcase, destination_is_newer)
+      destination_exists = isfile(destination);
+      verifyTrue(testcase, destination_exists)
     end  % function
 
   end  % methods

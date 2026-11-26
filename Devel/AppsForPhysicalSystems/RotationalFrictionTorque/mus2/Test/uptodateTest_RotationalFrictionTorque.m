@@ -74,6 +74,12 @@ classdef uptodateTest_RotationalFrictionTorque < matlab.unittest.TestCase
       [folder, file_base_name, ~] = fileparts(source_fullpath);
       destination_fullpath = fullfile(folder, file_base_name + ".html");
       if isfile(destination_fullpath)
+        if not(mus2.TestUtil.canUpdateTrackedFiles)
+          disp("This file is not regenerated on this platform. Skipping.")
+
+          return
+
+        end  % if
         destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
         if destination_is_newer
           disp("The HTML file is up to date. Skipping.")
@@ -104,6 +110,12 @@ classdef uptodateTest_RotationalFrictionTorque < matlab.unittest.TestCase
       [folder, file_base_name, ~] = fileparts(source_fullpath);
       destination_fullpath = fullfile(folder, file_base_name + ".md");
       if isfile(destination_fullpath)
+        if not(mus2.TestUtil.canUpdateTrackedFiles)
+          disp("This file is not regenerated on this platform. Skipping.")
+
+          return
+
+        end  % if
         destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
         if destination_is_newer
           disp("The Markdown file is up to date. Skipping.")

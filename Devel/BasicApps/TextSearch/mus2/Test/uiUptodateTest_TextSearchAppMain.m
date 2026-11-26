@@ -75,17 +75,13 @@ classdef uiUptodateTest_TextSearchAppMain < matlab.uitest.TestCase
 
       destination_fullpath = fullfile(destination_folder, "screenshot-TextSearchAppMain-dark-1.png");
 
-      if isfile(destination_fullpath)
-        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
-      else
-        needs_update = true;
-      end  % if
+      needs_update = mus2.TestUtil.needsRegeneration(destination_fullpath);
 
       if needs_update
         app = mus2.SearchUtil.TextSearchAppMain;  % !screenshot-target
         app.Window.MainFigure.Theme = "dark";
         drawnow
-        exportapp(app.Window.MainFigure, destination_fullpath)
+        mus2.TestUtil.exportAppIfDifferent(app.Window.MainFigure, destination_fullpath)
       else
         disp("The screenshot is up to date.")
       end  % if
@@ -93,8 +89,8 @@ classdef uiUptodateTest_TextSearchAppMain < matlab.uitest.TestCase
       verifyTrue(testcase, contains(source_fullpath, keyword))
       verifyTrue(testcase, contains(destination_fullpath, keyword))
 
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
-      verifyTrue(testcase, destination_is_newer)
+      destination_exists = isfile(destination_fullpath);
+      verifyTrue(testcase, destination_exists)
     end  % function
 
     function app_screenshot_1_light(testcase)
@@ -116,17 +112,13 @@ classdef uiUptodateTest_TextSearchAppMain < matlab.uitest.TestCase
 
       destination_fullpath = fullfile(destination_folder, "screenshot-TextSearchAppMain-light-1.png");
 
-      if isfile(destination_fullpath)
-        needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
-      else
-        needs_update = true;
-      end  % if
+      needs_update = mus2.TestUtil.needsRegeneration(destination_fullpath);
 
       if needs_update
         app = mus2.SearchUtil.TextSearchAppMain;  % !screenshot-target
         app.Window.MainFigure.Theme = "light";
         drawnow
-        exportapp(app.Window.MainFigure, destination_fullpath)
+        mus2.TestUtil.exportAppIfDifferent(app.Window.MainFigure, destination_fullpath)
       else
         disp("The screenshot is up to date.")
       end  % if
@@ -134,8 +126,8 @@ classdef uiUptodateTest_TextSearchAppMain < matlab.uitest.TestCase
       verifyTrue(testcase, contains(source_fullpath, keyword))
       verifyTrue(testcase, contains(destination_fullpath, keyword))
 
-      destination_is_newer = not(mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath));
-      verifyTrue(testcase, destination_is_newer)
+      destination_exists = isfile(destination_fullpath);
+      verifyTrue(testcase, destination_exists)
     end  % function
 
   end  % methods
