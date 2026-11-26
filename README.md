@@ -3,15 +3,8 @@
 ![Version Number](https://img.shields.io/github/v/release/isaacito12/modutil-simscape?label=version)
 ![License](https://img.shields.io/github/license/isaacito12/modutil-simscape)
 
-[![MATLAB](https://github.com/isaacito12/modutil/actions/workflows/linux-test-devel-24b.yml/badge.svg)](https://github.com/isaacito12/modutil/actions/workflows/linux-test-devel-24b.yml)
-[![MATLAB](https://github.com/isaacito12/modutil/actions/workflows/linux-test-release-24b.yml/badge.svg)](https://github.com/isaacito12/modutil/actions/workflows/linux-test-release-24b.yml)
-
-[![MATLAB](https://github.com/isaacito12/modutil/actions/workflows/linux-test-devel-26a.yml/badge.svg)](https://github.com/isaacito12/modutil/actions/workflows/linux-test-devel-26a.yml)
-[![MATLAB](https://github.com/isaacito12/modutil/actions/workflows/linux-test-release-26a.yml/badge.svg)](https://github.com/isaacito12/modutil/actions/workflows/linux-test-release-26a.yml)
-
-> ⚠️ In MATLAB R2026a, all tests pass in a local environment, but
-> one test fails in CI. The failure is trivial, due to the underlying component,
-> and does not negatively impact the use of this utility.
+[![MATLAB](https://github.com/isaacito12/modutil/actions/workflows/linux-test-devel-26b.yml/badge.svg)](https://github.com/isaacito12/modutil/actions/workflows/linux-test-devel-26b.yml)
+[![MATLAB](https://github.com/isaacito12/modutil/actions/workflows/linux-test-release-26b.yml/badge.svg)](https://github.com/isaacito12/modutil/actions/workflows/linux-test-release-26b.yml)
 
 This is a development repository of the Modeling Utility for Simscape.
 

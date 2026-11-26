@@ -59,21 +59,21 @@ classdef unittest_findSimscapeBlocks < matlab.unittest.TestCase
     function Error_3(testcase)
       verifyError(testcase, @test_target, "findSimscapeBlocks:SimscapeBlockNotFound")
       function test_target
-        mus2.ModelUtil.findSimscapeBlocks("EmptyModel_findSimscapeBlocks_24b", "Mass")  % !test-target
+        mus2.ModelUtil.findSimscapeBlocks("EmptyModel_findSimscapeBlocks", "Mass")  % !test-target
       end  % nested function
     end  % function
 
     function Error_4(testcase)
       verifyError(testcase, @test_target, "findSimscapeBlocks:TargetBlockNotFound")
       function test_target
-        mus2.ModelUtil.findSimscapeBlocks("DemoModel_findSimscapeBlocks_1_24b", "Inertia")  % !test-target
+        mus2.ModelUtil.findSimscapeBlocks("DemoModel_findSimscapeBlocks_1", "Inertia")  % !test-target
       end  % nested function
     end  % function
 
     %% Other tests
 
     function Test_1(testcase)
-      model_name = "DemoModel_findSimscapeBlocks_1_24b";
+      model_name = "DemoModel_findSimscapeBlocks_1";
 
       actual_block_paths = mus2.ModelUtil.findSimscapeBlocks(model_name, "Mass");  % !test-target
 
@@ -82,7 +82,7 @@ classdef unittest_findSimscapeBlocks < matlab.unittest.TestCase
     end  % function
 
     function Test_2(testcase)
-      model_name = "DemoModel_findSimscapeBlocks_1_24b";
+      model_name = "DemoModel_findSimscapeBlocks_1";
 
       actual_block_paths = mus2.ModelUtil.findSimscapeBlocks(model_name, ["Mass", "Demo component"]);  % !test-target
 

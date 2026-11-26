@@ -265,7 +265,7 @@ classdef uiTest_AbstractMotorEfficiency < matlab.uitest.TestCase
 
     function launch_with_model_name_1(~)
       %%
-      modelfile_fullpath = mus2.FileUtil.getFileFullPath("AbstractMotorEfficiency_SampleModel_refsub_24b.mdl");
+      modelfile_fullpath = mus2.FileUtil.getFileFullPath("AbstractMotorEfficiency_SampleModel_refsub.mdl");
       [~, model_name, ~] = fileparts(modelfile_fullpath);
 
       mus2_AbstractMotorEfficiencyApp(ModelName=model_name)
@@ -278,7 +278,7 @@ classdef uiTest_AbstractMotorEfficiency < matlab.uitest.TestCase
       [~, paramfile_name, ~] = fileparts(paramfile_fullpath);
       evalin("base", paramfile_name)
 
-      modelfile_fullpath = mus2.FileUtil.getFileFullPath("AbstractMotorEfficiency_SampleModel_refsub_24b.mdl");
+      modelfile_fullpath = mus2.FileUtil.getFileFullPath("AbstractMotorEfficiency_SampleModel_refsub.mdl");
       [~, model_name, ~] = fileparts(modelfile_fullpath);
 
       % Specify a block whose parameters are defined in a struct in the base workspace variable.
@@ -292,7 +292,7 @@ classdef uiTest_AbstractMotorEfficiency < matlab.uitest.TestCase
       %%
       % Test with the first Motor & Drive (System Level) block.
 
-      modelfile_fullpath = mus2.FileUtil.getFileFullPath("AbstractMotorEfficiency_SampleModel_refsub_24b.mdl");
+      modelfile_fullpath = mus2.FileUtil.getFileFullPath("AbstractMotorEfficiency_SampleModel_refsub.mdl");
       [~, model_name, ~] = fileparts(modelfile_fullpath);
 
       app = mus2_AbstractMotorEfficiencyApp(ModelName=model_name);
@@ -316,7 +316,7 @@ classdef uiTest_AbstractMotorEfficiency < matlab.uitest.TestCase
       [~, paramfile_name, ~] = fileparts(paramfile_fullpath);
       evalin("base", paramfile_name)
 
-      modelfile_fullpath = mus2.FileUtil.getFileFullPath("AbstractMotorEfficiency_SampleModel_refsub_24b.mdl");
+      modelfile_fullpath = mus2.FileUtil.getFileFullPath("AbstractMotorEfficiency_SampleModel_refsub.mdl");
       [~, model_name, ~] = fileparts(modelfile_fullpath);
 
       app = mus2_AbstractMotorEfficiencyApp(ModelName=model_name);
@@ -341,7 +341,7 @@ classdef uiTest_AbstractMotorEfficiency < matlab.uitest.TestCase
       % Test the command in the ClickFcn of a Callback Button.
       % Rather than clicking the button programmatically, get the command text and evaluate it.
 
-      model_name = "AbstractMotorEfficiency_SampleModel_refsub_24b";
+      model_name = "AbstractMotorEfficiency_SampleModel_refsub";
       block_path = model_name + "/Open Abstract Motor Efficiency app";
 
       load_system(model_name)

@@ -85,7 +85,7 @@ classdef uiUptodateTest_LookupTable1DBlockPlotApp < matlab.uitest.TestCase
       end  % if
 
       if needs_update
-        modelfile_fullpath = mus2.FileUtil.getFileFullPath("LookupTable1DBlockPlotApp_SampleModel_24b.mdl");
+        modelfile_fullpath = mus2.FileUtil.getFileFullPath("LookupTable1DBlockPlotApp_SampleModel.mdl");
         app = mus2_LookupTable1DBlockPlotApp(ModelFilePath=modelfile_fullpath);  % !screenshot-target
         app.Window.MainFigure.Theme = "dark";
         drawnow

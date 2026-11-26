@@ -67,7 +67,7 @@ classdef unittest_getSimscapeValueFromBlockParameter < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_1(~)
-      DemoScript_getSimscapeValueFromBlockParameter_24b
+      DemoScript_getSimscapeValueFromBlockParameter
     end  % function
 
     function PassingTest_2(~)

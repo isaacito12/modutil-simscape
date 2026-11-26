@@ -57,7 +57,7 @@ classdef unittest_plotLookupTable1DBlocks < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_1(~)
-      load_system("SampleModel_plotLookupTable1DBlocks_refsub_24b")
+      load_system("SampleModel_plotLookupTable1DBlocks_refsub")
     end  % function
 
     function PassingTest_2(~)
@@ -65,7 +65,7 @@ classdef unittest_plotLookupTable1DBlocks < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_3(~)
-      evalin("base", "DemoScript_plotLookupTable1DBlocks_24b")
+      evalin("base", "DemoScript_plotLookupTable1DBlocks")
     end  % function
 
     function PassingTest_4(~)

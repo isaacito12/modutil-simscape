@@ -3,11 +3,11 @@
 
 % Copyright 2026 The MathWorks, Inc.
 
-block_paths = mus2.ModelUtil.findSimscapeBlocks("DemoModel_findSimscapeBlocks_1_24b", "Mass");
+block_paths = mus2.ModelUtil.findSimscapeBlocks("DemoModel_findSimscapeBlocks_1", "Mass");
 disp(block_paths)
 
-block_paths = mus2.ModelUtil.findSimscapeBlocks("DemoModel_findSimscapeBlocks_1_24b", ["Mass", "PS Ramp"]);
+block_paths = mus2.ModelUtil.findSimscapeBlocks("DemoModel_findSimscapeBlocks_1", ["Mass", "PS Ramp"]);
 disp(block_paths)
 
-block_paths = mus2.ModelUtil.findSimscapeBlocks("DemoModel_findSimscapeBlocks_1_24b", ["Mass", "PS Ramp", "Demo component"]);
+block_paths = mus2.ModelUtil.findSimscapeBlocks("DemoModel_findSimscapeBlocks_1", ["Mass", "PS Ramp", "Demo component"]);
 disp(block_paths)

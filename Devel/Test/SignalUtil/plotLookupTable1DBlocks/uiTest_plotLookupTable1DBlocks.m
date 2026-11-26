@@ -59,7 +59,7 @@ classdef uiTest_plotLookupTable1DBlocks < matlab.uitest.TestCase
     % Make sure there is no warning when opening an app.
 
     function clean_launch_1(testcase)
-      verifyWarningFree(testcase, @AppForTesting_plotLookupTable1DBlocks_24b)
+      verifyWarningFree(testcase, @AppForTesting_plotLookupTable1DBlocks)
     end  % function
 
     function clean_launch_2(testcase)

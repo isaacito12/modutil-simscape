@@ -53,12 +53,12 @@ classdef unittest_findAllSimscapeBlocks < matlab.unittest.TestCase
     % Other tests
 
     function Test_1(testcase)
-      result = mus2.ModelUtil.findAllSimscapeBlocks("EmptyModel_findAllSimscapeBlocks_24b");  % !test-target
+      result = mus2.ModelUtil.findAllSimscapeBlocks("EmptyModel_findAllSimscapeBlocks");  % !test-target
       verifyTrue(testcase, isempty(result))
     end  % function
 
     function Test_2(testcase)
-      model_name = "DemoModel_findAllSimscapeBlocks_1_24b";
+      model_name = "DemoModel_findAllSimscapeBlocks_1";
       result = mus2.ModelUtil.findAllSimscapeBlocks(model_name);  % !test-target
 
       block_paths = [
