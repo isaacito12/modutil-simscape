@@ -40,139 +40,77 @@ classdef unittest_findLookupTable1DBlocks < matlab.unittest.TestCase
     %%
 
     function PassingTest_1(~)
-      if mus2.TestUtil.isR2024bOrOlder
-        model_name = "testmodel_findLookupTable1DBlocks_refsub_24b";
-      else
-        model_name = "testmodel_findLookupTable1DBlocks_refsub";
-      end  % if
+      model_name = "testmodel_findLookupTable1DBlocks_refsub";
       load_system(model_name)
       mus2.ModelUtil.findLookupTable1DBlocks;  % !test-target
     end  % function
 
     function PassingTest_2(~)
-      if mus2.TestUtil.isR2024bOrOlder
-        model_name = "testmodel_findLookupTable1DBlocks_refsub_24b";
-      else
-        model_name = "testmodel_findLookupTable1DBlocks_refsub";
-      end  % if
+      model_name = "testmodel_findLookupTable1DBlocks_refsub";
       load_system(model_name)
       mus2.ModelUtil.findLookupTable1DBlocks(gcs);  % !test-target
     end  % function
 
     function PassingTest_3(~)
-      if mus2.TestUtil.isR2024bOrOlder
-        model_name = "testmodel_findLookupTable1DBlocks_refsub_24b";
-      else
-        model_name = "testmodel_findLookupTable1DBlocks_refsub";
-      end  % if
+      model_name = "testmodel_findLookupTable1DBlocks_refsub";
       load_system(model_name)
       mus2.ModelUtil.findLookupTable1DBlocks(gcs + "/Subsystem");  % !test-target
     end  % function
 
     function PassingTest_4(~)
-      if mus2.TestUtil.isR2024bOrOlder
-        demo_findLookupTable1DBlocks_24b
-      else
-        demo_findLookupTable1DBlocks
-      end  % if
+      demo_findLookupTable1DBlocks
     end  % function
 
     %%
 
     function TestDefault(testcase)
-      if mus2.TestUtil.isR2024bOrOlder
-        model_name = "testmodel_findLookupTable1DBlocks_refsub_24b";
-      else
-        model_name = "testmodel_findLookupTable1DBlocks_refsub";
-      end  % if
+      model_name = "testmodel_findLookupTable1DBlocks_refsub";
       load_system(model_name)
       blocks = mus2.ModelUtil.findLookupTable1DBlocks;  % !test-target
 
-      if mus2.TestUtil.isR2024bOrOlder
-        expected = [
-          "testmodel_findLookupTable1DBlocks_refsub_24b/PS Lookup Table (1D)"
-          "testmodel_findLookupTable1DBlocks_refsub_24b/PS Lookup Table (1D)1"
-          "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/PS Lookup Table (1D)"
-          "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/Subsystem/PS Lookup Table (1D)"
-          "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/Subsystem1/PS Lookup Table (1D)"
-          "testmodel_findLookupTable1DBlocks_refsub_24b/PWC"
-          "testmodel_findLookupTable1DBlocks_refsub_24b/SL smooth1"
-          "testmodel_findLookupTable1DBlocks_refsub_24b/SL smooth2"
-          "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/1-D Lookup" + newline + "Table"
-          "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/Subsystem/1-D Lookup" + newline + "Table"
-          "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/Subsystem1/1-D Lookup" + newline + "Table"
-          ];
-      else
-        expected = [
-          "testmodel_findLookupTable1DBlocks_refsub/PS Lookup Table (1D)"
-          "testmodel_findLookupTable1DBlocks_refsub/PS Lookup Table (1D)1"
-          "testmodel_findLookupTable1DBlocks_refsub/Subsystem/PS Lookup Table (1D)"
-          "testmodel_findLookupTable1DBlocks_refsub/Subsystem/Subsystem/PS Lookup Table (1D)"
-          "testmodel_findLookupTable1DBlocks_refsub/Subsystem/Subsystem1/PS Lookup Table (1D)"
-          "testmodel_findLookupTable1DBlocks_refsub/PWC"
-          "testmodel_findLookupTable1DBlocks_refsub/SL smooth1"
-          "testmodel_findLookupTable1DBlocks_refsub/SL smooth2"
-          "testmodel_findLookupTable1DBlocks_refsub/Subsystem/1-D Lookup" + newline + "Table"
-          "testmodel_findLookupTable1DBlocks_refsub/Subsystem/Subsystem/1-D Lookup" + newline + "Table"
-          "testmodel_findLookupTable1DBlocks_refsub/Subsystem/Subsystem1/1-D Lookup" + newline + "Table"
-          ];
-      end  % if
+      expected = [
+        "testmodel_findLookupTable1DBlocks_refsub/PS Lookup Table (1D)"
+        "testmodel_findLookupTable1DBlocks_refsub/PS Lookup Table (1D)1"
+        "testmodel_findLookupTable1DBlocks_refsub/Subsystem/PS Lookup Table (1D)"
+        "testmodel_findLookupTable1DBlocks_refsub/Subsystem/Subsystem/PS Lookup Table (1D)"
+        "testmodel_findLookupTable1DBlocks_refsub/Subsystem/Subsystem1/PS Lookup Table (1D)"
+        "testmodel_findLookupTable1DBlocks_refsub/PWC"
+        "testmodel_findLookupTable1DBlocks_refsub/SL smooth1"
+        "testmodel_findLookupTable1DBlocks_refsub/SL smooth2"
+        "testmodel_findLookupTable1DBlocks_refsub/Subsystem/1-D Lookup" + newline + "Table"
+        "testmodel_findLookupTable1DBlocks_refsub/Subsystem/Subsystem/1-D Lookup" + newline + "Table"
+        "testmodel_findLookupTable1DBlocks_refsub/Subsystem/Subsystem1/1-D Lookup" + newline + "Table"
+        ];
 
       verifyEqual(testcase, blocks, expected)
     end  % function
 
     function TestSubsystemPath(testcase)
-      if mus2.TestUtil.isR2024bOrOlder
-        model_name = "testmodel_findLookupTable1DBlocks_refsub_24b";
-      else
-        model_name = "testmodel_findLookupTable1DBlocks_refsub";
-      end  % if
+      model_name = "testmodel_findLookupTable1DBlocks_refsub";
       load_system(model_name)
       blocks = mus2.ModelUtil.findLookupTable1DBlocks(gcs + "/Subsystem");  % !test-target
 
-      if mus2.TestUtil.isR2024bOrOlder
-        expected = [
-          "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/PS Lookup Table (1D)"
-          "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/Subsystem/PS Lookup Table (1D)"
-          "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/Subsystem1/PS Lookup Table (1D)"
-          "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/1-D Lookup" + newline + "Table"
-          "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/Subsystem/1-D Lookup" + newline + "Table"
-          "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/Subsystem1/1-D Lookup" + newline + "Table"
-          ];
-      else
-        expected = [
-          "testmodel_findLookupTable1DBlocks_refsub/Subsystem/PS Lookup Table (1D)"
-          "testmodel_findLookupTable1DBlocks_refsub/Subsystem/Subsystem/PS Lookup Table (1D)"
-          "testmodel_findLookupTable1DBlocks_refsub/Subsystem/Subsystem1/PS Lookup Table (1D)"
-          "testmodel_findLookupTable1DBlocks_refsub/Subsystem/1-D Lookup" + newline + "Table"
-          "testmodel_findLookupTable1DBlocks_refsub/Subsystem/Subsystem/1-D Lookup" + newline + "Table"
-          "testmodel_findLookupTable1DBlocks_refsub/Subsystem/Subsystem1/1-D Lookup" + newline + "Table"
-          ];
-      end  % if
+      expected = [
+        "testmodel_findLookupTable1DBlocks_refsub/Subsystem/PS Lookup Table (1D)"
+        "testmodel_findLookupTable1DBlocks_refsub/Subsystem/Subsystem/PS Lookup Table (1D)"
+        "testmodel_findLookupTable1DBlocks_refsub/Subsystem/Subsystem1/PS Lookup Table (1D)"
+        "testmodel_findLookupTable1DBlocks_refsub/Subsystem/1-D Lookup" + newline + "Table"
+        "testmodel_findLookupTable1DBlocks_refsub/Subsystem/Subsystem/1-D Lookup" + newline + "Table"
+        "testmodel_findLookupTable1DBlocks_refsub/Subsystem/Subsystem1/1-D Lookup" + newline + "Table"
+        ];
 
       verifyEqual(testcase, blocks, expected)
     end  % function
 
     function TestSearchDepth(testcase)
-      if mus2.TestUtil.isR2024bOrOlder
-        model_name = "testmodel_findLookupTable1DBlocks_refsub_24b";
-      else
-        model_name = "testmodel_findLookupTable1DBlocks_refsub";
-      end  % if
+      model_name = "testmodel_findLookupTable1DBlocks_refsub";
       load_system(model_name)
       blocks = mus2.ModelUtil.findLookupTable1DBlocks(gcs + "/Subsystem", SearchDepth=1);
 
-      if mus2.TestUtil.isR2024bOrOlder
-        expected = [
-          "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/PS Lookup Table (1D)"
-          "testmodel_findLookupTable1DBlocks_refsub_24b/Subsystem/1-D Lookup" + newline + "Table"
-          ];
-      else
-        expected = [
-          "testmodel_findLookupTable1DBlocks_refsub/Subsystem/PS Lookup Table (1D)"
-          "testmodel_findLookupTable1DBlocks_refsub/Subsystem/1-D Lookup" + newline + "Table"
-          ];
-      end  % if
+      expected = [
+        "testmodel_findLookupTable1DBlocks_refsub/Subsystem/PS Lookup Table (1D)"
+        "testmodel_findLookupTable1DBlocks_refsub/Subsystem/1-D Lookup" + newline + "Table"
+        ];
 
       verifyEqual(testcase, blocks, expected)
     end  % function

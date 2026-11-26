@@ -29,9 +29,7 @@ button_ui_1.ValueChangedCallback = @() disp("Testing state button: " + button_ui
 button_ui_1.HighlightBackground = "on";
 
 %%
-if not(isMATLABReleaseOlderThan("R2025a"))
-  main_figure.Theme = "light";
-end  % if
+main_figure.Theme = "light";
 
 movegui(main_figure, "center")
 main_figure.Visible = "on";

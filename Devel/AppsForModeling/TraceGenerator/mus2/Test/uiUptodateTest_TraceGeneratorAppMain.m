@@ -58,13 +58,12 @@ classdef uiUptodateTest_TraceGeneratorAppMain < matlab.uitest.TestCase
 
     function app_screenshot_1_dark(testcase)
       %%
-      if mus2.TestUtil.isR2024bOrOlder || mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping (the test is not running within the specified local path.)")
 
         return
 
       end  % if
-      % R2025a or newer
       keyword = "TraceGenerator";
       source_fullpath = mus2.FileUtil.getFileFullPath("mus2.SignalUtil.TraceGeneratorAppMain");
 
@@ -109,7 +108,6 @@ classdef uiUptodateTest_TraceGeneratorAppMain < matlab.uitest.TestCase
         return
 
       end  %if
-      % R2025a or newer
       keyword = "TraceGenerator";
       source_fullpath = mus2.FileUtil.getFileFullPath("mus2.SignalUtil.TraceGeneratorAppMain");
 
@@ -122,11 +120,7 @@ classdef uiUptodateTest_TraceGeneratorAppMain < matlab.uitest.TestCase
       destination_folder = fullfile(destination_folder, "media");
       [~, ~] = mkdir(destination_folder);  % Assign return values to suppress warning.
 
-      if mus2.TestUtil.isR2024bOrOlder
-        destination_fullpath = fullfile(destination_folder, "screenshot-TraceGeneratorAppMain-24b.png");
-      else
-        destination_fullpath = fullfile(destination_folder, "screenshot-TraceGeneratorAppMain-light-1.png");
-      end  % if
+      destination_fullpath = fullfile(destination_folder, "screenshot-TraceGeneratorAppMain-light-1.png");
 
       if isfile(destination_fullpath)
         needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);

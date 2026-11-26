@@ -11,10 +11,9 @@ buildtool Test -buildFile AppsForPhysicalSystems/AbstractMotorEfficiency/mus2/bu
 % https://www.mathworks.com/help/matlab/matlab_prog/overview-of-matlab-build-tool.html
 %
 % matlab.buildtool.tasks.TestTask Class
-% "SupportingFiles" property is supported from R2025a.
 % https://www.mathworks.com/help/matlab/ref/matlab.buildtool.tasks.testtask-class.html
 %
-% Run Build from Toolstrip (R2025a or newer)
+% Run Build from Toolstrip
 % https://www.mathworks.com/help/matlab/matlab_prog/run-build-from-toolstrip.html
 
 % Copyright 2026 The MathWorks, Inc.

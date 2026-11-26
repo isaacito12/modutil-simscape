@@ -77,9 +77,7 @@ classdef uitest_MixedLayout < matlab.uitest.TestCase
     function LightTheme_1(testcase)
       testcase.App = apptest_MixedLayout_1_row_major;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
@@ -87,19 +85,12 @@ classdef uitest_MixedLayout < matlab.uitest.TestCase
     function LightTheme_2(testcase)
       testcase.App = apptest_MixedLayout_2_column_major;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-2.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function DarkTheme_1(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_MixedLayout_1_row_major;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
@@ -108,11 +99,6 @@ classdef uitest_MixedLayout < matlab.uitest.TestCase
     end  % function
 
     function DarkTheme_2(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_MixedLayout_2_column_major;
       drawnow
       testcase.App.MainFigure.Theme = "dark";

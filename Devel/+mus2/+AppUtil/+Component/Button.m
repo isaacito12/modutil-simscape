@@ -56,12 +56,8 @@ classdef Button < mus2.AppUtil.Component.ComponentBase
       component.MainButton.Layout.Column = 2;
       component.MainButton.ButtonPushedFcn = @(sourceObject, eventData) react_ButtonPushed(component);
       component.MainButton.FontSize = component.CommonFontSize;
-      if not(isMATLABReleaseOlderThan("R2024b"))
-        % The Interpreter property is availabe in R2024b and newer.
-        % See the Version History of the documentation.
-        % https://www.mathworks.com/help/matlab/ref/matlab.ui.control.button.html
-        component.MainButton.Interpreter = "latex";
-      end  % if
+      % https://www.mathworks.com/help/matlab/ref/matlab.ui.control.button.html
+      component.MainButton.Interpreter = "latex";
 
       % Default settings
       component.Text = "Button";

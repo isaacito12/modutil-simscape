@@ -110,9 +110,7 @@ label_ui.Text = "Vertical alignment is ""bottom"". Horizontal alignment is ""rig
 label_ui.HighlightBackground = "on";
 
 %%
-if not(isMATLABReleaseOlderThan("R2025a"))
-  main_figure.Theme = "light";
-end  % if
+main_figure.Theme = "light";
 
 movegui(main_figure, "center")
 main_figure.Visible = "on";

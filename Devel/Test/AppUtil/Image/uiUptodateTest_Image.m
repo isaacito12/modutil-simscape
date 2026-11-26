@@ -62,13 +62,12 @@ classdef uiUptodateTest_Image < matlab.uitest.TestCase
 
     function app_screenshot_1_dark(testcase)
       %%
-      if mus2.TestUtil.isR2024bOrOlder || mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  % if
-      % R2025a or newer
       source_fullpath = mus2.FileUtil.getFileFullPath("DemoApp_Image_2_ver_hor_align");
 
       destination_folder = fileparts(source_fullpath);
@@ -107,11 +106,7 @@ classdef uiUptodateTest_Image < matlab.uitest.TestCase
 
       destination_folder = fileparts(source_fullpath);
 
-      if mus2.TestUtil.isR2024bOrOlder
-        destination_fullpath = fullfile(destination_folder, "screenshot-DemoApp_Image_2_ver_hor_align-24b-1.png");
-      else
-        destination_fullpath = fullfile(destination_folder, "screenshot-DemoApp_Image_2_ver_hor_align-light-1.png");
-      end  % if
+      destination_fullpath = fullfile(destination_folder, "screenshot-DemoApp_Image_2_ver_hor_align-light-1.png");
 
       if isfile(destination_fullpath)
         needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);

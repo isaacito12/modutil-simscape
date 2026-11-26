@@ -25,9 +25,7 @@ ef.MainFigure = main_figure;
 ef.ValueChangedCallback = @() disp(ef.Value);
 
 %%
-if not(isMATLABReleaseOlderThan("R2025a"))
-  main_figure.Theme = "light";
-end  % if
+main_figure.Theme = "light";
 
 movegui(main_figure, "center")
 main_figure.Visible = "on";

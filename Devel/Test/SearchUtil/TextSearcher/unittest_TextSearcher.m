@@ -229,13 +229,6 @@ classdef unittest_TextSearcher < matlab.unittest.TestCase
     end  % function
 
     function Test_SearchAll_ExcludeLiveScript_1(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-        % Skip this test if MATLAB is R2024b or older.
-        % The "Live-M" file (plain-text Live Script) is supported in R2025a or newer.
-
-        return
-
-      end  % if
 
       text_searcher = mus2.SearchUtil.TextSearcher;
       text_searcher.DisplayInfo = true;

@@ -58,13 +58,12 @@ classdef uiUptodateTest_FileSearchResultAppMain < matlab.uitest.TestCase
 
     function app_screenshot_1_dark(testcase)
       %%
-      if mus2.TestUtil.isR2024bOrOlder || mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping (the test is not running within the specified local path.)")
 
         return
 
       end  % if
-      % R2025a or newer
       keyword = "FileSearch";
       source_fullpath = mus2.FileUtil.getFileFullPath("mus2.SearchUtil.FileSearchResultAppMain");
 
@@ -106,7 +105,6 @@ classdef uiUptodateTest_FileSearchResultAppMain < matlab.uitest.TestCase
         return
 
       end  %if
-      % R2025a or newer
       keyword = "FileSearch";
       source_fullpath = mus2.FileUtil.getFileFullPath("mus2.SearchUtil.FileSearchResultAppMain");
 
@@ -116,11 +114,7 @@ classdef uiUptodateTest_FileSearchResultAppMain < matlab.uitest.TestCase
       destination_folder = fullfile(destination_folder, "BasicApps", "FileSearch", "mus2", "media");
       [~, ~] = mkdir(destination_folder);  % Assign return values to suppress warning.
 
-      if mus2.TestUtil.isR2024bOrOlder
-        destination_fullpath = fullfile(destination_folder, "screenshot-FileSearchResultAppMain-24b.png");
-      else
-        destination_fullpath = fullfile(destination_folder, "screenshot-FileSearchResultAppMain-light-1.png");
-      end  % if
+      destination_fullpath = fullfile(destination_folder, "screenshot-FileSearchResultAppMain-light-1.png");
 
       if isfile(destination_fullpath)
         needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);

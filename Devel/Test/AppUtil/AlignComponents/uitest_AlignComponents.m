@@ -68,11 +68,6 @@ classdef uitest_AlignComponents < matlab.uitest.TestCase
     % Take screenshots of the app. Visually inspect the saved images.
 
     function DarkTheme_1(~)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       app = apptest_Align_EditField_DropDown_1_horizontal;
       drawnow
       app.MainFigure.Theme = "dark";
@@ -83,19 +78,12 @@ classdef uitest_AlignComponents < matlab.uitest.TestCase
     function LightTheme_1(~)
       app = apptest_Align_EditField_DropDown_1_horizontal;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        app.MainFigure.Theme = "light";
-      end  % if
+      app.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-1-editfield.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
     function DarkTheme_2(~)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       app = apptest_Align_EditField_DropDown_2_vertical;
       drawnow
       app.MainFigure.Theme = "dark";
@@ -106,19 +94,12 @@ classdef uitest_AlignComponents < matlab.uitest.TestCase
     function LightTheme_2(~)
       app = apptest_Align_EditField_DropDown_2_vertical;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        app.MainFigure.Theme = "light";
-      end  % if
+      app.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-2-editfield.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
     function DarkTheme_3(~)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       app = apptest_AlignComponents_1_horizontal;
       drawnow
       app.MainFigure.Theme = "dark";
@@ -135,11 +116,6 @@ classdef uitest_AlignComponents < matlab.uitest.TestCase
     end  % function
 
     function DarkTheme_4(~)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       app = apptest_AlignComponents_1_horizontal;
       drawnow
       app.MainFigure.Theme = "dark";

@@ -84,7 +84,7 @@ classdef ComponentBase < matlab.ui.componentcontainer.ComponentContainer
       component.main_grid.ColumnSpacing = 0;
       component.main_grid.RowSpacing = 0;
 
-      if not(isMATLABReleaseOlderThan("R2025a")) && not(isempty(component.MainFigure))
+      if not(isempty(component.MainFigure))
         if component.BaseReporting
           mus2.FileUtil.displayTimeAndFileLocation("2")
         end  % if

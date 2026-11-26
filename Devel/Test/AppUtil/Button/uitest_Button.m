@@ -102,9 +102,7 @@ classdef uitest_Button < matlab.uitest.TestCase
     function LightTheme_1(testcase)
       testcase.App = apptest_Button_1_simplest;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
@@ -112,9 +110,7 @@ classdef uitest_Button < matlab.uitest.TestCase
     function LightTheme_2(testcase)
       testcase.App = apptest_Button_2_align_inside;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-2.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
@@ -122,9 +118,7 @@ classdef uitest_Button < matlab.uitest.TestCase
     function LightTheme_3(testcase)
       testcase.App = apptest_Button_3_icon;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-3.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
@@ -132,19 +126,12 @@ classdef uitest_Button < matlab.uitest.TestCase
     function LightTheme_4(testcase)
       testcase.App = apptest_Button_4_tiling;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-4.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function DarkTheme_1(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_Button_1_simplest;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
@@ -153,11 +140,6 @@ classdef uitest_Button < matlab.uitest.TestCase
     end  % function
 
     function DarkTheme_2(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_Button_2_align_inside;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
@@ -166,11 +148,6 @@ classdef uitest_Button < matlab.uitest.TestCase
     end  % function
 
     function DarkTheme_3(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_Button_3_icon;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
@@ -179,11 +156,6 @@ classdef uitest_Button < matlab.uitest.TestCase
     end  % function
 
     function DarkTheme_4(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_Button_4_tiling;
       drawnow
       testcase.App.MainFigure.Theme = "dark";

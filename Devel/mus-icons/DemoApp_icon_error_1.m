@@ -133,10 +133,8 @@ image_ui_1.HorizontalAlignment = "right";
 image_ui_1.HighlightBackground = "off";
 
 %%
-if not(isMATLABReleaseOlderThan("R2025a"))
-  main_figure.Theme = "dark";
-  % main_figure.Theme = "light";
-end  % if
+main_figure.Theme = "dark";
+% main_figure.Theme = "light";
 
 movegui(main_figure, "center")
 main_figure.Visible = "on";

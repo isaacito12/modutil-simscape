@@ -70,24 +70,15 @@ classdef uiTest_LookupTable1DBlockPlotApp < matlab.uitest.TestCase
 
     function PassingTest_App_1_1(testcase)
       % Check that the app opens with a specified model.
-      if mus2.TestUtil.isR2024bOrOlder
-        % Test in 24b.
-        target = mus2.FileUtil.getFileFullPath("LookupTable1DBlockPlotApp_SampleModel_24b.mdl");
-      else
-        % Test in newer releases.
-        target = mus2.FileUtil.getFileFullPath("LookupTable1DBlockPlotApp_SampleModel.mdl");
-      end  % if
+      % Test in newer releases.
+      target = mus2.FileUtil.getFileFullPath("LookupTable1DBlockPlotApp_SampleModel.mdl");
       app = mus2_LookupTable1DBlockPlotApp(ModelFilePath=target);
       verifyTrue(testcase, isfield(app, "Window"))
     end  % function
 
     function PassingTest_SampleModel_1(~)
       % Check that the Callback Button works.
-      if mus2.TestUtil.isR2024bOrOlder
-        model_name = "LookupTable1DBlockPlotApp_SampleModel_24b";
-      else
-        model_name = "LookupTable1DBlockPlotApp_SampleModel";
-      end  % if
+      model_name = "LookupTable1DBlockPlotApp_SampleModel";
       block_path = model_name + "/LookupTable1DBlockPlotApp";  % !test-target
       load_system(model_name)
       command = string( get_param(block_path, "ClickFcn"));
@@ -97,11 +88,7 @@ classdef uiTest_LookupTable1DBlockPlotApp < matlab.uitest.TestCase
 
     function PassingTest_SampleModel_2(~)
       % Check that the Callback Button works.
-      if mus2.TestUtil.isR2024bOrOlder
-        model_name = "LookupTable1DBlockPlotApp_SampleModel_24b";
-      else
-        model_name = "LookupTable1DBlockPlotApp_SampleModel";
-      end  % if
+      model_name = "LookupTable1DBlockPlotApp_SampleModel";
       block_path = model_name + "/plotLookupTable1DBlocks";  % !test-target
       load_system(model_name)
       command = string( get_param(block_path, "ClickFcn"));

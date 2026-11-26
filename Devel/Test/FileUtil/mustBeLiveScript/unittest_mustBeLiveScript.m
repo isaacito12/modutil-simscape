@@ -61,61 +61,12 @@ classdef unittest_mustBeLiveScript < matlab.unittest.TestCase
       mus2.FileUtil.mustBeLiveScript(file_1)  % !test-target
     end  % function
 
-    function PassingTest_2_R2024b(testcase)
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        % R2025a or newer
-        mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.")
-
-        return
-
-      end  % if
-      % R2024b or older
-      file_1 = mus2.FileUtil.getFileFullPath("sampleScript_mustBeLiveScript_2");
-      verifyError(testcase, @() test_target, "mustBeLiveScript:NotLiveScript")
-      function test_target
-        mus2.FileUtil.mustBeLiveScript(file_1)  % !test-target
-      end  % nested function
-    end  % function
-
-    function PassingTest_3_R2025a_or_newer(~)
-      if isMATLABReleaseOlderThan("R2025a")
-        % R2024b or older
-        mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.");
-
-        return
-
-      end  % if
-      % R2025a or newer
+    function PassingTest_2(~)
       file_1 = mus2.FileUtil.getFileFullPath("sampleScript_mustBeLiveScript_2");
       mus2.FileUtil.mustBeLiveScript(file_1)  % !test-target
     end  % function
 
-    function PassingTest_4_R2024b(testcase)
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        % R2025a or newer
-        mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.")
-
-        return
-
-      end  % if
-      % R2024b or older
-      file_1 = mus2.FileUtil.getFileFullPath("sampleScript_mustBeLiveScript_1");
-      file_2 = mus2.FileUtil.getFileFullPath("sampleScript_mustBeLiveScript_2");
-      verifyError(testcase, @() test_target, "mustBeLiveScript:NotLiveScript")
-      function test_target
-        mus2.FileUtil.mustBeLiveScript([file_1, file_2])  % !test-target
-      end  % nested function
-    end  % function
-
-    function PassingTest_5_R2025a_or_newer(~)
-      if isMATLABReleaseOlderThan("R2025a")
-        % R2024b or older
-        mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.");
-
-        return
-
-      end  % if
-      % R2025a or newer
+    function PassingTest_3(~)
       file_1 = mus2.FileUtil.getFileFullPath("sampleScript_mustBeLiveScript_1");
       file_2 = mus2.FileUtil.getFileFullPath("sampleScript_mustBeLiveScript_2");
       mus2.FileUtil.mustBeLiveScript([file_1, file_2])  % !test-target

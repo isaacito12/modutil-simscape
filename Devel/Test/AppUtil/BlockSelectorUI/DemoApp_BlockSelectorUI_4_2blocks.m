@@ -15,11 +15,7 @@ target_blockname = [
   "Motor & Drive" + newline + "(System Level)"
   ];
 
-if isMATLABReleaseOlderThan("R2025a")
-  modelfile_fullpath = mus2.FileUtil.getFileFullPath("BlockSelectorUI_SampleModel_test_3_motor_24b.mdl");
-else
-  modelfile_fullpath = mus2.FileUtil.getFileFullPath("BlockSelectorUI_SampleModel_test_3_motor.mdl");
-end
+modelfile_fullpath = mus2.FileUtil.getFileFullPath("BlockSelectorUI_SampleModel_test_3_motor.mdl");
 
 main_figure = uifigure(Visible="off");
 main_figure.Position(3) = 1200;  % width

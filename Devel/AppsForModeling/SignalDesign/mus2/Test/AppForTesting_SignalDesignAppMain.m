@@ -8,11 +8,7 @@ arguments (Output)
   App mus2.SignalUtil.SignalDesignAppMain {mustBeScalarOrEmpty}
 end  % arguments
 
-if isMATLABReleaseOlderThan("R2025a")
-  block_path = "SignalDesignAppMain_SampleModel_24b/PS Lookup Table (1D)";
-else
-  block_path = "SignalDesignAppMain_SampleModel/PS Lookup Table (1D)";
-end  % if
+block_path = "SignalDesignAppMain_SampleModel/PS Lookup Table (1D)";
 
 app_main = mus2.SignalUtil.SignalDesignAppMain(BlockPath=block_path);
 

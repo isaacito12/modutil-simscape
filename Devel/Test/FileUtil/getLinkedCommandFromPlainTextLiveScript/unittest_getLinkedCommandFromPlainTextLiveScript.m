@@ -37,25 +37,11 @@ classdef unittest_getLinkedCommandFromPlainTextLiveScript < matlab.unittest.Test
 
     function PassingTest_1(~)
       %%
-      if isMATLABReleaseOlderThan("R2025a")
-        % R2024b or older
-        mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.");
-
-        return
-
-      end  % if
       DemoScript_getLinkedCommandFromPlainTextLiveScript_1
     end  % function
 
     function PassingTest_2(~)
       %%
-      if isMATLABReleaseOlderThan("R2025a")
-        % R2024b or older
-        mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.");
-
-        return
-
-      end  % if
       DemoScript_getLinkedCommandFromPlainTextLiveScript_2
     end  % function
 
@@ -67,13 +53,6 @@ classdef unittest_getLinkedCommandFromPlainTextLiveScript < matlab.unittest.Test
 
     function test_1(testcase)
       %%
-      if isMATLABReleaseOlderThan("R2025a")
-        % R2024b or older
-        mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.");
-
-        return
-
-      end  % if
       fullpath = string( which("SampleScript_getLinkedCommandFromPlainTextLiveScript_1"));
       result = mus2.FileUtil.getLinkedCommandFromPlainTextLiveScript(fullpath);
       verifyEqual(testcase, result.Line, [2 2 3 3]')
@@ -83,13 +62,6 @@ classdef unittest_getLinkedCommandFromPlainTextLiveScript < matlab.unittest.Test
 
     function test_2(testcase)
       %%
-      if isMATLABReleaseOlderThan("R2025a")
-        % R2024b or older
-        mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.");
-
-        return
-
-      end  % if
       fullpath = string( which("SampleScript_getLinkedCommandFromPlainTextLiveScript_2"));
       result = mus2.FileUtil.getLinkedCommandFromPlainTextLiveScript(fullpath);
       verifyEqual(testcase, result.Line, [3, 6, 12, 19, 23]')

@@ -19,12 +19,7 @@ end  % arguments
 % getFileFullPath in the file util is to find files on the MATLAB path.
 files = matlab.buildtool.io.FileCollection.fromPaths(fullfile(pwd, "**", "test-result.xml")).paths';
 
-if matlabRelease.Release == "R2024b"
-  logical_index = contains(files, "AppUtil") & contains(files, "test-result-24b");
-else
-  % Assume the release is 25a or newer.
-  logical_index = contains(files, "AppUtil") & contains(files, "test-result" + ("/"|"\"));
-end  % if
+logical_index = contains(files, "AppUtil") & contains(files, "test-result" + ("/"|"\"));
 TestResultFile = files(logical_index);
 
 test_summary = [];

@@ -67,12 +67,6 @@ classdef uiTest_HorizontalContainer < matlab.uitest.TestCase
     % Take screenshots of the app. Visually inspect the saved images.
 
     function DarkTheme_1(~)
-      if isMATLABReleaseOlderThan("R2025a")
-        disp("!skipping")
-
-        return
-
-      end  % if
       app = AppTest_HorizontalContainer_1;
       app.MainFigure.Theme = "dark";
       save_path = fullfile(pwd, "screenshot-AppTest_HorizontalContainer_1-dark-1.png");
@@ -81,24 +75,14 @@ classdef uiTest_HorizontalContainer < matlab.uitest.TestCase
 
     function LightTheme_1(~)
       app = AppTest_HorizontalContainer_1;
-      if isMATLABReleaseOlderThan("R2025a")
-        save_path = fullfile(pwd, "screenshot-AppTest_HorizontalContainer_1-24b-1.png");
-      else
-        app.MainFigure.Theme = "light";
-        save_path = fullfile(pwd, "screenshot-AppTest_HorizontalContainer_1-light-1.png");
-      end  % if
+      app.MainFigure.Theme = "light";
+      save_path = fullfile(pwd, "screenshot-AppTest_HorizontalContainer_1-light-1.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
     % ---
 
     function DarkTheme_2(~)
-      if isMATLABReleaseOlderThan("R2025a")
-        disp("!skipping")
-
-        return
-
-      end  % if
       app = AppTest_HorizontalContainer_2;
       app.MainFigure.Theme = "dark";
       save_path = fullfile(pwd, "screenshot-AppTest_HorizontalContainer_2-dark-1.png");
@@ -107,12 +91,8 @@ classdef uiTest_HorizontalContainer < matlab.uitest.TestCase
 
     function LightTheme_2(~)
       app = AppTest_HorizontalContainer_2;
-      if isMATLABReleaseOlderThan("R2025a")
-        save_path = fullfile(pwd, "screenshot-AppTest_HorizontalContainer_2-24b-1.png");
-      else
-        app.MainFigure.Theme = "light";
-        save_path = fullfile(pwd, "screenshot-AppTest_HorizontalContainer_2-light-1.png");
-      end  % if
+      app.MainFigure.Theme = "light";
+      save_path = fullfile(pwd, "screenshot-AppTest_HorizontalContainer_2-light-1.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 

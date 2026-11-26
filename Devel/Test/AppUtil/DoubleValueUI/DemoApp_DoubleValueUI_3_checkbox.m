@@ -8,9 +8,7 @@ end  % arguments
 
 main_figure = uifigure(Visible="off");
 
-if not(isMATLABReleaseOlderThan("R2025a"))
-  main_figure.Theme = "light";
-end  % if
+main_figure.Theme = "light";
 
 app_window = mus2.AppUtil.AppWindow(main_figure, SourceFile=mfilename);
 app_window.Name = "Test";

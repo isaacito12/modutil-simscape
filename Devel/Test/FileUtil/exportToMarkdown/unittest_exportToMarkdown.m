@@ -62,14 +62,6 @@ classdef unittest_exportToMarkdown < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_2(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-        % R2024b or older
-        mus2.FileUtil.displayTimeAndFileLocation("Plain-text Live Script is supported in R2025a or newer.");
-        disp("!Skipping")
-
-        return
-
-      end  % if
 
       target_file = "sampleScript_exportToMarkdown_2";
       target_fullpath = which(target_file);
@@ -83,14 +75,6 @@ classdef unittest_exportToMarkdown < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_3(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-        % R2024b or older
-        mus2.FileUtil.displayTimeAndFileLocation("Plain-text Live Script is supported in R2025a or newer.");
-        disp("!Skipping")
-
-        return
-
-      end  % if
 
       target_file = "sampleScript_exportToMarkdown_2";
       target_fullpath = which(target_file);

@@ -71,11 +71,6 @@ classdef unittest_getSimscapeValueFromBlockParameter < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_2(~)
-      if isMATLABReleaseOlderThan("R2025b")
-
-        return
-
-      end  % if
       demo_getSimscapeValueFromBlockParameter  % !test-target
     end  % function
 

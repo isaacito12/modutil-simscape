@@ -3,8 +3,6 @@ function TrueOrFalse = isPlainTextLiveScript(FileNames)
 %
 % This function uses the same vector shape (row or column) for the output as the input.
 % For example, if the input is a row vector, the output is also a row vector.
-%
-% In R2024b or older, this function returns false for all file names.
 
 % Copyright 2025-2026 The MathWorks, Inc.
 
@@ -32,21 +30,18 @@ num_files = numel(FileNames);
 % Later, make it a column vector if the input is a column vector.
 TrueOrFalse = false(1, num_files);
 
-if not(isMATLABReleaseOlderThan("R2025a"))
-  % R2025a or newer
-  for k = 1 : num_files
-    if not(isfile(FileNames(k)))
-      id = errorID + "NotFile";
-      msg = "Specified filename is invalid: " + FileNames(k);
+for k = 1 : num_files
+  if not(isfile(FileNames(k)))
+    id = errorID + "NotFile";
+    msg = "Specified filename is invalid: " + FileNames(k);
 
-      throw(MException(id, msg))
+    throw(MException(id, msg))
 
-    end  % if
-    if matlab.desktop.editor.EditorUtils.isLiveCodeFile(FileNames(k)) && endsWith(FileNames(k), ".m")
-      TrueOrFalse(k) = true;
-    end  % if
-  end  % for
-end  % if
+  end  % if
+  if matlab.desktop.editor.EditorUtils.isLiveCodeFile(FileNames(k)) && endsWith(FileNames(k), ".m")
+    TrueOrFalse(k) = true;
+  end  % if
+end  % for
 
 % Use the same vector shape as the input.
 if iscolumn(FileNames)

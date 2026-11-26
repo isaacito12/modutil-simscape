@@ -77,9 +77,7 @@ classdef uitest_Axes < matlab.uitest.TestCase
     function LightTheme_1(~)
       app = apptest_Axes_1_simplest;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        app.MainFigure.Theme = "light";
-      end  % if
+      app.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-1.png");
       exportapp(app.MainFigure, save_path)
     end  % function
@@ -87,19 +85,12 @@ classdef uitest_Axes < matlab.uitest.TestCase
     function LightTheme_2(~)
       app = apptest_Axes_2_vertical_scrollbar;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        app.MainFigure.Theme = "light";
-      end  % if
+      app.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-2.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
     function DarkTheme_1(~)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       app = apptest_Axes_1_simplest;
       drawnow
       app.MainFigure.Theme = "dark";
@@ -108,11 +99,6 @@ classdef uitest_Axes < matlab.uitest.TestCase
     end  % function
 
     function DarkTheme_2(~)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       app = apptest_Axes_2_vertical_scrollbar;
       drawnow
       app.MainFigure.Theme = "dark";

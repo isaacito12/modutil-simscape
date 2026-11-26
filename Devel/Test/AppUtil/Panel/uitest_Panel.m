@@ -142,19 +142,12 @@ classdef uitest_Panel < matlab.uitest.TestCase
     function LightTheme_1(testcase)
       testcase.App = apptest_Panel_1_simplest;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function DarkTheme_1(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_Panel_1_simplest;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
@@ -165,19 +158,12 @@ classdef uitest_Panel < matlab.uitest.TestCase
     function LightTheme_2(testcase)
       testcase.App = apptest_Panel_2_tiledlayout;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-2.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function DarkTheme_2(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_Panel_2_tiledlayout;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
@@ -188,19 +174,12 @@ classdef uitest_Panel < matlab.uitest.TestCase
     function LightTheme_3(testcase)
       testcase.App = apptest_Panel_3_heatmap;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-3.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function DarkTheme_3(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_Panel_3_heatmap;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
@@ -211,19 +190,12 @@ classdef uitest_Panel < matlab.uitest.TestCase
     function LightTheme_4(testcase)
       testcase.App = apptest_Panel_4_heatmap_in_tiledlayout;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-4.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function DarkTheme_4(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_Panel_4_heatmap_in_tiledlayout;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
@@ -234,19 +206,12 @@ classdef uitest_Panel < matlab.uitest.TestCase
     function LightTheme_5(testcase)
       testcase.App = apptest_Panel_5_stackedplot;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-5.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function DarkTheme_5(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_Panel_5_stackedplot;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
@@ -257,19 +222,12 @@ classdef uitest_Panel < matlab.uitest.TestCase
     function LightTheme_6(testcase)
       testcase.App = apptest_Panel_6_parallelplot;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-6.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function DarkTheme_6(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_Panel_6_parallelplot;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
@@ -280,19 +238,12 @@ classdef uitest_Panel < matlab.uitest.TestCase
     function LightTheme_7(testcase)
       testcase.App = apptest_Panel_7_piechart_donutchart;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-7.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function DarkTheme_7(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_Panel_7_piechart_donutchart;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
@@ -303,19 +254,12 @@ classdef uitest_Panel < matlab.uitest.TestCase
     function LightTheme_8(testcase)
       testcase.App = apptest_Panel_8_scatterhistogram;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-8.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function DarkTheme_8(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_Panel_8_scatterhistogram;
       drawnow
       testcase.App.MainFigure.Theme = "dark";

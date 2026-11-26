@@ -28,9 +28,7 @@ image_ui_1.MainImage.Tooltip = "Click the icon to copy a sample text to clipboar
 image_ui_1.ImageClickedCallback = @() clipboard("copy", "Copied: " + label_ui.Text);
 
 %%
-if not(isMATLABReleaseOlderThan("R2025a"))
-  main_figure.Theme = "light";
-end  % if
+main_figure.Theme = "light";
 
 movegui(main_figure, "center")
 main_figure.Visible = "on";

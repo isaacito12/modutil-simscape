@@ -59,24 +59,12 @@ classdef unittest_checkLiveScriptsAndMarkdowns < matlab.unittest.TestCase
 
     function PassingTest_2(testcase)
       result = mus2.TestUtil.checkLiveScriptsAndMarkdowns(pwd);
-      if isMATLABReleaseOlderThan("R2025a")
-        % R2024b or older do not support Live M files.
-        verifyEqual(testcase, result.HasMarkdown, [false; true])
-      else
-        % R2025a or newer support Live M files.
-        verifyEqual(testcase, result.HasMarkdown, [false; true; false; true])
-      end  % if
+      verifyEqual(testcase, result.HasMarkdown, [false; true; false; true])
     end  % function
 
     function PassingTest_3(testcase)
       result = mus2.TestUtil.checkLiveScriptsAndMarkdowns(MarkdownFolder="markdown");
-      if isMATLABReleaseOlderThan("R2025a")
-        % R2024b or older do not support Live M files.
-        verifyEqual(testcase, result.HasMarkdown, [false; true])
-      else
-        % R2025a or newer support Live M files.
-        verifyEqual(testcase, result.HasMarkdown, [false; true; false; true])
-      end  % if
+      verifyEqual(testcase, result.HasMarkdown, [false; true; false; true])
     end  % function
 
   end  % methods

@@ -24,9 +24,7 @@ app_struct = build_gui(physval_length, physval_area);
 app_struct.LengthUI.Value = "2";
 app_struct.LengthUI.ValueChangedCallback()
 
-if not(isMATLABReleaseOlderThan("R2025a"))
-  app_struct.Window.MainFigure.Theme = "light";
-end  % if
+app_struct.Window.MainFigure.Theme = "light";
 
 movegui(app_struct.Window.MainFigure, "center")
 app_struct.Window.MainFigure.Visible = "on";

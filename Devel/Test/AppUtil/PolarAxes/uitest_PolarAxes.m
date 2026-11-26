@@ -77,19 +77,12 @@ classdef uitest_PolarAxes < matlab.uitest.TestCase
     function LightTheme_1(testcase)
       testcase.App = apptest_PolarAxes_1_simplest;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function DarkTheme_1(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_PolarAxes_1_simplest;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
@@ -100,19 +93,12 @@ classdef uitest_PolarAxes < matlab.uitest.TestCase
     function LightTheme_2(testcase)
       testcase.App = apptest_PolarAxes_2_polarplot;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-2.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function DarkTheme_2(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_PolarAxes_2_polarplot;
       drawnow
       testcase.App.MainFigure.Theme = "dark";

@@ -67,9 +67,7 @@ enabled_button_ui_C2.ButtonWidth = unit_ui_width * 17;
 enabled_button_ui_C2.CheckBoxText = "check box text center 2";
 
 %%
-if not(isMATLABReleaseOlderThan("R2025a"))
-  main_figure.Theme = "light";
-end  % if
+main_figure.Theme = "light";
 
 movegui(main_figure, "center")
 main_figure.Visible = "on";

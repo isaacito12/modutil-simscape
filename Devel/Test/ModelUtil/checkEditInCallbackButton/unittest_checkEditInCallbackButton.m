@@ -71,11 +71,7 @@ classdef unittest_checkEditInCallbackButton < matlab.unittest.TestCase
     % Make sure that scripts, functions, classes, and models run right out of the box.
 
     function PassingTest_1(~)
-      if mus2.TestUtil.isR2024bOrOlder
-        demo_checkEditInCallbackButton_24b
-      else
-        demo_checkEditInCallbackButton
-      end  % if
+      demo_checkEditInCallbackButton
     end  % function
 
   end  % methods

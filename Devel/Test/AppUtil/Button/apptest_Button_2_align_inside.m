@@ -91,9 +91,7 @@ button_33_ui.HorizontalAlignment = "right";
 button_33_ui.HighlightBackground = "on";
 
 %%
-if not(isMATLABReleaseOlderThan("R2025a"))
-  main_figure.Theme = "light";
-end  % if
+main_figure.Theme = "light";
 
 movegui(main_figure, "center")
 main_figure.Visible = "on";

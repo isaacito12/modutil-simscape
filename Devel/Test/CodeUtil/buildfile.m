@@ -12,7 +12,6 @@ function plan = buildfile
 % https://www.mathworks.com/help/matlab/matlab_prog/run-build-from-toolstrip.html
 %
 % matlab.buildtool.tasks.TestTask Class
-% "SupportingFiles" property is supported from R2025a.
 % https://www.mathworks.com/help/matlab/ref/matlab.buildtool.tasks.testtask-class.html
 
 % Copyright 2023-2026 The MathWorks, Inc.

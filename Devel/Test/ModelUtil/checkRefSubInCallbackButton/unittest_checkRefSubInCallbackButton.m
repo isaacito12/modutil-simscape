@@ -47,41 +47,19 @@ classdef unittest_checkRefSubInCallbackButton < matlab.unittest.TestCase
     end  % function
 
     function Test_1(testcase)
-      if mus2.TestUtil.isR2024bOrOlder
-        result = mus2.ModelUtil.checkRefSubInCallbackButton("checkRefSubInCallbackButton_SampleModel_empty_24b");
-      else
-        result = mus2.ModelUtil.checkRefSubInCallbackButton("checkRefSubInCallbackButton_SampleModel_empty");
-      end  % if
+      result = mus2.ModelUtil.checkRefSubInCallbackButton("checkRefSubInCallbackButton_SampleModel_empty");
       verifyTrue(testcase, isempty(result))
     end  % function
 
     function Test_2(testcase)
-      if mus2.TestUtil.isR2024bOrOlder
-        % This test fails in 24b for some reason but passes in 25b.
-        disp("!Skipping")
-        % result = mus2.ModelUtil.checkRefSubInCallbackButton("checkRefSubInCallbackButton_SampleModel_24b");
-
-        return
-
-      else
-        result = mus2.ModelUtil.checkRefSubInCallbackButton("checkRefSubInCallbackButton_SampleModel");
-      end  % if
+      result = mus2.ModelUtil.checkRefSubInCallbackButton("checkRefSubInCallbackButton_SampleModel");
       verifyEqual(testcase, result.Found(1), true)
       verifyEqual(testcase, result.Found(2), true)
       verifyEqual(testcase, result.Found(3), false)
     end  % function
 
     function Test_3(testcase)
-      if mus2.TestUtil.isR2024bOrOlder
-        % This test fails in 24b for some reason but passes in 25b.
-        disp("!Skipping") 
-        % result = mus2.ModelUtil.checkRefSubInCallbackButton("checkRefSubInCallbackButton_SampleModel_24b");
-
-        return
-
-      else
-        result = mus2.ModelUtil.checkRefSubInCallbackButton("checkRefSubInCallbackButton_SampleModel");
-      end  % if
+      result = mus2.ModelUtil.checkRefSubInCallbackButton("checkRefSubInCallbackButton_SampleModel");
       verifyEqual(testcase, result.IsRefSub(1), true)
       verifyEqual(testcase, result.IsRefSub(2), true)
       verifyEqual(testcase, result.IsRefSub(3), false)
@@ -91,16 +69,7 @@ classdef unittest_checkRefSubInCallbackButton < matlab.unittest.TestCase
     % Make sure that scripts, functions, classes, and models run right out of the box.
 
     function PassingTest_1(~)
-      if mus2.TestUtil.isR2024bOrOlder
-        % This test fails in 24b for some reason but passes in 25b.
-        disp("!Skipping") 
-        % demo_checkRefSubInCallbackButton_24b
-
-        return
-
-      else
-        demo_checkRefSubInCallbackButton
-      end  % if
+      demo_checkRefSubInCallbackButton
     end  % function
 
   end  % methods

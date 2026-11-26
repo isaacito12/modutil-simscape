@@ -104,9 +104,7 @@ editfield_ui.Value = "simscape.Value([10, 5000], ""rpm"")";
 react_EditField_ValueChanged()
 
 %%
-if not(isMATLABReleaseOlderThan("R2025a"))
-  main_figure.Theme = "light";
-end  % if
+main_figure.Theme = "light";
 
 movegui(main_figure, "center")
 main_figure.Visible = "on";

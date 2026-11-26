@@ -92,12 +92,6 @@ classdef uptodateTest_RotationalFrictionTorque < matlab.unittest.TestCase
 
     function description_markdown_is_uptodate(testcase)
       %%
-      if isMATLABReleaseOlderThan("R2025b")
-        disp("Skipping this test in R2025a or older.")
-
-        return
-
-      end  % if
       if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("The current path is outside of LocalTopFolder. Skipping.")
 

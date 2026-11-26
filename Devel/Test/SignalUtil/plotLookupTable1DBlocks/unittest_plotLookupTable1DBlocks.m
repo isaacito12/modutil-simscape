@@ -61,11 +61,7 @@ classdef unittest_plotLookupTable1DBlocks < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_2(~)
-      if isMATLABReleaseOlderThan("R2026a")
-        disp("!Skipping: MATLAB is older than R2026a.")
-      else
-        load_system("SampleModel_plotLookupTable1DBlocks_refsub")
-      end  % if
+      load_system("SampleModel_plotLookupTable1DBlocks_refsub")
     end  % function
 
     function PassingTest_3(~)
@@ -73,11 +69,7 @@ classdef unittest_plotLookupTable1DBlocks < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_4(~)
-      if isMATLABReleaseOlderThan("R2026a")
-        disp("!Skipping: MATLAB is older than R2026a.")
-      else
-        evalin("base", "DemoScript_plotLookupTable1DBlocks")
-      end  % if
+      evalin("base", "DemoScript_plotLookupTable1DBlocks")
     end  % function
 
   end  % methods

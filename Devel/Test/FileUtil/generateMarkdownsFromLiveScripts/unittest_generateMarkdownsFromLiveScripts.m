@@ -60,12 +60,7 @@ classdef unittest_generateMarkdownsFromLiveScripts < matlab.unittest.TestCase
       target_fullpath_1 = string(which(target_file_1));
       verifyTrue(testcase, not(isempty(target_fullpath_1)))
 
-      if mus2.TestUtil.isR2024bOrOlder
-        target_file_2 = "sampleScript_generateMarkdownsFromLiveScripts_3";
-      else
-        % R2025a or newer
-        target_file_2 = "sampleScript_generateMarkdownsFromLiveScripts_2";
-      end  % if
+      target_file_2 = "sampleScript_generateMarkdownsFromLiveScripts_2";
       target_fullpath_2 = string(which(target_file_2));
       verifyTrue(testcase, not(isempty(target_fullpath_2)))
 

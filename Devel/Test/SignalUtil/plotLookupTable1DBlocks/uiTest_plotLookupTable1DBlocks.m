@@ -65,11 +65,7 @@ classdef uiTest_plotLookupTable1DBlocks < matlab.uitest.TestCase
     function clean_launch_2(testcase)
       verifyWarningFree(testcase, @() test_target())
       function test_target()
-        if isMATLABReleaseOlderThan("R2026a")
-          disp("!Skipping: MATLAB is older than R2026a.")
-        else
-          AppForTesting_plotLookupTable1DBlocks  % !test-target
-        end  % if
+        AppForTesting_plotLookupTable1DBlocks  % !test-target
       end  % nested function
     end  % function
 

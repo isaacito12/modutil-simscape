@@ -19,9 +19,7 @@ main_figure.Name = "Test";
 main_figure.Position(3) = 800;  % width
 main_figure.Position(4) = 200;  % height
 
-if not(isMATLABReleaseOlderThan("R2025a"))
-  main_figure.Theme = "light";
-end  % if
+main_figure.Theme = "light";
 
 v_container = mus2.AppUtil.VerticalContainer(main_figure);
 

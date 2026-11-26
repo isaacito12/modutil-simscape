@@ -27,9 +27,7 @@ build_ui(main_figure, right_grid, [1 0 1])
 build_ui(main_figure, right_grid, [0 1 0])
 
 %%
-if not(isMATLABReleaseOlderThan("R2025a"))
-  main_figure.Theme = "light";
-end  % if
+main_figure.Theme = "light";
 
 movegui(main_figure, "center")
 main_figure.Visible = "on";

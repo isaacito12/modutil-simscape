@@ -99,19 +99,12 @@ classdef uitest_WindowHeader < matlab.uitest.TestCase
     function LightTheme_1(~)
       app = apptest_WindowHeader_3;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        app.MainFigure.Theme = "light";
-      end  % if
+      app.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-1.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
     function DarkTheme_1(~)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       app = apptest_WindowHeader_3;
       drawnow
       app.MainFigure.Theme = "dark";

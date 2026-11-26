@@ -338,12 +338,6 @@ classdef uiTest_AbstractMotorEfficiency < matlab.uitest.TestCase
 % For now, comment it out, but this test should be reintroduced.
 
     function button_in_sample_model_1(testcase)
-      if isMATLABReleaseOlderThan("R2026a")
-        disp("Skipping this test in R2025b and older.")
-
-        return
-
-      end  % if
       % Test the command in the ClickFcn of a Callback Button.
       % Rather than clicking the button programmatically, get the command text and evaluate it.
 

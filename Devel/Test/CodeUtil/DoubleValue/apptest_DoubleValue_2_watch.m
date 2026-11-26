@@ -22,9 +22,7 @@ app_struct.LengthUI.Value = "[1 2 3]";
 % ValueChangedCallback(app_struct.LengthUI) does not work because LengthUI is a struct field.
 app_struct.LengthUI.ValueChangedCallback()
 
-if not(isMATLABReleaseOlderThan("R2025a"))
-  app_struct.Window.MainFigure.Theme = "light";
-end  % if
+app_struct.Window.MainFigure.Theme = "light";
 
 movegui(app_struct.Window.MainFigure, "center")
 app_struct.Window.MainFigure.Visible = "on";

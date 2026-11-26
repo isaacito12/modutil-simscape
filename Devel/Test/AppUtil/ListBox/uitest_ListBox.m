@@ -80,19 +80,12 @@ classdef uitest_ListBox < matlab.uitest.TestCase
     function LightTheme_1(testcase)
       testcase.App = apptest_ListBox_1_simplest;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function DarkTheme_1(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_ListBox_1_simplest;
       drawnow
       testcase.App.MainFigure.Theme = "dark";

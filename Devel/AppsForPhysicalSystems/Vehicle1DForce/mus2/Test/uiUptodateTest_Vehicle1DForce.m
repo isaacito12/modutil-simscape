@@ -61,13 +61,12 @@ classdef uiUptodateTest_Vehicle1DForce < matlab.uitest.TestCase
 
     function app_screenshot_1_dark(testcase)
       %%
-      if mus2.TestUtil.isR2024bOrOlder || mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  % if
-      % R2025a or newer
       keyword = "Vehicle1DForce";
       source_fullpath = mus2.FileUtil.getFileFullPath("mus2.app.Vehicle1DForce.Vehicle1DForceAppMain");
 
@@ -126,11 +125,7 @@ classdef uiUptodateTest_Vehicle1DForce < matlab.uitest.TestCase
       destination_folder = fullfile(destination_folder, "media");
       [~, ~] = mkdir(destination_folder);  % Assign return values to suppress warning.
 
-      if mus2.TestUtil.isR2024bOrOlder
-        destination_fullpath = fullfile(destination_folder, "screenshot-Vehicle1DForceAppMain-24b-1.png");
-      else
-        destination_fullpath = fullfile(destination_folder, "screenshot-Vehicle1DForceAppMain-light-1.png");
-      end  % if
+      destination_fullpath = fullfile(destination_folder, "screenshot-Vehicle1DForceAppMain-light-1.png");
 
       if isfile(destination_fullpath)
         needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);
@@ -160,13 +155,12 @@ classdef uiUptodateTest_Vehicle1DForce < matlab.uitest.TestCase
 
     function app_screenshot_2_dark(testcase)
       %%
-      if mus2.TestUtil.isR2024bOrOlder || mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  % if
-      % R2025a or newer
       keyword = "Vehicle1DForce";
       source_fullpath = mus2.FileUtil.getFileFullPath("mus2_Vehicle1DForceApp");
 
@@ -213,11 +207,7 @@ classdef uiUptodateTest_Vehicle1DForce < matlab.uitest.TestCase
       destination_folder = fullfile(fileparts(source_fullpath), "media");
       [~, ~] = mkdir(destination_folder);  % Assign return values to suppress warning.
 
-      if mus2.TestUtil.isR2024bOrOlder
-        destination_fullpath = fullfile(destination_folder, "screenshot-Vehicle1DForceApp-24b-1.png");
-      else
-        destination_fullpath = fullfile(destination_folder, "screenshot-Vehicle1DForceApp-light-1.png");
-      end  % if
+      destination_fullpath = fullfile(destination_folder, "screenshot-Vehicle1DForceApp-light-1.png");
 
       if isfile(destination_fullpath)
         needs_update = mus2.FileUtil.sourceFileIsNewer(Source=source_fullpath, Destination=destination_fullpath);

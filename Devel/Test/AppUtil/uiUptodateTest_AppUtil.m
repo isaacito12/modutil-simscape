@@ -51,13 +51,12 @@ classdef uiUptodateTest_AppUtil < matlab.uitest.TestCase
 
     function app_screenshot_dark_1(testcase)
       %%
-      if mus2.TestUtil.isR2024bOrOlder || mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  % if
-      % R2025a or newer
       source = mus2.FileUtil.getFileFullPath("MonitorInfoApp");
       destination = fullfile(pwd, "screenshot-MonitorInfoApp-dark.png");
 
@@ -83,13 +82,7 @@ classdef uiUptodateTest_AppUtil < matlab.uitest.TestCase
 
       end  % if
       source = mus2.FileUtil.getFileFullPath("MonitorInfoApp");
-      if isMATLABReleaseOlderThan("R2025a")
-        % R2024b
-        destination = fullfile(pwd, "screenshot-MonitorInfoApp-24b.png");
-      else
-        % R2025a or newer
-        destination = fullfile(pwd, "screenshot-MonitorInfoApp-light.png");
-      end  % if
+      destination = fullfile(pwd, "screenshot-MonitorInfoApp-light.png");
 
       if not(isfile(destination)) || mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
         app = MonitorInfoApp;  % !screenshot-target

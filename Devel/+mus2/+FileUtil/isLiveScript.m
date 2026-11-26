@@ -3,8 +3,6 @@ function TrueOrFalse = isLiveScript(FileNames)
 %
 % This function uses the same vector shape (row or column) for the output as the input.
 % For example, if the input is a row vector, the output is also a row vector.
-%
-% In R2024b or older, this function returns false for the "*.m" plain-text Live Script.
 
 % Copyright 2025-2026 The MathWorks, Inc.
 
@@ -44,16 +42,10 @@ for k = 1 : num_files
   if endsWith(FileNames(k), ".mlx")
       TrueOrFalse(k) = true;
   elseif endsWith(FileNames(k), ".m")
-    if isMATLABReleaseOlderThan("R2025a")
-      % In R2024b or older, the "*.m" plain-text Live Script is not supported.
-      TrueOrFalse(k) = false;
+    if matlab.desktop.editor.EditorUtils.isLiveCodeFile(FileNames(k))
+      TrueOrFalse(k) = true;
     else
-      % R2025a or newer
-      if matlab.desktop.editor.EditorUtils.isLiveCodeFile(FileNames(k))
-        TrueOrFalse(k) = true;
-      else
-        TrueOrFalse(k) = false;
-      end  % if
+      TrueOrFalse(k) = false;
     end  % if
   else
     TrueOrFalse(k) = false;

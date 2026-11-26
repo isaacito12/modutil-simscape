@@ -84,9 +84,7 @@ classdef uitest_Label < matlab.uitest.TestCase
     function LightTheme_1(testcase)
       testcase.App = apptest_Label_1_simplest;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
@@ -94,9 +92,7 @@ classdef uitest_Label < matlab.uitest.TestCase
     function LightTheme_2(testcase)
       testcase.App = apptest_Label_2_inner_align;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-2.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
@@ -104,11 +100,6 @@ classdef uitest_Label < matlab.uitest.TestCase
     function DarkTheme_1(testcase)
       testcase.App = apptest_Label_1_simplest;
       drawnow
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       save_path = fullfile(pwd, "screenshot-testing-dark-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
@@ -116,11 +107,6 @@ classdef uitest_Label < matlab.uitest.TestCase
     function DarkTheme_2(testcase)
       testcase.App = apptest_Label_2_inner_align;
       drawnow
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       save_path = fullfile(pwd, "screenshot-testing-dark-2.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function

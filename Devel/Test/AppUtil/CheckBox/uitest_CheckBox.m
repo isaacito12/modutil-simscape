@@ -95,37 +95,26 @@ classdef uitest_CheckBox < matlab.uitest.TestCase
 
     function LightTheme_1(testcase)
       testcase.App = apptest_CheckBox_1_simplest;
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function LightTheme_2(testcase)
       testcase.App = apptest_CheckBox_2_align_inside;
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-2.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function LightTheme_3(testcase)
       testcase.App = apptest_CheckBox_3_tiling;
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-3.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function DarkTheme_1(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_CheckBox_1_simplest;
       testcase.App.MainFigure.Theme = "dark";
       save_path = fullfile(pwd, "screenshot-testing-dark-1.png");
@@ -133,11 +122,6 @@ classdef uitest_CheckBox < matlab.uitest.TestCase
     end  % function
 
     function DarkTheme_2(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_CheckBox_2_align_inside;
       testcase.App.MainFigure.Theme = "dark";
       save_path = fullfile(pwd, "screenshot-testing-dark-2.png");
@@ -145,11 +129,6 @@ classdef uitest_CheckBox < matlab.uitest.TestCase
     end  % function
 
     function DarkTheme_3(testcase)
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       testcase.App = apptest_CheckBox_3_tiling;
       testcase.App.MainFigure.Theme = "dark";
       save_path = fullfile(pwd, "screenshot-testing-dark-3.png");

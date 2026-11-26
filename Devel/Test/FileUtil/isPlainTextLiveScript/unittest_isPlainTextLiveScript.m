@@ -51,18 +51,10 @@ classdef unittest_isPlainTextLiveScript < matlab.unittest.TestCase
 
     %% Tests
 
-    function Test_LiveScript_1_R2025a_or_newer(testcase)
+    function Test_LiveScript_1(testcase)
       % Check that the isPlainTextLiveScript function uses the same vector shape (row or column)
       % for the output as the input.
       % This test checks the case for a row vector.
-
-      if isMATLABReleaseOlderThan("R2025a")
-        % R2024b or older
-        mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.");
-
-        return
-
-      end  % if
 
       % The "pwd" in a unit test is the folder where the unit test file exists.
       test_target_folder = fullfile(pwd, "sample folder");
@@ -81,18 +73,10 @@ classdef unittest_isPlainTextLiveScript < matlab.unittest.TestCase
 
     end  % function
 
-    function Test_LiveScript_2_R2025a_or_newer(testcase)
+    function Test_LiveScript_2(testcase)
       % Check that the isPlainTextLiveScript function uses the same vector shape (row or column)
       % for the output as the input.
       % This test checks the case for a column vector.
-
-      if isMATLABReleaseOlderThan("R2025a")
-        % R2024b or older
-        mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.");
-
-        return
-
-      end  % if
 
       % The "pwd" in a unit test is the folder where the unit test file exists.
       test_target_folder = fullfile(pwd, "sample folder");
@@ -111,18 +95,10 @@ classdef unittest_isPlainTextLiveScript < matlab.unittest.TestCase
 
     end  % function
 
-    function Test_LiveScript_3_R2025a_or_newer(testcase)
+    function Test_LiveScript_3(testcase)
       % Check that the isPlainTextLiveScript function is making correct judgment for the files passed.
       % This test assumes that the "samplefolder" has files whose names end with "3.m" that are
       % plain-text Live Scripts while all other files are not.
-
-      if isMATLABReleaseOlderThan("R2025a")
-        % R2024b or older
-        mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.");
-
-        return
-
-      end  % if
 
       % The "pwd" in a unit test is the folder where the unit test file exists.
       test_target_folder = fullfile(pwd, "sample folder");
@@ -140,16 +116,8 @@ classdef unittest_isPlainTextLiveScript < matlab.unittest.TestCase
 
     end  % function
 
-    function Test_LiveScript_4_R2025a_or_newer(testcase)
+    function Test_LiveScript_4(testcase)
       % Use isPlainTextLiveScript for files in the "sample folder" folder tree.
-
-      if isMATLABReleaseOlderThan("R2025a")
-        % R2024b or older
-        mus2.FileUtil.displayTimeAndFileLocation("Skipping this test.");
-
-        return
-
-      end  % if
 
       collection = matlab.buildtool.io.FileCollection.fromPaths(fullfile(pwd, "sample folder", "**", "*.m"));
       verifyTrue(testcase, not(isempty(collection)))

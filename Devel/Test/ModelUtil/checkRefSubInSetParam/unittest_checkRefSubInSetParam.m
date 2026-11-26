@@ -43,11 +43,7 @@ classdef unittest_checkRefSubInSetParam < matlab.unittest.TestCase
       function test_target()
         codelines = 5;
         thresh = 3;  % !test-target: Set this value to be smaller than codelines for testing.
-        if mus2.TestUtil.isR2024bOrOlder
-          code_text = "set_param(ReferencedSubsystem=""testmodel_checkRefSubInSetParam_refsub1_24b.mdl"")";
-        else
-          code_text = "set_param(ReferencedSubsystem=""testmodel_checkRefSubInSetParam_refsub1.mdl"")";
-        end  % if
+        code_text = "set_param(ReferencedSubsystem=""testmodel_checkRefSubInSetParam_refsub1.mdl"")";
         mus2.ModelUtil.checkRefSubInSetParam( ...
           repmat(code_text, codelines, 1), ...
           MaxThreshold = thresh, ...
@@ -67,17 +63,9 @@ classdef unittest_checkRefSubInSetParam < matlab.unittest.TestCase
 
     function Test_3(testcase)
       % name-value pair, double quotes
-      if mus2.TestUtil.isR2024bOrOlder
-        code_text = "set_param(ReferencedSubsystem=""testmodel_checkRefSubInSetParam_refsub1_24b.mdl"")";
-      else
-        code_text = "set_param(ReferencedSubsystem=""testmodel_checkRefSubInSetParam_refsub1.mdl"")";
-      end  % if
+      code_text = "set_param(ReferencedSubsystem=""testmodel_checkRefSubInSetParam_refsub1.mdl"")";
       result = mus2.ModelUtil.checkRefSubInSetParam(code_text);
-      if mus2.TestUtil.isR2024bOrOlder
-        file_name = "testmodel_checkRefSubInSetParam_refsub1_24b.mdl";
-      else
-        file_name = "testmodel_checkRefSubInSetParam_refsub1.mdl";
-      end  % if
+      file_name = "testmodel_checkRefSubInSetParam_refsub1.mdl";
       verifyEqual(testcase, result.FileName, file_name)
       verifyEqual(testcase, result.Found, true)
       verifyEqual(testcase, result.IsRefSub, true)
@@ -85,17 +73,9 @@ classdef unittest_checkRefSubInSetParam < matlab.unittest.TestCase
 
     function Test_4(testcase)
       % name-value pair, single-quotes
-      if mus2.TestUtil.isR2024bOrOlder
-        code_text = "set_param(ReferencedSubsystem='testmodel_checkRefSubInSetParam_24b.mdl')";
-      else
-        code_text = "set_param(ReferencedSubsystem='testmodel_checkRefSubInSetParam.mdl')";
-      end  % if
+      code_text = "set_param(ReferencedSubsystem='testmodel_checkRefSubInSetParam.mdl')";
       result = mus2.ModelUtil.checkRefSubInSetParam(code_text);
-      if mus2.TestUtil.isR2024bOrOlder
-        file_name = "testmodel_checkRefSubInSetParam_24b.mdl";
-      else
-        file_name = "testmodel_checkRefSubInSetParam.mdl";
-      end  % if
+      file_name = "testmodel_checkRefSubInSetParam.mdl";
       verifyEqual(testcase, result.FileName, file_name)
       verifyEqual(testcase, result.Found, true)
       verifyEqual(testcase, result.IsRefSub, false)
@@ -103,17 +83,9 @@ classdef unittest_checkRefSubInSetParam < matlab.unittest.TestCase
 
     function Test_5(testcase)
       % comma separated, double quotes
-      if mus2.TestUtil.isR2024bOrOlder
-        code_text = "set_param(""ReferencedSubsystem"", ""testmodel_checkRefSubInSetParam_refsub2_24b.mdl"")";
-      else
-        code_text = "set_param(""ReferencedSubsystem"", ""testmodel_checkRefSubInSetParam_refsub2.mdl"")";
-      end  % if
+      code_text = "set_param(""ReferencedSubsystem"", ""testmodel_checkRefSubInSetParam_refsub2.mdl"")";
       result = mus2.ModelUtil.checkRefSubInSetParam(code_text);
-      if mus2.TestUtil.isR2024bOrOlder
-        file_name = "testmodel_checkRefSubInSetParam_refsub2_24b.mdl";
-      else
-        file_name = "testmodel_checkRefSubInSetParam_refsub2.mdl";
-      end  % if
+      file_name = "testmodel_checkRefSubInSetParam_refsub2.mdl";
       verifyEqual(testcase, result.FileName, file_name)
       verifyEqual(testcase, result.Found, true)
       verifyEqual(testcase, result.IsRefSub, true)
@@ -121,17 +93,9 @@ classdef unittest_checkRefSubInSetParam < matlab.unittest.TestCase
 
     function Test_6(testcase)
       % comma separated, single quotes
-      if mus2.TestUtil.isR2024bOrOlder
-        code_text = "set_param('ReferencedSubsystem', 'testmodel_checkRefSubInSetParam_refsub2_24b.mdl')";
-      else
-        code_text = "set_param('ReferencedSubsystem', 'testmodel_checkRefSubInSetParam_refsub2.mdl')";
-      end  % if
+      code_text = "set_param('ReferencedSubsystem', 'testmodel_checkRefSubInSetParam_refsub2.mdl')";
       result = mus2.ModelUtil.checkRefSubInSetParam(code_text);
-      if mus2.TestUtil.isR2024bOrOlder
-        file_name = "testmodel_checkRefSubInSetParam_refsub2_24b.mdl";
-      else
-        file_name = "testmodel_checkRefSubInSetParam_refsub2.mdl";
-      end  % if
+      file_name = "testmodel_checkRefSubInSetParam_refsub2.mdl";
       verifyEqual(testcase, result.FileName, file_name)
       verifyEqual(testcase, result.Found, true)
       verifyEqual(testcase, result.IsRefSub, true)
@@ -141,11 +105,7 @@ classdef unittest_checkRefSubInSetParam < matlab.unittest.TestCase
     % Make sure that scripts, functions, classes, and models run right out of the box.
 
     function PassingTest_1(~)
-      if mus2.TestUtil.isR2024bOrOlder
-        demo_checkRefSubInSetParam_24b
-      else
-        demo_checkRefSubInSetParam
-      end  % if
+      demo_checkRefSubInSetParam
     end  % function
 
   end  % methods

@@ -26,9 +26,7 @@ column_grid = addVerticalGridLayout(app_vertical_container);
 build_ui(main_figure, column_grid, "bottom", [1 0 1])
 
 %%
-if not(isMATLABReleaseOlderThan("R2025a"))
-  main_figure.Theme = "light";
-end  % if
+main_figure.Theme = "light";
 
 movegui(main_figure, "center")
 main_figure.Visible = "on";

@@ -71,9 +71,7 @@ button_ui.ButtonPushedCallback = @() react_ButtonPushed();
 editfield_ui.Value = "[1 2 3]";
 react_EditField_ValueChanged()
 
-if not(isMATLABReleaseOlderThan("R2025a"))
-  app_window.MainFigure.Theme = "light";
-end  % if
+app_window.MainFigure.Theme = "light";
 
 movegui(main_figure, "center")
 main_figure.Visible = "on";

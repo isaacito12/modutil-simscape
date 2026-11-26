@@ -15,9 +15,7 @@ app_window.Name = mus2.CodeUtil.i18n("Monitor Info");
 
 build_gui(app_window)
 
-if not(isMATLABReleaseOlderThan("R2025a"))
-  app_window.MainFigure.Theme = "light";
-end  % if
+app_window.MainFigure.Theme = "light";
 
 movegui(main_figure, "center")
 main_figure.Visible = "on";

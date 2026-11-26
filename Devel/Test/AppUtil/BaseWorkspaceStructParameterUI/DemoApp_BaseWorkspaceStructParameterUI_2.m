@@ -11,9 +11,7 @@ main_figure.Name = "Test";
 main_figure.Position(3) = 800;  % width
 main_figure.Position(4) = 300;  % height
 
-if not(isMATLABReleaseOlderThan("R2025a"))
-  main_figure.Theme = "dark";
-end  % if
+main_figure.Theme = "dark";
 
 main_layout = uigridlayout(main_figure, [1 1]);
 main_layout.RowHeight = {'fit'};

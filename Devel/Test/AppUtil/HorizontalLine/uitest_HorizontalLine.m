@@ -70,9 +70,7 @@ classdef uitest_HorizontalLine < matlab.uitest.TestCase
     function LightTheme_1(testcase)
       testcase.App = apptest_HorizontalLine_1;
       drawnow
-      if not(isMATLABReleaseOlderThan("R2025a"))
-        testcase.App.MainFigure.Theme = "light";
-      end  % if
+      testcase.App.MainFigure.Theme = "light";
       save_path = fullfile(pwd, "screenshot-testing-light-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
@@ -80,11 +78,6 @@ classdef uitest_HorizontalLine < matlab.uitest.TestCase
     function DarkTheme_1(testcase)
       testcase.App = apptest_HorizontalLine_1;
       drawnow
-      if isMATLABReleaseOlderThan("R2025a")
-
-        return
-
-      end  % if
       save_path = fullfile(pwd, "screenshot-testing-dark-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function

@@ -10,9 +10,7 @@ main_figure = uifigure(Visible="off");
 main_figure.Position(3) = 600;  % width
 main_figure.Position(4) = 420;  % height
 
-if not(isMATLABReleaseOlderThan("R2025a"))
-  main_figure.Theme = "light";
-end  % if
+main_figure.Theme = "light";
 
 main_v_container = mus2.AppUtil.VerticalContainer(main_figure);
 

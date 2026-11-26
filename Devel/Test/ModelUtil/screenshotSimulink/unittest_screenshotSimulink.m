@@ -40,13 +40,8 @@ classdef unittest_screenshotSimulink < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_2(~)
-      if mus2.TestUtil.isR2024bOrOlder
-        model_name = "testmodel_screenshotSimulink_24b";
-        output_name = "test-result-screenshotSimulink-1-24b.png";
-      else
-        model_name = "testmodel_screenshotSimulink";
-        output_name = "test-result-screenshotSimulink-1.png";
-      end  % if
+      model_name = "testmodel_screenshotSimulink";
+      output_name = "test-result-screenshotSimulink-1.png";
       load_system(model_name)
 
       % To show the Unit information overlay, the model must be updated.
@@ -59,13 +54,8 @@ classdef unittest_screenshotSimulink < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_3(~)
-      if mus2.TestUtil.isR2024bOrOlder
-        model_name = "testmodel_screenshotSimulink_24b";
-        output_name = "test-result-screenshotSimulink-2-subsystem-without-padding-24b.png";
-      else
-        model_name = "testmodel_screenshotSimulink";
-        output_name = "test-result-screenshotSimulink-2-subsystem-without-padding.png";
-      end  % if
+      model_name = "testmodel_screenshotSimulink";
+      output_name = "test-result-screenshotSimulink-2-subsystem-without-padding.png";
 
       load_system(model_name)
 
@@ -83,13 +73,8 @@ classdef unittest_screenshotSimulink < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_4(~)
-      if mus2.TestUtil.isR2024bOrOlder
-        model_name = "testmodel_screenshotSimulink_24b";
-        output_name = "test-result-screenshotSimulink-3-subsystem-with-padding-vertical-20px-24b.png";
-      else
-        model_name = "testmodel_screenshotSimulink";
-        output_name = "test-result-screenshotSimulink-3-subsystem-with-padding-vertical-20px.png";
-      end  % if
+      model_name = "testmodel_screenshotSimulink";
+      output_name = "test-result-screenshotSimulink-3-subsystem-with-padding-vertical-20px.png";
 
       load_system(model_name)
 
@@ -107,13 +92,8 @@ classdef unittest_screenshotSimulink < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_5(~)
-      if mus2.TestUtil.isR2024bOrOlder
-        model_name = "testmodel_screenshotSimulink_24b";
-        output_name = "test-result-screenshotSimulink-4-subsystem-with-padding-horizontal-20px-24b.png";
-      else
-        model_name = "testmodel_screenshotSimulink";
-        output_name = "test-result-screenshotSimulink-4-subsystem-with-padding-horizontal-20px.png";
-      end  % if
+      model_name = "testmodel_screenshotSimulink";
+      output_name = "test-result-screenshotSimulink-4-subsystem-with-padding-horizontal-20px.png";
 
       load_system(model_name)
 
@@ -131,19 +111,11 @@ classdef unittest_screenshotSimulink < matlab.unittest.TestCase
     end  % function
 
     function PassingTest_6(~)
-      if mus2.TestUtil.isR2024bOrOlder
-        setupLogging_testmodel_screenshotSimulink_24b
-      else
-        setupLogging_testmodel_screenshotSimulink
-      end  % if
+      setupLogging_testmodel_screenshotSimulink
     end  % function
 
     function PassingTest_7(~)
-      if mus2.TestUtil.isR2024bOrOlder
-        setupProbe_testmodel_screenshotSimulink_24b
-      else
-        setupProbe_testmodel_screenshotSimulink
-      end  % if
+      setupProbe_testmodel_screenshotSimulink
     end  % function
 
   end  % methods

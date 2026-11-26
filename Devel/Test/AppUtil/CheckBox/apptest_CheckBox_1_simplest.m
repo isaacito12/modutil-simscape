@@ -27,9 +27,7 @@ check_box_ui.ValueChangedCallback = @() disp("Testing check box");
 check_box_ui.HighlightBackground = "on";
 
 %%
-if not(isMATLABReleaseOlderThan("R2025a"))
-  main_figure.Theme = "light";
-end  % if
+main_figure.Theme = "light";
 
 movegui(main_figure, "center")
 main_figure.Visible = "on";

@@ -51,13 +51,12 @@ classdef uiUptodateTest_DoubleValue < matlab.uitest.TestCase
 
     function app_screenshot_dark_1(testcase)
       %%
-      if mus2.TestUtil.isR2024bOrOlder || mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  % if
-      % R2025a or newer
       source = mus2.FileUtil.getFileFullPath("apptest_DoubleValue_1_workspace");
       destination = fullfile(pwd, "screenshot-AppTest-DoubleValue-1-dark.png");
 
@@ -83,13 +82,7 @@ classdef uiUptodateTest_DoubleValue < matlab.uitest.TestCase
 
       end  % if
       source = mus2.FileUtil.getFileFullPath("apptest_DoubleValue_1_workspace");
-      if isMATLABReleaseOlderThan("R2025a")
-        % R2024b
-        destination = fullfile(pwd, "screenshot-AppTest-DoubleValue-1-24b.png");
-      else
-        % R2025a or newer
-        destination = fullfile(pwd, "screenshot-AppTest-DoubleValue-1-light.png");
-      end  % if
+      destination = fullfile(pwd, "screenshot-AppTest-DoubleValue-1-light.png");
 
       if not(isfile(destination)) || mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
         app = apptest_DoubleValue_1_workspace;  % !screenshot-target
@@ -108,13 +101,12 @@ classdef uiUptodateTest_DoubleValue < matlab.uitest.TestCase
 
     function app_screenshot_dark_2(testcase)
       %%
-      if mus2.TestUtil.isR2024bOrOlder || mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
+      if mus2.TestUtil.isNonLocal(testcase.LocalTopFolder)
         disp("!Skipping")
 
         return
 
       end  % if
-      % R2025a or newer
       source = mus2.FileUtil.getFileFullPath("apptest_DoubleValue_2_watch");
       destination = fullfile(pwd, "screenshot-AppTest-DoubleValue-2-dark.png");
 
@@ -140,13 +132,7 @@ classdef uiUptodateTest_DoubleValue < matlab.uitest.TestCase
 
       end  % if
       source = mus2.FileUtil.getFileFullPath("apptest_DoubleValue_2_watch");
-      if isMATLABReleaseOlderThan("R2025a")
-        % R2024b
-        destination = fullfile(pwd, "screenshot-AppTest-DoubleValue-2-24b.png");
-      else
-        % R2025a or newer
-        destination = fullfile(pwd, "screenshot-AppTest-DoubleValue-2-light.png");
-      end  % if
+      destination = fullfile(pwd, "screenshot-AppTest-DoubleValue-2-light.png");
 
       if not(isfile(destination)) || mus2.FileUtil.sourceFileIsNewer(Source=source, Destination=destination)
         app = apptest_DoubleValue_2_watch;  % !screenshot-target

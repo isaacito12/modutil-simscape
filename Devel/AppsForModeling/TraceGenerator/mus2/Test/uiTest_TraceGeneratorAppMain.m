@@ -69,13 +69,7 @@ classdef uiTest_TraceGeneratorAppMain < matlab.uitest.TestCase
       % 1. Specify a target block when launching the app.
       % 2. Click the "Set" button in the app.
 
-      if mus2.TestUtil.isR2024bOrOlder
-        % Only R2024b works. 24a or older don't.
-        model_name = "TraceGeneratorAppMain_SampleModel_24b";
-      else
-        % R2025a or newer
-        model_name = "TraceGeneratorAppMain_SampleModel";
-      end  % if
+      model_name = "TraceGeneratorAppMain_SampleModel";
 
       app = mus2.SignalUtil.TraceGeneratorAppMain( ...
         BlockPath = model_name + "/PS Lookup Table (1D)" );
