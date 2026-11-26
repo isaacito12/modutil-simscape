@@ -14,7 +14,7 @@ classdef unittest_openWithLink < matlab.unittest.TestCase
 
   properties
     % Some of the tests in this class run only if test is running locally under the LocalTopFolder.
-    LocalTopFolder (1,1) pattern = "C:\local"
+    LocalTopFolder (1,1) pattern = mus2.TestUtil.getLocalTopFolder
   end  % properties
 
   methods (TestMethodSetup)
@@ -68,6 +68,10 @@ classdef unittest_openWithLink < matlab.unittest.TestCase
         return
 
       end  %if
+
+      % This test uses the MATLAB Editor. Within the local folder, MATLAB must start with the desktop.
+      assertTrue(testcase, mus2.TestUtil.isEditorAvailable, ...
+        "The MATLAB Editor is not available. Start MATLAB with the desktop (not -batch) for the local tests.")
 
       target_file_name = "SampleScript_openWithLink_1";
 

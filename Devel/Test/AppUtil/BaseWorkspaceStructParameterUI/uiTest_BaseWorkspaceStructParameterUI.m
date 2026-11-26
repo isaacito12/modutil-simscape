@@ -14,7 +14,7 @@ classdef uiTest_BaseWorkspaceStructParameterUI < matlab.uitest.TestCase
 
   properties
     % Some of the tests in this class run only if test is running locally under the LocalTopFolder.
-    LocalTopFolder (1,1) pattern = "C:\local"
+    LocalTopFolder (1,1) pattern = mus2.TestUtil.getLocalTopFolder
   end  % properties
 
   methods (TestMethodSetup)
@@ -199,6 +199,10 @@ classdef uiTest_BaseWorkspaceStructParameterUI < matlab.uitest.TestCase
         return
 
       end  %if
+
+      % This test uses the MATLAB Editor. Within the local folder, MATLAB must start with the desktop.
+      assertTrue(testcase, mus2.TestUtil.isEditorAvailable, ...
+        "The MATLAB Editor is not available. Start MATLAB with the desktop (not -batch) for the local tests.")
       app = DemoApp_BaseWorkspaceStructParameterUI_2;
 
       paramfile1 = mus2.FileUtil.getFileFullPath("BaseWorkspaceStructParameterUI_SampleParams1.m");

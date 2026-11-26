@@ -41,7 +41,7 @@ plan("CodeIssues") = matlab.buildtool.tasks.CodeIssuesTask( ...
   ]);
 
 plan("Test") = matlab.buildtool.tasks.TestTask( ...
-  Dependencies = ["SetupPaths", "DisplayRelease", "CleanupRefsub"], ...
+  Dependencies = ["SetupPaths", "DisplayRelease", "CleanupRefsub", "WarmUp"], ...
   ...
   SourceFiles = collection.paths, ...
   TestResults = [
@@ -64,6 +64,20 @@ function DisplayReleaseTask(~)
 % This function is available as "DisplayRelease" for the build plan.
 disp(datetime("now", TimeZone="UTC", Format="uuuu-MM-dd HH:mm:ss"))
 disp(matlabRelease)
+end  % local function
+
+function WarmUpTask(~)
+% This function is available as "WarmUp" for the build plan.
+%
+% This warm-up is defined only in this root build file, which runs all the tests.
+% The build files in the component folders (e.g., Test/AppUtil/buildfile.m) do not have it
+% on purpose. When the tests of a single component are started with such a build file or with
+% runtests, the first test that uses graphics or Simulink can see the one-time warning.
+% Run mus2.TestUtil.warmUp before the tests in that case if the warning matters.
+%
+% Use the graphics and Simulink features once before the tests start so that one-time warnings of
+% the machine (e.g., no graphics acceleration) do not appear in the middle of a test.
+mus2.TestUtil.warmUp
 end  % local function
 
 function CleanupRefsubTask(~)

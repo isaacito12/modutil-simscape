@@ -14,7 +14,7 @@ classdef uiUptodateTest_LookupTable1DBlockPlotApp < matlab.uitest.TestCase
 
   properties
     % Some of the tests in this class run only if test is running locally under the LocalTopFolder.
-    LocalTopFolder (1,1) pattern = "C:\local"
+    LocalTopFolder (1,1) pattern = mus2.TestUtil.getLocalTopFolder
   end  % properties
 
   methods (TestMethodSetup)

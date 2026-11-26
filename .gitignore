@@ -8,6 +8,10 @@ cl-*.md
 # Code coverage reports at any folder depth, e.g. from runTestForCoverage_*.m
 **/code-coverage*
 
+# Screenshots written by tests to the current folder when the tests run from Devel/.
+# Anchored to Devel/ so that reference screenshots in other folders are never ignored.
+/Devel/screenshot-testing-*.png
+
 # Crash reporter logs of the embedded browser (CEF), written to the current folder at any depth
 debug.log
 

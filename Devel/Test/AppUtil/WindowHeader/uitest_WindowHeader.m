@@ -14,7 +14,7 @@ classdef uitest_WindowHeader < matlab.uitest.TestCase
 
   properties
     % Some of the tests in this class run only if test is running locally under the LocalTopFolder.
-    LocalTopFolder (1,1) pattern = "C:\local"
+    LocalTopFolder (1,1) pattern = mus2.TestUtil.getLocalTopFolder
   end  % properties
 
   methods (TestMethodSetup)
@@ -74,6 +74,10 @@ classdef uitest_WindowHeader < matlab.uitest.TestCase
         return
 
       end  %if
+
+      % This test uses the MATLAB Editor. Within the local folder, MATLAB must start with the desktop.
+      assertTrue(testcase, mus2.TestUtil.isEditorAvailable, ...
+        "The MATLAB Editor is not available. Start MATLAB with the desktop (not -batch) for the local tests.")
 
       % 1. Click the "Source" link in the window header, which opens the source file in the editor.
       % 2. (Close the source file.)
