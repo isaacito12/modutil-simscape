@@ -100,7 +100,7 @@ classdef uitest_WindowHeader < matlab.uitest.TestCase
       app = apptest_WindowHeader_3;
       drawnow
       app.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-1.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
@@ -108,7 +108,7 @@ classdef uitest_WindowHeader < matlab.uitest.TestCase
       app = apptest_WindowHeader_3;
       drawnow
       app.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-1.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 

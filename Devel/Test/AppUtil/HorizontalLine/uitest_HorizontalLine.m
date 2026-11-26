@@ -71,14 +71,14 @@ classdef uitest_HorizontalLine < matlab.uitest.TestCase
       testcase.App = apptest_HorizontalLine_1;
       drawnow
       testcase.App.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function DarkTheme_1(testcase)
       testcase.App = apptest_HorizontalLine_1;
       drawnow
-      save_path = fullfile(pwd, "screenshot-testing-dark-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 

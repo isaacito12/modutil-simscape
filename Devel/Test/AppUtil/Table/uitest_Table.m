@@ -81,7 +81,7 @@ classdef uitest_Table < matlab.uitest.TestCase
       testcase.App = apptest_Table_1_rowdata;
       drawnow
       testcase.App.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -89,7 +89,7 @@ classdef uitest_Table < matlab.uitest.TestCase
       testcase.App = apptest_Table_1_rowdata;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 

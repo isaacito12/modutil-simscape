@@ -143,7 +143,7 @@ classdef uitest_Panel < matlab.uitest.TestCase
       testcase.App = apptest_Panel_1_simplest;
       drawnow
       testcase.App.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -151,7 +151,7 @@ classdef uitest_Panel < matlab.uitest.TestCase
       testcase.App = apptest_Panel_1_simplest;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -159,7 +159,7 @@ classdef uitest_Panel < matlab.uitest.TestCase
       testcase.App = apptest_Panel_2_tiledlayout;
       drawnow
       testcase.App.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-2.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-2.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -167,7 +167,7 @@ classdef uitest_Panel < matlab.uitest.TestCase
       testcase.App = apptest_Panel_2_tiledlayout;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-2.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-2.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -175,7 +175,7 @@ classdef uitest_Panel < matlab.uitest.TestCase
       testcase.App = apptest_Panel_3_heatmap;
       drawnow
       testcase.App.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-3.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-3.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -183,7 +183,7 @@ classdef uitest_Panel < matlab.uitest.TestCase
       testcase.App = apptest_Panel_3_heatmap;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-3.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-3.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -191,7 +191,7 @@ classdef uitest_Panel < matlab.uitest.TestCase
       testcase.App = apptest_Panel_4_heatmap_in_tiledlayout;
       drawnow
       testcase.App.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-4.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-4.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -199,7 +199,7 @@ classdef uitest_Panel < matlab.uitest.TestCase
       testcase.App = apptest_Panel_4_heatmap_in_tiledlayout;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-4.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-4.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -207,7 +207,7 @@ classdef uitest_Panel < matlab.uitest.TestCase
       testcase.App = apptest_Panel_5_stackedplot;
       drawnow
       testcase.App.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-5.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-5.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -215,7 +215,7 @@ classdef uitest_Panel < matlab.uitest.TestCase
       testcase.App = apptest_Panel_5_stackedplot;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-5.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-5.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -223,7 +223,7 @@ classdef uitest_Panel < matlab.uitest.TestCase
       testcase.App = apptest_Panel_6_parallelplot;
       drawnow
       testcase.App.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-6.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-6.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -231,7 +231,7 @@ classdef uitest_Panel < matlab.uitest.TestCase
       testcase.App = apptest_Panel_6_parallelplot;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-6.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-6.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -239,7 +239,7 @@ classdef uitest_Panel < matlab.uitest.TestCase
       testcase.App = apptest_Panel_7_piechart_donutchart;
       drawnow
       testcase.App.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-7.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-7.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -247,7 +247,7 @@ classdef uitest_Panel < matlab.uitest.TestCase
       testcase.App = apptest_Panel_7_piechart_donutchart;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-7.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-7.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -255,7 +255,7 @@ classdef uitest_Panel < matlab.uitest.TestCase
       testcase.App = apptest_Panel_8_scatterhistogram;
       drawnow
       testcase.App.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-8.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-8.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -263,7 +263,7 @@ classdef uitest_Panel < matlab.uitest.TestCase
       testcase.App = apptest_Panel_8_scatterhistogram;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-8.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-8.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 

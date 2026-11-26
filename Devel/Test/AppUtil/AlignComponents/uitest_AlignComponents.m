@@ -71,7 +71,7 @@ classdef uitest_AlignComponents < matlab.uitest.TestCase
       app = apptest_Align_EditField_DropDown_1_horizontal;
       drawnow
       app.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-1-editfield.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-1-editfield.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
@@ -79,7 +79,7 @@ classdef uitest_AlignComponents < matlab.uitest.TestCase
       app = apptest_Align_EditField_DropDown_1_horizontal;
       drawnow
       app.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-1-editfield.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-1-editfield.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
@@ -87,7 +87,7 @@ classdef uitest_AlignComponents < matlab.uitest.TestCase
       app = apptest_Align_EditField_DropDown_2_vertical;
       drawnow
       app.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-2-editfield.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-2-editfield.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
@@ -95,7 +95,7 @@ classdef uitest_AlignComponents < matlab.uitest.TestCase
       app = apptest_Align_EditField_DropDown_2_vertical;
       drawnow
       app.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-2-editfield.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-2-editfield.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
@@ -103,7 +103,7 @@ classdef uitest_AlignComponents < matlab.uitest.TestCase
       app = apptest_AlignComponents_1_horizontal;
       drawnow
       app.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-3-horizontal.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-3-horizontal.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
@@ -111,7 +111,7 @@ classdef uitest_AlignComponents < matlab.uitest.TestCase
       app = apptest_AlignComponents_1_horizontal;
       drawnow
       app.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-3-horizontal.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-3-horizontal.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
@@ -119,7 +119,7 @@ classdef uitest_AlignComponents < matlab.uitest.TestCase
       app = apptest_AlignComponents_1_horizontal;
       drawnow
       app.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-4-horizontal.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-4-horizontal.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
@@ -127,7 +127,7 @@ classdef uitest_AlignComponents < matlab.uitest.TestCase
       app = apptest_AlignComponents_1_horizontal;
       drawnow
       app.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-4-horizontal.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-4-horizontal.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 

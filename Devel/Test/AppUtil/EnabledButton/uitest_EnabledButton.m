@@ -101,7 +101,7 @@ classdef uitest_EnabledButton < matlab.uitest.TestCase
       testcase.App = apptest_EnabledButton_1_simplest;
       drawnow
       testcase.App.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -109,7 +109,7 @@ classdef uitest_EnabledButton < matlab.uitest.TestCase
       testcase.App = apptest_EnabledButton_2_fit;
       drawnow
       testcase.App.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-2.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-2.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -117,7 +117,7 @@ classdef uitest_EnabledButton < matlab.uitest.TestCase
       testcase.App = apptest_EnabledButton_3_horizontal_alignment;
       drawnow
       testcase.App.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-3.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-3.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -125,7 +125,7 @@ classdef uitest_EnabledButton < matlab.uitest.TestCase
       testcase.App = apptest_EnabledButton_1_simplest;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -133,7 +133,7 @@ classdef uitest_EnabledButton < matlab.uitest.TestCase
       testcase.App = apptest_EnabledButton_2_fit;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-2.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-2.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -141,7 +141,7 @@ classdef uitest_EnabledButton < matlab.uitest.TestCase
       testcase.App = apptest_EnabledButton_3_horizontal_alignment;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-3.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-3.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 

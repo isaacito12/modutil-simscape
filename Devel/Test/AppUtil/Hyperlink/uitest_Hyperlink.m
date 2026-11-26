@@ -78,7 +78,7 @@ classdef uitest_Hyperlink < matlab.uitest.TestCase
       testcase.App = apptest_Hyperlink_1_simplest;
       drawnow
       testcase.App.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -86,21 +86,21 @@ classdef uitest_Hyperlink < matlab.uitest.TestCase
       testcase.App = apptest_Hyperlink_2_inner_align;
       drawnow
       testcase.App.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-2.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-2.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function DarkTheme_1(testcase)
       testcase.App = apptest_Hyperlink_1_simplest;
       drawnow
-      save_path = fullfile(pwd, "screenshot-testing-dark-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
     function DarkTheme_2(testcase)
       testcase.App = apptest_Hyperlink_2_inner_align;
       drawnow
-      save_path = fullfile(pwd, "screenshot-testing-dark-2.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-2.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 

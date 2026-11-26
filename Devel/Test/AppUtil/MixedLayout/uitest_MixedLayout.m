@@ -78,7 +78,7 @@ classdef uitest_MixedLayout < matlab.uitest.TestCase
       testcase.App = apptest_MixedLayout_1_row_major;
       drawnow
       testcase.App.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -86,7 +86,7 @@ classdef uitest_MixedLayout < matlab.uitest.TestCase
       testcase.App = apptest_MixedLayout_2_column_major;
       drawnow
       testcase.App.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-2.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-2.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -94,7 +94,7 @@ classdef uitest_MixedLayout < matlab.uitest.TestCase
       testcase.App = apptest_MixedLayout_1_row_major;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-1.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 
@@ -102,7 +102,7 @@ classdef uitest_MixedLayout < matlab.uitest.TestCase
       testcase.App = apptest_MixedLayout_2_column_major;
       drawnow
       testcase.App.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-2.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-2.png");
       exportapp(testcase.App.MainFigure, save_path)
     end  % function
 

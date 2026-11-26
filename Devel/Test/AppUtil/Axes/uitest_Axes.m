@@ -78,7 +78,7 @@ classdef uitest_Axes < matlab.uitest.TestCase
       app = apptest_Axes_1_simplest;
       drawnow
       app.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-1.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
@@ -86,7 +86,7 @@ classdef uitest_Axes < matlab.uitest.TestCase
       app = apptest_Axes_2_vertical_scrollbar;
       drawnow
       app.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-testing-light-2.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-light-2.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
@@ -94,7 +94,7 @@ classdef uitest_Axes < matlab.uitest.TestCase
       app = apptest_Axes_1_simplest;
       drawnow
       app.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-1.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
@@ -102,7 +102,7 @@ classdef uitest_Axes < matlab.uitest.TestCase
       app = apptest_Axes_2_vertical_scrollbar;
       drawnow
       app.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-testing-dark-2.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-testing-dark-2.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
