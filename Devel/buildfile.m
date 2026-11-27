@@ -52,7 +52,85 @@ plan("Test") = matlab.buildtool.tasks.TestTask( ...
   "test-result/code-coverage.xml"
   ] );
 
+% Tasks to run the tests in smaller portions. They are useful when some tests are slow
+% (e.g., app rendering in a development build of MATLAB) or need a working graphics display.
+% Each task writes its own test result file and does not measure the code coverage.
+% Run, e.g.,
+%   buildtool -verbosity Verbose TestFast
+%   buildtool -verbosity Verbose TestLiveScriptExport
+%   buildtool -verbosity Verbose TestUI_AppUtil
+%   buildtool -verbosity Verbose TestUpToDate
+% Use "buildtool -tasks" to list the tasks.
+%
+% TestFast: all the "unittest_*" test classes except the ones of TestLiveScriptExport.
+% TestLiveScriptExport: tests that run the Live Editor to export live scripts. These tests wait for
+%   a long time and fail when the Live Editor cannot start, so they are kept apart from TestFast.
+% TestUI_<area>: "uitest_*" and "uiTest_*" test classes, one task per area (a folder under Test,
+%   or a top-level folder such as AppsForModeling). Run the tasks in separate MATLAB sessions
+%   (processes) to run them in parallel.
+% TestUpToDate: "uiUptodateTest_*" and "uptodateTest_*" test classes (screenshots and documents).
+common_dependencies = ["SetupPaths", "DisplayRelease", "CleanupRefsub", "WarmUp"];
+
+unit_files = findTestFiles("unit");
+[~, unit_names] = fileparts(unit_files);
+is_export = ismember(unit_names, ["unittest_exportToMarkdown", "unittest_generateMarkdownsFromLiveScripts"]);
+plan("TestFast") = matlab.buildtool.tasks.TestTask(unit_files(not(is_export)), ...
+  Description = "Run the unit tests (unittest_*) except the live script export tests", ...
+  Dependencies = common_dependencies, ...
+  TestResults = "test-result/TestFast.xml");
+plan("TestLiveScriptExport") = matlab.buildtool.tasks.TestTask(unit_files(is_export), ...
+  Description = "Run the tests that export live scripts with the Live Editor", ...
+  Dependencies = common_dependencies, ...
+  TestResults = "test-result/TestLiveScriptExport.xml");
+
+ui_files = findTestFiles("ui");
+areas = getTestArea(ui_files);
+for area = unique(areas)'
+  plan("TestUI_" + area) = matlab.buildtool.tasks.TestTask(ui_files(areas == area), ...
+    Description = "Run the UI tests (uitest_*) of " + area, ...
+    Dependencies = common_dependencies, ...
+    TestResults = "test-result/TestUI_" + area + ".xml");
+end  % for
+
+plan("TestUpToDate") = matlab.buildtool.tasks.TestTask(findTestFiles("uptodate"), ...
+  Description = "Run the up-to-date tests (screenshots and documents)", ...
+  Dependencies = common_dependencies, ...
+  TestResults = "test-result/TestUpToDate.xml");
+
 end  % function
+
+function files = findTestFiles(Kind)
+% Find the test class files of the kind under the current folder (the Devel folder).
+% The file name prefix tells the kind of the test (see the test naming convention).
+% The prefix is case sensitive on purpose: "AppTest_*" files are not tests.
+switch Kind
+  case "unit"
+    prefix = "unittest_";
+  case "ui"
+    prefix = ["uitest_", "uiTest_"];
+  case "uptodate"
+    prefix = ["uiUptodateTest_", "uptodateTest_", "uptodatetest_"];
+end  % switch
+found = dir(fullfile(pwd, "**", "*.m"));
+full = string(fullfile({found.folder}, {found.name}))';
+excluded = contains(strrep(full, "\", "/"), "/" + ["Notes", "sample folder", "ForTesting", "markdown"] + "/");
+is_kind = startsWith(string({found.name})', prefix);
+files = sort(full(is_kind & not(excluded)));
+end  % local function
+
+function areas = getTestArea(Files)
+% Get the area name of test files: the folder under Test (e.g., "AppUtil"), or
+% the top-level folder (e.g., "AppsForModeling") when the file is not under Test.
+relative = strrep(extractAfter(Files, strlength(pwd) + 1), "\", "/");
+areas = strings(size(relative));
+for k = 1:numel(relative)
+  parts = split(relative(k), "/");
+  areas(k) = parts(1);
+  if areas(k) == "Test"
+    areas(k) = parts(2);
+  end  % if
+end  % for
+end  % local function
 
 function SetupPathsTask(~)
 % This function is available as "SetupPaths" for the build plan.
