@@ -24,16 +24,7 @@ classdef uiTest_DropDown < matlab.uitest.TestCase
 
       % addTeardown adds a function which always runs after each test.
       % Even if the execution of a test ends with an error, the teardown function runs.
-      addTeardown(testcase, @closeAllAfterTest)
-      function closeAllAfterTest
-        % Close all figure windows. This closes not only the test targets but also other figure windows.
-        figs = findall(0, Type="Figure");
-        if not(any(isempty(figs)))
-          disp("Deleting figures (" + numel(figs) + ")")
-          delete(figs)
-        end  % if
-        bdclose all
-      end  % nested function
+      addTeardown(testcase, @mus2.TestUtil.closeAllFigures)
     end  % function
 
   end  % methods

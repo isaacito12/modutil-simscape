@@ -21,25 +21,10 @@ classdef uitest_EditField < matlab.uitest.TestCase
     % each test defined in the "Test" section runs.
 
     function test_method_setup(testcase)
-      %%
-      function closeAll
-        % Delete the app's figure object from memory.
-        if class(testcase.App) ~= "double"
-          if isstruct(testcase.App) && not(isfield(testcase.App, "Window"))
-            % Function-based app with no window to delete.
-
-            return
-
-          end  % if
-          delete(testcase.App.MainFigure)
-        end  % if
-        close all
-        bdclose all
-      end  % nested function
 
       % addTeardown adds a function which always runs after each test.
       % Even if the execution of a test ends with an error, the teardown function runs.
-      addTeardown(testcase, @closeAll)
+      addTeardown(testcase, @mus2.TestUtil.closeAllFigures)
 
       close all
       bdclose all

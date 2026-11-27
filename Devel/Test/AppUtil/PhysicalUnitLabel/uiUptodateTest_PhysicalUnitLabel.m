@@ -30,22 +30,7 @@ classdef uiUptodateTest_PhysicalUnitLabel < matlab.uitest.TestCase
 
       % addTeardown adds a function which always runs after each test.
       % Even if the execution of a test ends with an error, the teardown function runs.
-      addTeardown(testcase, @closeAllAfterTest)
-      function closeAllAfterTest
-        % Close/delete all figure windows. This closes/deletes not only the test targets but also
-        % all the other figure windows too to provide clean state for the next test.
-        figs = findall(0, Type="Figure");
-        if not(any(isempty(figs)))
-          disp("Deleting figures (" + numel(figs) + ")")
-          delete(figs)
-        end  % if
-
-        bdclose all
-
-        % Do not clear variables in the base workspace at the end of a test
-        % to make it easy to debug after test if necessary.
-
-      end  % nested function
+      addTeardown(testcase, @mus2.TestUtil.closeAllFigures)
     end  % function
 
   end  % methods
