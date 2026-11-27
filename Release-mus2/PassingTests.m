@@ -1,5 +1,8 @@
 classdef PassingTests < matlab.uitest.TestCase
   % Class-based unit test for app
+  %
+  % This file is maintained by hand in the Release folder (copyAll does not overwrite it).
+  % It is OK to edit it directly when necessary, e.g., when a sample model is renamed.
 
   % Overview of App Testing Framework
   % https://www.mathworks.com/help/matlab/matlab_prog/overview-of-app-testing-framework.html

@@ -13,6 +13,9 @@ function plan = buildfile
 % "SupportingFiles" property is supported from R2025a.
 % https://www.mathworks.com/help/releases/R2026a/matlab/ref/matlab.buildtool.tasks.testtask-class.html
 
+% This file is maintained by hand in the Release folder (copyAll does not overwrite it).
+% It is OK to edit it directly when necessary, e.g., when a sample model is renamed.
+
 % Copyright 2023-2026 The MathWorks, Inc.
 
 plan = buildplan(localfunctions);
@@ -29,7 +32,7 @@ plan("CodeIssues") = matlab.buildtool.tasks.CodeIssuesTask( ...
   Results = "code-issues.sarif" );
 
 plan("Test") = matlab.buildtool.tasks.TestTask( ...
-  Dependencies = "DisplayRelease", ...
+  Dependencies = ["DisplayRelease", "WarmUp"], ...
   ...
   SourceFiles = ["**/*.m", "**/*.mlx"], ...
   TestResults = "test-result/test-result.xml", ...
@@ -40,4 +43,12 @@ end  % function
 function DisplayReleaseTask(~)
 disp(datetime("now", TimeZone="UTC", Format="uuuu-MM-dd HH:mm:ss"))
 disp(matlabRelease)
+end  % function
+
+function WarmUpTask(~)
+% This function is available as "WarmUp" for the build plan.
+%
+% Use the graphics and Simulink features once before the tests start so that one-time warnings of
+% the machine (e.g., no graphics acceleration) do not appear in the middle of a test.
+mus2.TestUtil.warmUp
 end  % function
