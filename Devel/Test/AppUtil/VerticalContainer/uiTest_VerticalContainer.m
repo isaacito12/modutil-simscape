@@ -69,14 +69,14 @@ classdef uiTest_VerticalContainer < matlab.uitest.TestCase
     function DarkTheme_1(~)
       app = AppTest_VerticalContainer_1;
       app.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-AppTest_VerticalContainer_1-dark-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-AppTest_VerticalContainer_1-dark-1.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
     function LightTheme_1(~)
       app = AppTest_VerticalContainer_1;
       app.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-AppTest_VerticalContainer_1-light-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-AppTest_VerticalContainer_1-light-1.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
@@ -85,14 +85,14 @@ classdef uiTest_VerticalContainer < matlab.uitest.TestCase
     function DarkTheme_2(~)
       app = AppTest_VerticalContainer_2;
       app.MainFigure.Theme = "dark";
-      save_path = fullfile(pwd, "screenshot-AppTest_VerticalContainer_2-dark-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-AppTest_VerticalContainer_2-dark-1.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
     function LightTheme_2(~)
       app = AppTest_VerticalContainer_2;
       app.MainFigure.Theme = "light";
-      save_path = fullfile(pwd, "screenshot-AppTest_VerticalContainer_2-light-1.png");
+      save_path = fullfile(mus2.TestUtil.getTestOutputFolder(mfilename), "screenshot-AppTest_VerticalContainer_2-light-1.png");
       exportapp(app.MainFigure, save_path)
     end  % function
 
