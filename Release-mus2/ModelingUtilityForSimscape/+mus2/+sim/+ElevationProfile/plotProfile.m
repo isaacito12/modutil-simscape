@@ -24,7 +24,7 @@ arguments (Input)
 
   NameValuePair.Show (1,1) string {mustBeMember(NameValuePair.Show, ["elevation", "grade", "elevation-and-grade"])} = "elevation-and-grade"
 
-  % ThemeMode and Theme are valid only when 1) MATLAB is R2025a or newer and 2) ParentAxes is not specified.
+  % ThemeMode and Theme are valid only when ParentAxes is not specified.
   % Theme is ignored if ThemeMode is "auto".
   % These options correspond to the figure's equivalent options.
   % https://www.mathworks.com/help/matlab/ref/matlab.ui.figure.html
@@ -146,10 +146,8 @@ if has_parent_axes
 else
   h = figure(WindowStyle="normal");
   h.Position(3:4) = [600 400];  % width height
-  if not(isMATLABReleaseOlderThan("R2025a"))
-    h.Theme = NameValuePair.Theme;
-    h.ThemeMode = NameValuePair.ThemeMode;
-  end  % if
+  h.Theme = NameValuePair.Theme;
+  h.ThemeMode = NameValuePair.ThemeMode;
   t_layout = tiledlayout(h, "vertical", TileSpacing="tight");
 end  % if
 

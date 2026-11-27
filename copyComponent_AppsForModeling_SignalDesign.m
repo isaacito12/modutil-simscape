@@ -35,6 +35,6 @@ safe_copyfile(fullfile(source_folder, "mus2", "media", "screenshot-SignalDesignA
 
 safe_copyfile(fullfile(source_folder, "mus2", "mus2_SignalDesignApp.m"), dst, NameValuePair.DryRun)
 safe_copyfile(fullfile(source_folder, "mus2", "SignalDesignApp_Description_mus2.html"), dst, NameValuePair.DryRun)
-safe_copyfile(fullfile(source_folder, "SignalDesignAppMain_SampleModel_24b.mdl"), dst, NameValuePair.DryRun)
+safe_copyfile(fullfile(source_folder, "SignalDesignAppMain_SampleModel.mdl"), dst, NameValuePair.DryRun)
 
 end  % function

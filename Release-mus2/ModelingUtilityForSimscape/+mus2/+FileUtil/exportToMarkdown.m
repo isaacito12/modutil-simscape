@@ -6,8 +6,7 @@ function exportToMarkdown(LiveScriptFilename, NameValuePair)
 
 % Copyright 2024-2025 The mathWorks, Inc.
 
-% In R2024b, this command works with the "*.mlx" binary Live Script.
-% In R2025a or newer, this command also works with the "*.m" plain-text Live Script.
+% This command works with both the "*.mlx" binary Live Script and the "*.m" plain-text Live Script.
 %
 % If you convert the "mycode1.m" (or .mlx) Live Script with the export command,
 % it creates the "mycode1.md" Markdown file. If the Live Script includes

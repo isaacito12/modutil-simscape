@@ -38,7 +38,7 @@ safe_copyfile(fullfile(source_folder, "mus2", "media", "screenshot-Vehicle1DForc
 
 safe_copyfile(fullfile(source_folder, "mus2", "mus2_Vehicle1DForceApp.m"), destination_top_folder, NameValuePair.DryRun)
 safe_copyfile(fullfile(source_folder, "mus2", "Vehicle1DForceApp_Description_mus2.html"), destination_top_folder, NameValuePair.DryRun)
-safe_copyfile(fullfile(source_folder, "Vehicle1DForce_SampleModel_refsub_24b.mdl"), destination_top_folder, NameValuePair.DryRun)
+safe_copyfile(fullfile(source_folder, "Vehicle1DForce_SampleModel_refsub.mdl"), destination_top_folder, NameValuePair.DryRun)
 safe_copyfile(fullfile(source_folder, "Vehicle1DForce_SampleParams1.m"), destination_top_folder, NameValuePair.DryRun)
 safe_copyfile(fullfile(source_folder, "Vehicle1DForce_SampleParams2.m"), destination_top_folder, NameValuePair.DryRun)
 

@@ -35,6 +35,6 @@ safe_copyfile(fullfile(source_folder, "mus2", "media", "screenshot-TraceGenerato
 
 safe_copyfile(fullfile(source_folder, "mus2", "mus2_TraceGeneratorApp.m"), dst, NameValuePair.DryRun)
 safe_copyfile(fullfile(source_folder, "mus2", "TraceGeneratorApp_Description_mus2.html"), dst, NameValuePair.DryRun)
-safe_copyfile(fullfile(source_folder, "TraceGeneratorAppMain_SampleModel_24b.mdl"), dst, NameValuePair.DryRun)
+safe_copyfile(fullfile(source_folder, "TraceGeneratorAppMain_SampleModel.mdl"), dst, NameValuePair.DryRun)
 
 end  % function

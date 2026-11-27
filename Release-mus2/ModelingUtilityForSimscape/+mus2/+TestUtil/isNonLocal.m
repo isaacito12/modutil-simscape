@@ -13,7 +13,7 @@ arguments (Output)
   TrueOrFalse (1,1) logical
 end  % arguments
 
-if startsWith(pwd, top_folder)
+if startsWith(pwd, top_folder, IgnoreCase=ispc)
   % Test is running within the specified folder.
   TrueOrFalse = false;
 

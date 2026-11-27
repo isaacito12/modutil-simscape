@@ -8,7 +8,7 @@ function fig = plotRotationalFrictionTorque(NameValuePair)
 arguments (Input)
   NameValuePair.ParentAxes matlab.graphics.axis.Axes {mustBeScalarOrEmpty}
 
-  % These are valid only when 1) MATLAB is R2025a or newer and 2) ParentAxes is not specified.
+  % These are valid only when ParentAxes is not specified.
   NameValuePair.Theme {mustBeMember(NameValuePair.Theme, ["light", "dark"])} = "light"
   NameValuePair.ThemeMode {mustBeMember(NameValuePair.ThemeMode, ["auto", "manual"])} = "auto"
 
@@ -133,10 +133,8 @@ if isfield(NameValuePair, "ParentAxes")
   target_fig = ax.Parent;
 else
   target_fig = figure;
-  if not(isMATLABReleaseOlderThan("R2025a"))
-    target_fig.ThemeMode = NameValuePair.ThemeMode;
-    target_fig.Theme = NameValuePair.Theme;
-  end  % if
+  target_fig.ThemeMode = NameValuePair.ThemeMode;
+  target_fig.Theme = NameValuePair.Theme;
   ax = axes(target_fig);
 end  % if
 

@@ -166,7 +166,7 @@ specified_marker = scatter(ax, specified_points.X, specified_points.V, 60, "o", 
 
 % The zones meet where the previous zone ends.
 for zone_k = 1 : numel(zone_data) - 1
-  xline(ax, zone_data(zone_k).Table1.XRefined(end), ":", Tag="ZoneBoundary");
+  xline(ax, zone_data(zone_k).Table1.XRefined(end), ":", Tag="ZoneBoundary", LineWidth=1.4);
 end  % for
 
 % Specify the curves for the legend, so that the boundary lines are not included.
