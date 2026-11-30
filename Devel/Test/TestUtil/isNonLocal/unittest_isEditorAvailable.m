@@ -22,14 +22,20 @@ classdef unittest_isEditorAvailable < matlab.unittest.TestCase
 
     function Test_false_in_batch_mode(testcase)
       % The Editor is not available when MATLAB is started with -batch.
-      assumeTrue(testcase, batchStartupOptionUsed)
-      verifyFalse(testcase, mus2.TestUtil.isEditorAvailable)
+      % In a session with the desktop there is nothing to check here, so the test passes
+      % without any verification (it does not end as incomplete).
+      if batchStartupOptionUsed
+        verifyFalse(testcase, mus2.TestUtil.isEditorAvailable)
+      end  % if
     end  % function
 
     function Test_matches_editor_command(testcase)
       % In a session with the desktop, the helper and the Editor command agree.
-      assumeFalse(testcase, batchStartupOptionUsed)
-      verifyTrue(testcase, mus2.TestUtil.isEditorAvailable)
+      % In a -batch session there is nothing to check here, so the test passes
+      % without any verification (it does not end as incomplete).
+      if ~batchStartupOptionUsed
+        verifyTrue(testcase, mus2.TestUtil.isEditorAvailable)
+      end  % if
     end  % function
 
   end  % methods
