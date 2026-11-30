@@ -65,7 +65,10 @@ folders = folders([folders.isdir]);
 for k = 1:numel(folders)
   if datetime(folders(k).datenum, ConvertFrom="datenum") < datetime("now") - days(1)
 
-    rmdir(fullfile(folders(k).folder, folders(k).name), "s")
+    % Use the output form that returns the status instead of throwing an error.
+    % Other MATLAB processes (e.g., parallel test runs) may delete the same folder at the same time,
+    % and a folder in use may not be deletable. Neither case must stop the tests.
+    [~, ~] = rmdir(fullfile(folders(k).folder, folders(k).name), "s");
 
   end  % if
 end  % for

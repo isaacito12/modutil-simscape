@@ -54,6 +54,50 @@ classdef unittest_warmUp < matlab.unittest.TestCase
       verifyEqual(testcase, after, before)
     end  % function
 
+    function Test_old_run_folders_are_deleted_1(testcase)
+      % Run folders of earlier sessions that are more than one day old are deleted, and
+      % a folder that is not old is kept. The deletion does not cause an error or a warning
+      % even if another MATLAB process deletes the same folder at the same time (the deletion
+      % uses the rmdir form that returns a status).
+      if ~isunix
+        disp("!Skipping (this test uses touch, which is available on Linux and macOS.)")
+
+        return
+
+      end  % if
+
+      old = Simulink.fileGenControl("getConfig");
+      cache_old = string(old.CacheFolder);
+      codegen_old = string(old.CodeGenFolder);
+      addTeardown(testcase, @() Simulink.fileGenControl("set", ...
+        CacheFolder=cache_old, CodeGenFolder=codegen_old, createDir=true))
+      id = "MATLAB:graphics:HardwareUnavailable";
+      old_warning = warning("off", id);
+      addTeardown(testcase, @() warning(old_warning))
+
+      % Use folders outside of the test output folder so that warmUp creates new ones.
+      outside = string(tempname);
+      mkdir(outside)
+      addTeardown(testcase, @() rmdir(outside, "s"))
+      Simulink.fileGenControl("set", CacheFolder=fullfile(outside, "cache"), ...
+        CodeGenFolder=fullfile(outside, "codegen"), createDir=true)
+
+      root = mus2.TestUtil.getTestOutputFolder("simulink-cache");
+      old_folder = fullfile(root, "run-old-" + randi(1e9));
+      new_folder = fullfile(root, "run-new-" + randi(1e9));
+      mkdir(old_folder)
+      mkdir(new_folder)
+      addTeardown(testcase, @() rmdir(new_folder, "s"))
+      stamp = string(datetime("now") - days(3), "yyyyMMddHHmm");
+      status = system("touch -t " + stamp + " '" + old_folder + "'");
+      assert(status == 0)
+
+      verifyWarningFree(testcase, @mus2.TestUtil.warmUp)
+
+      verifyFalse(testcase, isfolder(old_folder))
+      verifyTrue(testcase, isfolder(new_folder))
+    end  % function
+
   end  % methods
 
 end  % classdef
