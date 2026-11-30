@@ -15,13 +15,13 @@ function checkMatlabRelease(NameValuePair)
 %
 % Example
 %   mus2.TestUtil.checkMatlabRelease
-%   mus2.TestUtil.checkMatlabRelease(ExpectedRelease="R2026b")
+%   mus2.TestUtil.checkMatlabRelease(ExpectedRelease="R2026a")
 
 % Copyright 2026 The MathWorks, Inc.
 
 arguments (Input)
-  % Branch R2026b-devel expects R2026b.
-  NameValuePair.ExpectedRelease (1,1) string = "R2026b"
+  % Branch R2026a-devel expects R2026a.
+  NameValuePair.ExpectedRelease (1,1) string = "R2026a"
 end  % arguments
 
 errorID = "checkMatlabRelease:";

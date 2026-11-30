@@ -12,7 +12,7 @@ classdef unittest_checkMatlabRelease < matlab.unittest.TestCase
   methods (Test)
 
     function Test_error_1(testcase)
-      verifyError(testcase, @() mus2.TestUtil.checkMatlabRelease("R2026a"), "MATLAB:TooManyInputs")
+      verifyError(testcase, @() mus2.TestUtil.checkMatlabRelease("R2026b"), "MATLAB:TooManyInputs")
     end  % function
 
     function PassingTest_1(testcase)
