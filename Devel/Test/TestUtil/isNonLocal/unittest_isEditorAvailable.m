@@ -26,6 +26,8 @@ classdef unittest_isEditorAvailable < matlab.unittest.TestCase
       % without any verification (it does not end as incomplete).
       if batchStartupOptionUsed
         verifyFalse(testcase, mus2.TestUtil.isEditorAvailable)
+      else
+        disp("!Skipping (the Editor is expected to be available in a session with the desktop.)")
       end  % if
     end  % function
 
@@ -35,6 +37,8 @@ classdef unittest_isEditorAvailable < matlab.unittest.TestCase
       % without any verification (it does not end as incomplete).
       if ~batchStartupOptionUsed
         verifyTrue(testcase, mus2.TestUtil.isEditorAvailable)
+      else
+        disp("!Skipping (the Editor is not available in a -batch session.)")
       end  % if
     end  % function
 
