@@ -47,8 +47,8 @@ __MWOPC_PART_BEGIN__ /metadata/coreProperties.xml
   <dcterms:created xsi:type="dcterms:W3CDTF">2026-07-23T07:18:36Z</dcterms:created>
   <dc:creator>isaacito</dc:creator>
   <cp:lastModifiedBy>isaacito</cp:lastModifiedBy>
-  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-11-30T09:40:19Z</dcterms:modified>
-  <cp:revision>1.1</cp:revision>
+  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-11-30T11:13:02Z</dcterms:modified>
+  <cp:revision>1.2</cp:revision>
   <cp:version>R2026a</cp:version>
 </cp:coreProperties>
 
@@ -190,7 +190,7 @@ __MWOPC_PART_BEGIN__ /simulink/blockdiagram.xml
     <ConfigManagerSettings>
       <P Name="ModifiedByFormat">%&lt;Auto&gt;</P>
       <P Name="ModifiedDateFormat">%&lt;Auto&gt;</P>
-      <P Name="ModelVersionFormat">%&lt;AutoIncrement:1.1&gt;</P>
+      <P Name="ModelVersionFormat">%&lt;AutoIncrement:1.2&gt;</P>
     </ConfigManagerSettings>
     <EditorSettings>
       <P Name="ShowPortUnits">on</P>
@@ -803,7 +803,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <P Name="BackgroundColor">automatic</P>
     <P Name="ShowName">off</P>
     <P Name="AttributesFormatString">%&lt;Unit&gt;</P>
-    <P Name="LibraryVersion">13.0</P>
+    <P Name="LibraryVersion">11.0</P>
     <P Name="SourceBlock">nesl_utility/PS-Simulink
 Converter</P>
     <P Name="SourceType">PS-Simulink
@@ -833,7 +833,7 @@ Converter</P>
     <P Name="BackgroundColor">automatic</P>
     <P Name="ShowName">off</P>
     <P Name="AttributesFormatString">%&lt;Unit&gt;</P>
-    <P Name="LibraryVersion">13.0</P>
+    <P Name="LibraryVersion">11.0</P>
     <P Name="SourceBlock">nesl_utility/PS-Simulink
 Converter</P>
     <P Name="SourceType">PS-Simulink
@@ -863,7 +863,7 @@ Converter</P>
     <P Name="BackgroundColor">automatic</P>
     <P Name="ShowName">off</P>
     <P Name="AttributesFormatString">%&lt;Unit&gt;</P>
-    <P Name="LibraryVersion">13.0</P>
+    <P Name="LibraryVersion">11.0</P>
     <P Name="SourceBlock">nesl_utility/PS-Simulink
 Converter</P>
     <P Name="SourceType">PS-Simulink
@@ -893,7 +893,7 @@ Converter</P>
     <P Name="BackgroundColor">automatic</P>
     <P Name="ShowName">off</P>
     <P Name="AttributesFormatString">%&lt;Unit&gt;</P>
-    <P Name="LibraryVersion">13.0</P>
+    <P Name="LibraryVersion">11.0</P>
     <P Name="SourceBlock">nesl_utility/PS-Simulink
 Converter</P>
     <P Name="SourceType">PS-Simulink
@@ -923,12 +923,13 @@ Converter</P>
     <P Name="BackgroundColor">automatic</P>
     <P Name="HideAutomaticName">off</P>
     <P Name="AttributesFormatString">%&lt;constant_unit&gt;</P>
-    <P Name="LibraryVersion">26001999.0</P>
+    <P Name="LibraryVersion">26001000.2</P>
     <P Name="SourceBlock">fl_lib/Physical Signals/Sources/PS Constant</P>
     <P Name="SourceType">PS Constant</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_2"/>
       <P Name="SourceFile">foundation.signal.sources.constant</P>
       <P Name="SscBlockScalableBuild">off</P>
       <P Name="ComponentPath">foundation.signal.sources.constant</P>
@@ -939,7 +940,6 @@ Converter</P>
       <P Name="constant">1</P>
       <P Name="constant_unit">m/s</P>
       <P Name="constant_conf">compiletime</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_2"/>
     </InstanceData>
     <PortProperties>
       <Port Type="rconn" Index="1">
@@ -1197,7 +1197,7 @@ Converter</P>
     <P Name="NameLocation">right</P>
     <P Name="HideAutomaticName">off</P>
     <P Name="AttributesFormatString">Local solver: %&lt;UseLocalSolver&gt;</P>
-    <P Name="LibraryVersion">13.0</P>
+    <P Name="LibraryVersion">11.0</P>
     <P Name="SourceBlock">nesl_utility/Solver
 Configuration</P>
     <P Name="SourceType">Solver
@@ -1232,7 +1232,6 @@ Configuration</P>
       <P Name="ConsistencySolver">NEWTON_XTOL_AFTER_FTOL</P>
       <P Name="CanonicalOrdering">CANONICAL</P>
       <P Name="OptimizeIntermediates">OPTIMIZED</P>
-      <P Name="MulticoreSolverChoice">BACKWARD_EULER</P>
       <P Name="IndexReductionMethod">DerivativeReplacement</P>
       <P Name="DoDC">off</P>
       <P Name="ResidualTolerance">1e-09</P>
@@ -1258,7 +1257,7 @@ Configuration</P>
       <P Name="FilteringTimeConstant">0.001</P>
       <P Name="PartitionStorageMethod">AS_NEEDED</P>
       <P Name="PartitionMemoryBudget">1024</P>
-      <P Name="PartitionMethod">BALANCED</P>
+      <P Name="PartitionMethod">ROBUST</P>
       <P Name="MultibodyUseLocalSolver">off</P>
       <P Name="MultibodyLocalSolverChoice">ODE1</P>
       <P Name="MultibodyLocalSolverSampleTime">0.001</P>

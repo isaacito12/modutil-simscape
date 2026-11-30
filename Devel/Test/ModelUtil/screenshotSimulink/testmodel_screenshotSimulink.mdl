@@ -47,8 +47,8 @@ __MWOPC_PART_BEGIN__ /metadata/coreProperties.xml
   <dcterms:created xsi:type="dcterms:W3CDTF">2025-07-14T07:04:01Z</dcterms:created>
   <dc:creator>isaacito</dc:creator>
   <cp:lastModifiedBy>isaacito</cp:lastModifiedBy>
-  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-11-30T09:40:18Z</dcterms:modified>
-  <cp:revision>3.1</cp:revision>
+  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-11-30T11:13:01Z</dcterms:modified>
+  <cp:revision>3.2</cp:revision>
   <cp:version>R2026a</cp:version>
 </cp:coreProperties>
 
@@ -233,7 +233,7 @@ __MWOPC_PART_BEGIN__ /simulink/blockdiagram.xml
     <ConfigManagerSettings>
       <P Name="ModifiedByFormat">%&lt;Auto&gt;</P>
       <P Name="ModifiedDateFormat">%&lt;Auto&gt;</P>
-      <P Name="ModelVersionFormat">%&lt;AutoIncrement:3.1&gt;</P>
+      <P Name="ModelVersionFormat">%&lt;AutoIncrement:3.2&gt;</P>
     </ConfigManagerSettings>
     <EditorSettings>
       <P Name="ShowPortUnits">on</P>
@@ -630,12 +630,13 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_16.xml
     <P Name="Position">[140, 38, 215, 82]</P>
     <P Name="ZOrder">9</P>
     <P Name="BackgroundColor">automatic</P>
-    <P Name="LibraryVersion">26001999.0</P>
+    <P Name="LibraryVersion">26001000.2</P>
     <P Name="SourceBlock">fl_lib/Mechanical/Rotational Elements/Rotational Spring</P>
     <P Name="SourceType">Rotational Spring</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_13"/>
       <P Name="SourceFile">foundation.mechanical.rotational.spring</P>
       <P Name="SscBlockScalableBuild">off</P>
       <P Name="ComponentPath">foundation.mechanical.rotational.spring</P>
@@ -667,7 +668,6 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_16.xml
       <P Name="phi_nominal_specify">off</P>
       <P Name="phi_nominal_value">1</P>
       <P Name="phi_nominal_unit">rad</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_13"/>
     </InstanceData>
     <PortProperties>
       <Port Type="lconn" Index="1">
@@ -729,7 +729,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <P Name="BlockMirror">on</P>
     <P Name="BackgroundColor">automatic</P>
     <P Name="NameLocation">right</P>
-    <P Name="LibraryVersion">26001999.0</P>
+    <P Name="LibraryVersion">26001000.2</P>
     <P Name="SourceBlock">fl_lib/Mechanical/Rotational Elements/Mechanical
 Rotational Reference</P>
     <P Name="SourceType">Mechanical
@@ -737,6 +737,7 @@ Rotational Reference</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_14"/>
       <P Name="SourceFile">foundation.mechanical.rotational.reference</P>
       <P Name="SscBlockScalableBuild">off</P>
       <P Name="ComponentPath">foundation.mechanical.rotational.reference</P>
@@ -744,7 +745,6 @@ Rotational Reference</P>
       <P Name="ComponentVariantNames">[&quot;reference&quot;]</P>
       <P Name="ClassName">reference</P>
       <P Name="SchemaVersion">1</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_14"/>
     </InstanceData>
     <PortProperties>
       <Port Type="lconn" Index="1">
@@ -757,12 +757,13 @@ Rotational Reference</P>
     <P Name="Position">[415, 168, 480, 212]</P>
     <P Name="ZOrder">8</P>
     <P Name="BackgroundColor">automatic</P>
-    <P Name="LibraryVersion">26001999.0</P>
+    <P Name="LibraryVersion">26001000.2</P>
     <P Name="SourceBlock">fl_lib/Mechanical/Rotational Elements/Rotational Damper</P>
     <P Name="SourceType">Rotational Damper</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_12"/>
       <P Name="SourceFile">foundation.mechanical.rotational.damper</P>
       <P Name="SscBlockScalableBuild">off</P>
       <P Name="ComponentPath">foundation.mechanical.rotational.damper</P>
@@ -787,7 +788,6 @@ Rotational Reference</P>
       <P Name="t_nominal_specify">off</P>
       <P Name="t_nominal_value">1</P>
       <P Name="t_nominal_unit">N*m</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_12"/>
     </InstanceData>
     <PortProperties>
       <Port Type="lconn" Index="1">
@@ -812,7 +812,7 @@ Rotational Reference</P>
     <P Name="Position">[295, 304, 340, 336]</P>
     <P Name="ZOrder">5</P>
     <P Name="HideAutomaticName">off</P>
-    <P Name="LibraryVersion">13.0</P>
+    <P Name="LibraryVersion">11.0</P>
     <P Name="SourceBlock">nesl_utility/Solver
 Configuration</P>
     <P Name="SourceType">Solver
@@ -847,7 +847,6 @@ Configuration</P>
       <P Name="ConsistencySolver">NEWTON_XTOL_AFTER_FTOL</P>
       <P Name="CanonicalOrdering">UNORDERED</P>
       <P Name="OptimizeIntermediates">UNOPTIMIZED</P>
-      <P Name="MulticoreSolverChoice">BACKWARD_EULER</P>
       <P Name="IndexReductionMethod">DerivativeReplacement</P>
       <P Name="DoDC">off</P>
       <P Name="ResidualTolerance">1e-09</P>
@@ -873,7 +872,7 @@ Configuration</P>
       <P Name="FilteringTimeConstant">0.001</P>
       <P Name="PartitionStorageMethod">AS_NEEDED</P>
       <P Name="PartitionMemoryBudget">1024</P>
-      <P Name="PartitionMethod">BALANCED</P>
+      <P Name="PartitionMethod">ROBUST</P>
       <P Name="MultibodyUseLocalSolver">off</P>
       <P Name="MultibodyLocalSolverChoice">ODE1</P>
       <P Name="MultibodyLocalSolverSampleTime">0.001</P>

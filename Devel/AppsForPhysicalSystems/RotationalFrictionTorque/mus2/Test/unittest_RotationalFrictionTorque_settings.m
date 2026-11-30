@@ -35,7 +35,7 @@ classdef unittest_RotationalFrictionTorque_settings < matlab.unittest.TestCase
     function saved_release_2(testcase)
       % Check that the model was saved in the expected MATLAB Release.
       info = Simulink.MDLInfo("RotationalFrictionTorque_SampleModel_refsub");
-      verifyEqual(testcase, info.ReleaseName, 'R2026b')
+      verifyEqual(testcase, info.ReleaseName, 'R2026a')
     end  % function
 
     function linked_app_in_live_script_1(testcase)

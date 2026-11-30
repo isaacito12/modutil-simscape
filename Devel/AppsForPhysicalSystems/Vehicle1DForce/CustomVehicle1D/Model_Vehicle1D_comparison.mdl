@@ -49,8 +49,8 @@ __MWOPC_PART_BEGIN__ /metadata/coreProperties.xml
   <dcterms:created xsi:type="dcterms:W3CDTF">2026-04-15T07:21:17Z</dcterms:created>
   <dc:creator>isaacito</dc:creator>
   <cp:lastModifiedBy>isaacito</cp:lastModifiedBy>
-  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-11-30T09:40:12Z</dcterms:modified>
-  <cp:revision>4.1</cp:revision>
+  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-11-30T11:13:00Z</dcterms:modified>
+  <cp:revision>4.2</cp:revision>
   <cp:version>R2026a</cp:version>
 </cp:coreProperties>
 
@@ -383,7 +383,7 @@ __MWOPC_PART_BEGIN__ /simulink/blockdiagram.xml
     <ConfigManagerSettings>
       <P Name="ModifiedByFormat">%&lt;Auto&gt;</P>
       <P Name="ModifiedDateFormat">%&lt;Auto&gt;</P>
-      <P Name="ModelVersionFormat">%&lt;AutoIncrement:4.1&gt;</P>
+      <P Name="ModelVersionFormat">%&lt;AutoIncrement:4.2&gt;</P>
     </ConfigManagerSettings>
     <EditorSettings>
       <P Name="ShowPortUnits">on</P>
@@ -957,12 +957,13 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_1.xml
     <P Name="ZOrder">18</P>
     <P Name="BackgroundColor">automatic</P>
     <P Name="NameLocation">top</P>
-    <P Name="LibraryVersion">26000999.0</P>
+    <P Name="LibraryVersion">26001000.1</P>
     <P Name="SourceBlock">sdl_lib/Brakes &amp; Detents/Rotational/Disc Brake</P>
     <P Name="SourceType">Disc Brake</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_2"/>
       <P Name="SourceFile">sdl.brakes.rotational.disc_brake</P>
       <P Name="SscBlockScalableBuild">off</P>
       <P Name="ComponentPath">sdl.brakes.rotational.disc_brake</P>
@@ -1013,7 +1014,6 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_1.xml
       <P Name="temperature_nominal_specify">off</P>
       <P Name="temperature_nominal_value">1</P>
       <P Name="temperature_nominal_unit">K</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_2"/>
     </InstanceData>
     <PortProperties>
       <Port Type="lconn" Index="1">
@@ -1073,7 +1073,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_28.xml
     <P Name="BackgroundColor">automatic</P>
     <P Name="ShowName">off</P>
     <P Name="AttributesFormatString">%&lt;Unit&gt;</P>
-    <P Name="LibraryVersion">13.0</P>
+    <P Name="LibraryVersion">11.0</P>
     <P Name="SourceBlock">nesl_utility/PS-Simulink
 Converter</P>
     <P Name="SourceType">PS-Simulink
@@ -1164,12 +1164,13 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <P Name="Position">[140, 196, 190, 244]</P>
     <P Name="ZOrder">37</P>
     <P Name="BackgroundColor">automatic</P>
-    <P Name="LibraryVersion">26001999.0</P>
+    <P Name="LibraryVersion">26001000.2</P>
     <P Name="SourceBlock">fl_lib/Physical Signals/Lookup Tables/PS Lookup Table (1D)</P>
     <P Name="SourceType">PS Lookup Table (1D)</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_6"/>
       <P Name="SourceFile">foundation.signal.lookup_tables.one_dimensional</P>
       <P Name="SscBlockScalableBuild">off</P>
       <P Name="ComponentPath">foundation.signal.lookup_tables.one_dimensional</P>
@@ -1189,7 +1190,6 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
       <P Name="extrap_method">simscape.enum.extrapolation.nearest</P>
       <P Name="extrap_method_unit">1</P>
       <P Name="extrap_method_conf">compiletime</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_6"/>
     </InstanceData>
     <PortProperties>
       <Port Type="lconn" Index="1">
@@ -1207,7 +1207,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <P Name="BackgroundColor">automatic</P>
     <P Name="ShowName">off</P>
     <P Name="AttributesFormatString">%&lt;Unit&gt;</P>
-    <P Name="LibraryVersion">13.0</P>
+    <P Name="LibraryVersion">11.0</P>
     <P Name="SourceBlock">nesl_utility/PS-Simulink
 Converter</P>
     <P Name="SourceType">PS-Simulink
@@ -1237,7 +1237,7 @@ Converter</P>
     <P Name="BackgroundColor">automatic</P>
     <P Name="ShowName">off</P>
     <P Name="AttributesFormatString">%&lt;Unit&gt;</P>
-    <P Name="LibraryVersion">13.0</P>
+    <P Name="LibraryVersion">11.0</P>
     <P Name="SourceBlock">nesl_utility/PS-Simulink
 Converter</P>
     <P Name="SourceType">PS-Simulink
@@ -1266,12 +1266,13 @@ Converter</P>
     <P Name="ZOrder">36</P>
     <P Name="BlockMirror">on</P>
     <P Name="BackgroundColor">automatic</P>
-    <P Name="LibraryVersion">26001999.0</P>
+    <P Name="LibraryVersion">26001000.2</P>
     <P Name="SourceBlock">fl_lib/Mechanical/Rotational Elements/Inertia</P>
     <P Name="SourceType">Inertia</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_9"/>
       <P Name="SourceFile">foundation.mechanical.rotational.inertia</P>
       <P Name="SscBlockScalableBuild">off</P>
       <P Name="ComponentPath">foundation.mechanical.rotational.inertia</P>
@@ -1299,7 +1300,6 @@ Converter</P>
       <P Name="t_nominal_specify">off</P>
       <P Name="t_nominal_value">1</P>
       <P Name="t_nominal_unit">N*m</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_9"/>
     </InstanceData>
     <PortProperties>
       <Port Type="lconn" Index="1">
@@ -1368,12 +1368,13 @@ Converter</P>
     <P Name="Position">[395, 314, 501, 398]</P>
     <P Name="ZOrder">54</P>
     <P Name="BackgroundColor">automatic</P>
-    <P Name="LibraryVersion">26000999.0</P>
+    <P Name="LibraryVersion">26001000.1</P>
     <P Name="SourceBlock">sdl_lib/Tires &amp; Vehicles/Longitudinal Vehicle</P>
     <P Name="SourceType">Longitudinal Vehicle</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_35"/>
       <P Name="SourceFile">sdl.tires.vehicle_longitudinal</P>
       <P Name="SscBlockScalableBuild">off</P>
       <P Name="ComponentPath">sdl.tires.vehicle_longitudinal</P>
@@ -1456,7 +1457,6 @@ Converter</P>
       <P Name="w_nominal_specify">off</P>
       <P Name="w_nominal_value">1</P>
       <P Name="w_nominal_unit">rad/s</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_35"/>
     </InstanceData>
     <PortProperties>
       <Port Type="lconn" Index="1">
@@ -1487,12 +1487,13 @@ Converter</P>
     <P Name="ZOrder">47</P>
     <P Name="BackgroundColor">automatic</P>
     <P Name="HideAutomaticName">off</P>
-    <P Name="LibraryVersion">26001999.0</P>
+    <P Name="LibraryVersion">26001000.2</P>
     <P Name="SourceBlock">fl_lib/Physical Signals/Functions/PS Divide</P>
     <P Name="SourceType">PS Divide</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_22"/>
       <P Name="SourceFile">foundation.signal.functions.divide</P>
       <P Name="SscBlockScalableBuild">off</P>
       <P Name="ComponentPath">foundation.signal.functions.divide</P>
@@ -1500,7 +1501,6 @@ Converter</P>
       <P Name="ComponentVariantNames">[&quot;divide&quot;]</P>
       <P Name="ClassName">divide</P>
       <P Name="SchemaVersion">1</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_22"/>
     </InstanceData>
     <PortProperties>
       <Port Type="lconn" Index="1">
@@ -1521,12 +1521,13 @@ Converter</P>
     <P Name="BackgroundColor">automatic</P>
     <P Name="ShowName">off</P>
     <P Name="AttributesFormatString">%&lt;constant&gt;</P>
-    <P Name="LibraryVersion">26001999.0</P>
+    <P Name="LibraryVersion">26001000.2</P>
     <P Name="SourceBlock">fl_lib/Physical Signals/Sources/PS Constant</P>
     <P Name="SourceType">PS Constant</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_23"/>
       <P Name="SourceFile">foundation.signal.sources.constant</P>
       <P Name="SscBlockScalableBuild">off</P>
       <P Name="ComponentPath">foundation.signal.sources.constant</P>
@@ -1537,7 +1538,6 @@ Converter</P>
       <P Name="constant">100</P>
       <P Name="constant_unit">1</P>
       <P Name="constant_conf">compiletime</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_23"/>
     </InstanceData>
     <PortProperties>
       <Port Type="rconn" Index="1">
@@ -1556,12 +1556,13 @@ Converter</P>
     <P Name="Position">[140, 106, 190, 154]</P>
     <P Name="ZOrder">32</P>
     <P Name="BackgroundColor">automatic</P>
-    <P Name="LibraryVersion">26001999.0</P>
+    <P Name="LibraryVersion">26001000.2</P>
     <P Name="SourceBlock">fl_lib/Physical Signals/Lookup Tables/PS Lookup Table (1D)</P>
     <P Name="SourceType">PS Lookup Table (1D)</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_14"/>
       <P Name="SourceFile">foundation.signal.lookup_tables.one_dimensional</P>
       <P Name="SscBlockScalableBuild">off</P>
       <P Name="ComponentPath">foundation.signal.lookup_tables.one_dimensional</P>
@@ -1581,7 +1582,6 @@ Converter</P>
       <P Name="extrap_method">simscape.enum.extrapolation.nearest</P>
       <P Name="extrap_method_unit">1</P>
       <P Name="extrap_method_conf">compiletime</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_14"/>
     </InstanceData>
     <PortProperties>
       <Port Type="lconn" Index="1">
@@ -1613,12 +1613,13 @@ Converter</P>
     <P Name="ZOrder">35</P>
     <P Name="BackgroundColor">automatic</P>
     <P Name="AttributesFormatString">%&lt;ratio&gt;</P>
-    <P Name="LibraryVersion">26000999.0</P>
+    <P Name="LibraryVersion">26001000.1</P>
     <P Name="SourceBlock">sdl_lib/Gears/Simple Gear</P>
     <P Name="SourceType">Simple Gear</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_16"/>
       <P Name="SourceFile">sdl.gears.simple_gear</P>
       <P Name="SscBlockScalableBuild">off</P>
       <P Name="ComponentPath">sdl.gears.simple_gear</P>
@@ -1732,7 +1733,6 @@ Converter</P>
       <P Name="v_backlash_nominal_specify">off</P>
       <P Name="v_backlash_nominal_value">1</P>
       <P Name="v_backlash_nominal_unit">m/s</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_16"/>
     </InstanceData>
     <PortProperties>
       <Port Type="lconn" Index="1">
@@ -1826,7 +1826,7 @@ Converter</P>
     <P Name="ZOrder">34</P>
     <P Name="BlockMirror">on</P>
     <P Name="AttributesFormatString">Local solver: %&lt;UseLocalSolver&gt;</P>
-    <P Name="LibraryVersion">13.0</P>
+    <P Name="LibraryVersion">11.0</P>
     <P Name="SourceBlock">nesl_utility/Solver
 Configuration</P>
     <P Name="SourceType">Solver
@@ -1861,7 +1861,6 @@ Configuration</P>
       <P Name="ConsistencySolver">NEWTON_XTOL_AFTER_FTOL</P>
       <P Name="CanonicalOrdering">UNORDERED</P>
       <P Name="OptimizeIntermediates">UNOPTIMIZED</P>
-      <P Name="MulticoreSolverChoice">BACKWARD_EULER</P>
       <P Name="IndexReductionMethod">DerivativeReplacement</P>
       <P Name="DoDC">off</P>
       <P Name="ResidualTolerance">1e-09</P>
@@ -1887,7 +1886,7 @@ Configuration</P>
       <P Name="FilteringTimeConstant">0.001</P>
       <P Name="PartitionStorageMethod">AS_NEEDED</P>
       <P Name="PartitionMemoryBudget">1024</P>
-      <P Name="PartitionMethod">BALANCED</P>
+      <P Name="PartitionMethod">ROBUST</P>
       <P Name="MultibodyUseLocalSolver">off</P>
       <P Name="MultibodyLocalSolverChoice">ODE1</P>
       <P Name="MultibodyLocalSolverSampleTime">0.001</P>
@@ -1898,12 +1897,13 @@ Configuration</P>
     <P Name="Position">[55, 115, 85, 145]</P>
     <P Name="ZOrder">33</P>
     <P Name="BackgroundColor">automatic</P>
-    <P Name="LibraryVersion">26001999.0</P>
+    <P Name="LibraryVersion">26001000.2</P>
     <P Name="SourceBlock">fl_lib/Physical Signals/Sources/PS Ramp</P>
     <P Name="SourceType">PS Ramp</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_19"/>
       <P Name="SourceFile">foundation.signal.sources.ramp</P>
       <P Name="SscBlockScalableBuild">off</P>
       <P Name="ComponentPath">foundation.signal.sources.ramp</P>
@@ -1923,7 +1923,6 @@ Configuration</P>
       <P Name="ZeroCross">true</P>
       <P Name="ZeroCross_unit">1</P>
       <P Name="ZeroCross_conf">compiletime</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_19"/>
     </InstanceData>
     <PortProperties>
       <Port Type="rconn" Index="1">

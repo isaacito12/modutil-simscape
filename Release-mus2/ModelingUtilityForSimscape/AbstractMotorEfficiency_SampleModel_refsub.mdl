@@ -44,7 +44,7 @@ __MWOPC_PART_BEGIN__ /metadata/coreProperties.xml
   <dcterms:created xsi:type="dcterms:W3CDTF">2025-11-28T09:08:10Z</dcterms:created>
   <dc:creator>isaacito</dc:creator>
   <cp:lastModifiedBy>isaacito</cp:lastModifiedBy>
-  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-11-30T09:40:20Z</dcterms:modified>
+  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-11-30T09:40:05Z</dcterms:modified>
   <cp:revision>4.1</cp:revision>
   <cp:version>R2026a</cp:version>
 </cp:coreProperties>
@@ -182,7 +182,7 @@ __MWOPC_PART_BEGIN__ /simulink/blockdiagram.xml
 <?xml version="1.0" encoding="utf-8"?>
 <ModelInformation Version="1.0">
   <Subsystem>
-    <P Name="ModelUUID">59fc1c9c-0085-484a-be6c-ce5b871f22c6</P>
+    <P Name="ModelUUID">f73b978e-6b48-4d3b-8448-45a7f29d7b8f</P>
     <P Name="PreLoadFcn">AbstractMotorEfficiency_SampleParams2</P>
     <P Name="LastSavedArchitecture">glnxa64</P>
     <P Name="HideAutomaticNames">off</P>
@@ -1097,7 +1097,7 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
       <Array PropName="PersistedApps" Type="Cell" Dimension="0*1"/>
       <P Name="WindowUuid" Class="char">511db75c-0f30-41b4-bd51-77ef86656b82</P>
     </Object>
-    <P Name="BDUuid" Class="char">9676031e-3c40-405d-9b62-10e213b5b123</P>
+    <P Name="BDUuid" Class="char">3c0be283-2ebe-4071-925c-5e4fd4be3783</P>
   </Object>
 </WindowsInfo>
 

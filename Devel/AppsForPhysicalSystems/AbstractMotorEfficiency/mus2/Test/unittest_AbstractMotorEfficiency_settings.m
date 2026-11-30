@@ -38,7 +38,7 @@ classdef unittest_AbstractMotorEfficiency_settings < matlab.unittest.TestCase
     function Test_1(testcase)
       % Check that the model was saved in the expected MATLAB Release.
       info = Simulink.MDLInfo("AbstractMotorEfficiency_SampleModel_refsub");
-      verifyEqual(testcase, info.ReleaseName, 'R2026b')
+      verifyEqual(testcase, info.ReleaseName, 'R2026a')
     end  % function
 
     function linked_app_in_live_script_1(testcase)

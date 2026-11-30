@@ -46,8 +46,8 @@ __MWOPC_PART_BEGIN__ /metadata/coreProperties.xml
   <dcterms:created xsi:type="dcterms:W3CDTF">2026-10-20T14:45:29Z</dcterms:created>
   <dc:creator>isaacito</dc:creator>
   <cp:lastModifiedBy>isaacito</cp:lastModifiedBy>
-  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-11-30T09:40:20Z</dcterms:modified>
-  <cp:revision>1.1</cp:revision>
+  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-11-30T11:12:57Z</dcterms:modified>
+  <cp:revision>1.2</cp:revision>
   <cp:version>R2026a</cp:version>
 </cp:coreProperties>
 
@@ -160,7 +160,7 @@ __MWOPC_PART_BEGIN__ /simulink/blockdiagram.xml
 <?xml version="1.0" encoding="utf-8"?>
 <ModelInformation Version="1.0">
   <Model>
-    <P Name="ModelUUID">a9bdbe53-6a1a-45db-bf40-adfa6ee39bf8</P>
+    <P Name="ModelUUID">1126537a-c24b-41ef-a85f-75f31689175f</P>
     <P Name="LastSavedArchitecture">glnxa64</P>
     <P Name="HideAutomaticNames">off</P>
     <UserParameters>
@@ -170,7 +170,7 @@ __MWOPC_PART_BEGIN__ /simulink/blockdiagram.xml
     <ConfigManagerSettings>
       <P Name="ModifiedByFormat">%&lt;Auto&gt;</P>
       <P Name="ModifiedDateFormat">%&lt;Auto&gt;</P>
-      <P Name="ModelVersionFormat">%&lt;AutoIncrement:1.1&gt;</P>
+      <P Name="ModelVersionFormat">%&lt;AutoIncrement:1.2&gt;</P>
     </ConfigManagerSettings>
     <EditorSettings>
       <P Name="ShowPortUnits">on</P>
@@ -667,7 +667,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <P Name="Position">[380, 147, 395, 163]</P>
     <P Name="ZOrder">11</P>
     <P Name="BackgroundColor">automatic</P>
-    <P Name="LibraryVersion">13.0</P>
+    <P Name="LibraryVersion">11.0</P>
     <P Name="SourceBlock">nesl_utility/PS-Simulink
 Converter</P>
     <P Name="SourceType">PS-Simulink
@@ -730,12 +730,13 @@ Converter</P>
     <P Name="ZOrder">6</P>
     <P Name="BackgroundColor">automatic</P>
     <P Name="HideAutomaticName">off</P>
-    <P Name="LibraryVersion">26001999.0</P>
+    <P Name="LibraryVersion">26001000.2</P>
     <P Name="SourceBlock">fl_lib/Physical Signals/Lookup Tables/PS Lookup Table (1D)</P>
     <P Name="SourceType">PS Lookup Table (1D)</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_2"/>
       <P Name="SourceFile">foundation.signal.lookup_tables.one_dimensional</P>
       <P Name="SscBlockScalableBuild">off</P>
       <P Name="ComponentPath">foundation.signal.lookup_tables.one_dimensional</P>
@@ -755,7 +756,6 @@ Converter</P>
       <P Name="extrap_method">simscape.enum.extrapolation.nearest</P>
       <P Name="extrap_method_unit">1</P>
       <P Name="extrap_method_conf">compiletime</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_2"/>
     </InstanceData>
     <PortProperties>
       <Port Type="lconn" Index="1">
@@ -780,7 +780,7 @@ Converter</P>
     <P Name="Position">[115, 210, 155, 230]</P>
     <P Name="ZOrder">10</P>
     <P Name="AttributesFormatString">Local solver: %&lt;UseLocalSolver&gt;</P>
-    <P Name="LibraryVersion">13.0</P>
+    <P Name="LibraryVersion">11.0</P>
     <P Name="SourceBlock">nesl_utility/Solver
 Configuration</P>
     <P Name="SourceType">Solver
@@ -815,7 +815,6 @@ Configuration</P>
       <P Name="ConsistencySolver">NEWTON_XTOL_AFTER_FTOL</P>
       <P Name="CanonicalOrdering">CANONICAL</P>
       <P Name="OptimizeIntermediates">OPTIMIZED</P>
-      <P Name="MulticoreSolverChoice">BACKWARD_EULER</P>
       <P Name="IndexReductionMethod">DerivativeReplacement</P>
       <P Name="DoDC">off</P>
       <P Name="ResidualTolerance">1e-09</P>
@@ -841,7 +840,7 @@ Configuration</P>
       <P Name="FilteringTimeConstant">0.001</P>
       <P Name="PartitionStorageMethod">AS_NEEDED</P>
       <P Name="PartitionMemoryBudget">1024</P>
-      <P Name="PartitionMethod">BALANCED</P>
+      <P Name="PartitionMethod">ROBUST</P>
       <P Name="MultibodyUseLocalSolver">off</P>
       <P Name="MultibodyLocalSolverChoice">ODE1</P>
       <P Name="MultibodyLocalSolverSampleTime">0.001</P>
@@ -852,12 +851,13 @@ Configuration</P>
     <P Name="Position">[120, 140, 150, 170]</P>
     <P Name="ZOrder">8</P>
     <P Name="BackgroundColor">automatic</P>
-    <P Name="LibraryVersion">26001999.0</P>
+    <P Name="LibraryVersion">26001000.2</P>
     <P Name="SourceBlock">fl_lib/Physical Signals/Sources/PS Ramp</P>
     <P Name="SourceType">PS Ramp</P>
     <InstanceData>
       <P Name="LogSimulationData">off</P>
       <P Name="SimscapeInstrumentationLogging">off</P>
+      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_5"/>
       <P Name="SourceFile">foundation.signal.sources.ramp</P>
       <P Name="SscBlockScalableBuild">off</P>
       <P Name="ComponentPath">foundation.signal.sources.ramp</P>
@@ -877,7 +877,6 @@ Configuration</P>
       <P Name="ZeroCross">true</P>
       <P Name="ZeroCross_unit">1</P>
       <P Name="ZeroCross_conf">compiletime</P>
-      <P Name="SimscapeInstrumentationVariables" Ref="bdmxdata:SimscapeInstrumentationVariables_5"/>
     </InstanceData>
     <PortProperties>
       <Port Type="rconn" Index="1">
@@ -889,7 +888,7 @@ Configuration</P>
     <PortCounts out="1"/>
     <P Name="Position">[120, 315, 150, 345]</P>
     <P Name="ZOrder">9</P>
-    <P Name="LibraryVersion">9.0</P>
+    <P Name="LibraryVersion">9.1</P>
     <P Name="SourceBlock">simulink/Sources/Ramp</P>
     <P Name="SourceType">Ramp</P>
     <InstanceData>
