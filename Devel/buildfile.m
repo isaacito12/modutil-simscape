@@ -141,6 +141,8 @@ function DisplayReleaseTask(~)
 % This function is available as "DisplayRelease" for the build plan.
 disp(datetime("now", TimeZone="UTC", Format="uuuu-MM-dd HH:mm:ss"))
 disp(matlabRelease)
+% Stop here when the MATLAB release is not the one expected by this branch.
+mus2.TestUtil.checkMatlabRelease
 end  % local function
 
 function WarmUpTask(~)

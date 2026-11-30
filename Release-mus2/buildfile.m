@@ -43,6 +43,8 @@ end  % function
 function DisplayReleaseTask(~)
 disp(datetime("now", TimeZone="UTC", Format="uuuu-MM-dd HH:mm:ss"))
 disp(matlabRelease)
+% Stop here when the MATLAB release is not the one expected by this branch.
+mus2.TestUtil.checkMatlabRelease
 end  % function
 
 function WarmUpTask(~)
