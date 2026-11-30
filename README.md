@@ -3,8 +3,8 @@
 ![Version Number](https://img.shields.io/github/v/release/isaacito12/modutil-simscape?label=version)
 ![License](https://img.shields.io/github/license/isaacito12/modutil-simscape)
 
-[![MATLAB](https://github.com/isaacito12/modutil/actions/workflows/linux-test-devel-26b.yml/badge.svg)](https://github.com/isaacito12/modutil/actions/workflows/linux-test-devel-26b.yml)
-[![MATLAB](https://github.com/isaacito12/modutil/actions/workflows/linux-test-release-26b.yml/badge.svg)](https://github.com/isaacito12/modutil/actions/workflows/linux-test-release-26b.yml)
+[![MATLAB](https://github.com/isaacito12/modutil/actions/workflows/linux-test-devel-26a.yml/badge.svg)](https://github.com/isaacito12/modutil/actions/workflows/linux-test-devel-26a.yml)
+[![MATLAB](https://github.com/isaacito12/modutil/actions/workflows/linux-test-release-26a.yml/badge.svg)](https://github.com/isaacito12/modutil/actions/workflows/linux-test-release-26a.yml)
 
 This is a development repository of the Modeling Utility for Simscape.
 
