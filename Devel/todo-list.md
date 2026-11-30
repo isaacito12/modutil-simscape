@@ -58,7 +58,7 @@ Error ID: `MATLAB:services:MissingRequiredCapability`
 - Test class: `uiTest_BaseWorkspaceStructParameterUI`
 - Test function: `Gesture_2_1`
 - Failure at the line with a comment `!attention: locally works, but can fail in CI.`
-  (line 102 as of this writing.)
+  (line 173 as of 2026-11-30.)
 
 ### Opening the Editor in CI, 1
 
@@ -69,7 +69,7 @@ Error ID: `MATLAB:uix:unxdebug:UnknownService`
 - Test class: `uiTest_BaseWorkspaceStructParameterUI`
 - Test function: `Gesture_2_2`
 - Failure at the line with a comment `!attention: locally works, but can fail in CI.`
-  (line 127 as of this writing.)
+  (line 208 as of 2026-11-30.)
 
 ### Opening the Editor in CI, 2
 
@@ -80,7 +80,7 @@ Error ID: `MATLAB:uix:unxdebug:UnknownService`
 - Test class: `uitest_WindowHeader`
 - Test function: `Gesture_1`
 - Failure at the line with a comment `!attention: locally works, but can fail in CI.`
-  (line 90 as of this writing.)
+  (line 79 as of 2026-11-30.)
 
 ### Opening the Editor in CI, 3
 
@@ -91,4 +91,14 @@ Error ID: `MATLAB:uix:unxdebug:UnknownService`
 - Test class: `unittest_openWithLink`
 - Test function: `PassingTest_1`
 - Failure at the line with a comment `!attention: locally works, but can fail in CI.`
-  (line 90 as of this writing.)
+  (line 96 as of 2026-11-30.)
+
+### The same four tests fail locally in `-batch`
+
+Checked on 2026-11-30 on Linux with R2026a (BR2026ad, Update 6); the same tests also fail on R2026b and R2027
+builds. With `matlab -batch` under `xvfb-run`, these four tests (`uiTest_BaseWorkspaceStructParameterUI`
+`Gesture_2_1` and `Gesture_2_2`, `uitest_WindowHeader` `Gesture_1`, `unittest_openWithLink`
+`PassingTest_1`) are the only failures left in the buildtool tasks on R2026a. The Editor and the Variables
+window are not available in `-batch`; `mus2.TestUtil.isEditorAvailable` returns false there.
+The tests do not check `isEditorAvailable` yet. Options: skip them with `assumeTrue` when
+the Editor is not available, or run them only in a desktop session.
