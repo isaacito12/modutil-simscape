@@ -95,7 +95,7 @@ Error ID: `MATLAB:uix:unxdebug:UnknownService`
 
 ### The same four tests fail locally in `-batch`
 
-Checked on 2026-11-30 on Linux with R2026a (BR2026ad, Update 6); the same tests also fail on R2026b and R2027
+Checked on 2026-11-30 on Linux with R2026a (Update 6); the same tests also fail on R2026b and R2027
 builds. With `matlab -batch` under `xvfb-run`, these four tests (`uiTest_BaseWorkspaceStructParameterUI`
 `Gesture_2_1` and `Gesture_2_2`, `uitest_WindowHeader` `Gesture_1`, `unittest_openWithLink`
 `PassingTest_1`) are the only failures left in the buildtool tasks on R2026a. The Editor and the Variables
