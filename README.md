@@ -29,6 +29,8 @@ To run tests in the `Release-mus2` folder:
 2. Copy target files and folders from `Devel` to `Release-mus2`
    using `copyAll.m` or other `copy*.m` files.
 3. Use `buildfile.m` in the `Release-mus2` folder.
+   The build adds the `ModelingUtilityForSimscape` folder to the MATLAB path by itself
+   and stops if the path already includes another copy of the `mus2` package (e.g., `Devel`).
 
 `cleanup*.m` can delete files and folders that are safe to delete.
 Such files and folders include `.buildtool` folders created by the Build Tool,
