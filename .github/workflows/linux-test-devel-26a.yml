@@ -55,7 +55,7 @@ jobs:
           - name: R2026a
             # The first use of a figure in a uifigure can result in the ID "MATLAB:graphics:HardwareUnavailable" warning, i.e.,
             # "Graphics acceleration hardware is unavailable."
-            cmd: "cd Devel; setup_paths; buildtool -verbosity Verbose Test"
+            cmd: "cd Devel; setup_paths; buildtool -verbosity Verbose CodeIssues Test"
 
     name: Test job for Devel-folder in MATLAB ${{ matrix.config.name }} on Linux
 
