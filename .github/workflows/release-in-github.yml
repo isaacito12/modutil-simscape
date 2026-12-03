@@ -1,12 +1,19 @@
 # Tag-release workflow
 #
-# Create a GitHub release when a new git tag has been pushed.
-# The file name of a zip for a release is
-#   <archive_base_name>-<version>-<matlab_release>.zip
-# where
-#   <archive_base_name> is defined as a workflow environment `${{ env.ArchiveBaseName }}`
-#   <version> is a tag `${TAG}` representing a semantic version, e.g., v1.2.3
-#   <matlab_release> represents MATLAB Release `${{ env.MatlabRelease }}`, e.g., R2024b
+# Create a GitHub release when a new git tag has been pushed from the command line, e.g.,
+#   git tag -a v1.2.3-R2026a -m "Release v1.2.3 for R2026a"
+#   git push origin v1.2.3-R2026a
+# The tag must be <version>-<matlab_release>, where
+#   <version> is a semantic version, e.g., v1.2.3
+#   <matlab_release> is the MATLAB release of this branch, `${{ env.MatlabRelease }}`
+# The workflow fails without creating a release when the tag ends with another release.
+# The file name of the zip for a release is
+#   <archive_base_name>-<tag>.zip
+# where <archive_base_name> is defined as a workflow environment `${{ env.ArchiveBaseName }}`,
+# e.g., modutil-simscape-v1.2.3-R2026a.zip
+#
+# This workflow does not run tests. Before pushing a tag, make sure that the latest test runs of
+# the branch passed and that the Release-mus2 folder is up to date with Devel (copyAll).
 #
 # Copyright 2026 The MathWorks, Inc.
 
@@ -19,7 +26,7 @@ env:
 on:
   push:
     tags:
-      - "v*.*.*"
+      - "v*.*.*-R*"
 
 permissions:
   # To create a zip file during a CI process, enable the write permission.
@@ -31,6 +38,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
 
+    - name: Check that the tag matches the MATLAB release of this branch
+      run: |
+          TAG="${GITHUB_REF_NAME:-notag}"
+          echo "TAG: $TAG"
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-${{ env.MatlabRelease }}$ ]]; then
+            echo "::error::The tag must look like v1.2.3-${{ env.MatlabRelease }}, but it is $TAG."
+            exit 1
+          fi
+
     - name: Check out the repository
       uses: actions/checkout@v6
 
@@ -38,12 +54,12 @@ jobs:
       run: |
           TAG="${GITHUB_REF_NAME:-notag}"
           echo "TAG: $TAG"
-          ARCHIVE="${{ env.ArchiveBaseName }}-${TAG}-${{ env.MatlabRelease }}.zip"
-          # Zip the contents of the "Release" folder.
+          ARCHIVE="${{ env.ArchiveBaseName }}-${TAG}.zip"
+          # Zip the contents of the "Release-mus2" folder, except the files for development and tests.
           cd Release-mus2
           rm -rf .claude
           rm -f buildfile.m
-          rm -f code*
+          rm -f code-issues*
           rm -rf test-result
           rm -f PassingTest*
           rm -f runTest*
@@ -53,7 +69,7 @@ jobs:
     - name: Create a GitHub Release and upload assets
       uses: softprops/action-gh-release@v2
       with:
-          # ${{ github.ref_name }} is a tag that triggered the workflow, e.g., v1.2.3
+          # ${{ github.ref_name }} is a tag that triggered the workflow, e.g., v1.2.3-R2026a
           name: ${{ github.ref_name }}
           draft: false
           prerelease: false
